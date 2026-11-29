@@ -36,7 +36,7 @@ const LEAVES = [
 ];
 
 const SILVER =
-  "bg-linear-to-b from-white via-[#dfe3ea] to-[#8f98a8] bg-clip-text text-transparent [html[data-theme='light']_&]:bg-linear-to-b [html[data-theme='light']_&]:from-[#20251B] [html[data-theme='light']_&]:via-[#46503B] [html[data-theme='light']_&]:to-[#78816D]";
+  "bg-linear-to-b from-white via-[#dfe3ea] to-[#8f98a8] bg-clip-text text-transparent [html[data-theme='light']_&]:bg-linear-to-b [html[data-theme='light']_&]:from-[#29243A] [html[data-theme='light']_&]:via-[#51486C] [html[data-theme='light']_&]:to-[#817895]";
 
 const LIME =
   "text-[var(--color-primary)] [text-shadow:0_0_30px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] [html[data-theme='light']_&]:[text-shadow:none]";
@@ -320,18 +320,9 @@ export default function Hero() {
       className="relative flex h-screen min-h-[640px] w-full select-none items-center justify-center overflow-x-clip bg-[var(--color-bg)] pb-20 pt-24 text-[var(--color-text)]"
     >
 
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <defs>
-          <linearGradient id="hero-leaf-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ADFF2F" />
-            <stop offset="1" stopColor="#3f8f0e" />
-          </linearGradient>
-        </defs>
-      </svg>
-
   
       <img
-        src="/neon.png"
+        src="/MainTree.png"
         alt=""
         aria-hidden="true"
         draggable={false}
@@ -354,28 +345,24 @@ export default function Hero() {
       " />
 
       {LEAVES.map((l, i) => (
-        <svg
+        <img
           key={i}
-          data-r={l.r}
-          viewBox="0 0 64 32"
+          src={`/leaves/leaf-${(i % 4) + 1}.png`}
+          alt=""
           aria-hidden="true"
+          draggable={false}
+          data-r={l.r}
           className={
-            "hero-leaf pointer-events-none absolute z-[2] opacity-0 drop-shadow-[0_0_10px_rgba(173,255,47,0.45)] [html[data-theme='light']_&]:drop-shadow-none " +
+            "hero-leaf pointer-events-none absolute z-[2] opacity-0 drop-shadow-[0_0_12px_rgba(124,92,255,0.35)] " +
             (i > 0 ? "hidden md:block" : "")
           }
-          style={{ left: l.x, top: l.y, width: l.w }}
-        >
-          <path
-            d="M2 16C14 2 40 0 62 14C42 30 16 32 2 16Z"
-            fill="url(#hero-leaf-grad)"
-          />
-          <path
-            d="M4 16C22 15 42 15 60 14"
-            stroke="rgba(9,11,16,0.4)"
-            strokeWidth="1"
-            fill="none"
-          />
-        </svg>
+          style={{
+            left: l.x,
+            top: l.y,
+            width: l.w,
+            height: "auto",
+          }}
+        />
       ))}
 
       <div

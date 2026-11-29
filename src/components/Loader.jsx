@@ -243,7 +243,7 @@ export default function Loader({
             },
             ">"
           )
-          // اسم لیمویی زود و وقتی هنوز بزرگ نشده جاش رو به پنجره می‌ده
+          // اسم زود و وقتی هنوز بزرگ نشده جاش رو به پنجره می‌ده
           .to(markG, { opacity: 0, duration: 0.35, ease: "power1.out" }, "<0.1")
       );
     };
@@ -328,11 +328,11 @@ export default function Loader({
             {stop(1, 0)}
           </radialGradient>
 
-          {/* گرادیان اسم: لیمویی → سفید مایل به لیمویی */}
+          {/* گرادیان بنفش اسم */}
           <linearGradient id="siryx-loader-text" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#ADFF2F" />
-            <stop offset="0.55" stopColor="#ADFF2F" />
-            <stop offset="1" stopColor="#f2ffd1" />
+            <stop offset="0" stopColor="#7C5CFF" />
+            <stop offset="0.55" stopColor="#9B86FF" />
+            <stop offset="1" stopColor="#E8E2FF" />
           </linearGradient>
 
           {/* تار کردن کپیِ درخشش */}
@@ -423,7 +423,7 @@ export default function Loader({
           <circle data-d r="0" style={{ fill: "var(--color-primary)" }} />
         </g>
 
-        {/* اسم + نقطه‌ی لیمویی (لایه‌ی دیدنی) */}
+        {/* اسم + نقطه‌ی بنفش (لایه‌ی دیدنی) */}
         <g data-mark style={{ opacity: 0 }}>
           <text
             data-t
@@ -439,7 +439,7 @@ export default function Loader({
           <circle data-d r="0" style={{ fill: "var(--color-primary)" }} />
         </g>
 
-        {/* حلقه‌ی لیمویی لبه‌ی پنجره‌ی نقطه موقع زوم */}
+        {/* حلقه‌ی بنفش لبه‌ی پنجره‌ی نقطه موقع زوم */}
         <g data-ringg fill="none" style={{ opacity: 0 }}>
           <circle data-ring r="0" strokeWidth="14" strokeOpacity="0.16" style={{ stroke: "var(--color-primary)" }} />
           <circle data-ring r="0" strokeWidth="2.5" style={{ stroke: "var(--color-primary)" }} />
@@ -471,7 +471,7 @@ export default function Loader({
           >
             <div
               data-bar
-              className="h-full w-0 rounded-full bg-[linear-gradient(90deg,#7fd11a,var(--color-primary)_85%,#f4ffd6)] shadow-[0_0_10px_-1px_var(--color-primary)]"
+              className="h-full w-0 rounded-full bg-[linear-gradient(90deg,#6D4AFF,var(--color-primary)_55%,#DCD3FF)] shadow-[0_0_10px_-1px_var(--color-primary)]"
             />
           </div>
           <span
