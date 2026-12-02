@@ -6,21 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * لودر سینمایی SIRYX
- *  ۱) پرتو بنفش از لبه‌ی چپ می‌آد و تا وسط صفحه کشیده می‌شه
- *  ۲) نشان S فلزی و بعد حروف SIRYX یکی‌یکی ظاهر می‌شن (روی دریاچه‌ی تاریک و مه‌آلود)
- *  ۳) وقتی صفحه آماده شد، نور به سمت راست پخش می‌شه و سایت زیرش نمایان می‌شه
- *
- * پراپ‌ها:
- *   name            اسمی که حرف‌به‌حرف نمایش داده می‌شه   (پیش‌فرض "SIRYX")
- *   minDuration     حداقل زمان نمایش (میلی‌ثانیه)         (پیش‌فرض 2400)
- *   oncePerSession  فقط بار اول هر نشست                   (پیش‌فرض false)
- *
- * رویدادهای window: "siryx:reveal" (شروع نمایان شدن سایت) و "siryx:loaded" (پایان لودر)
- * فونت اسم: کلاس font-michroma
- */
-
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -42,9 +27,16 @@ const CURVES = [
   ["M1380 -10C1330 120 1280 220 1230 300", 0.07],
 ];
 
-// شکل S (با خط ضخیم کشیده می‌شه و بعد کج می‌شه)
-const S_PATH =
-  "M172 13H44C22 13 12 22 12 38C12 54 24 62 46 66L136 78C158 82 168 90 168 104C168 119 156 127 132 127H8";
+
+
+const S_A =
+  "M345 0L900 0 740 152C722 168 706 170 688 170L385 170C348 170 322 180 305 196L145 322C100 305 68 262 70 215C72 160 150 70 235 28C275 8 310 0 345 0Z"; // نوار بالا
+const S_B = "M305 196L705 325 640 460 145 322Z"; // نوار تیره‌ی وسط
+const S_C =
+  "M705 325C775 350 822 390 820 440C818 490 795 525 770 545C745 590 685 645 595 675L0 675 165 522C180 508 195 503 215 502L555 502C600 502 622 488 640 460Z"; // قوس راست + نوار پایین
+const S_D =
+  "M640 460L770 520C774 534 768 546 758 553C720 575 650 540 600 512C620 500 632 482 640 460Z"; // سایه‌ی تیره‌ی چین
+const S_ALL = `${S_A} ${S_B} ${S_C}`;
 
 // ستاره‌های ریز آسمان (ثابت، تا سرور و کلاینت یکی باشن)
 const STARS = Array.from({ length: 38 }, (_, i) => {
@@ -157,6 +149,7 @@ export default function Loader({
         .to(water, { opacity: 1, duration: 1.8, ease: "power2.out" }, 0.2)
         .to(mists, { opacity: 1, duration: 2.2, ease: "power1.out", stagger: 0.2 }, 0.6)
         // پرتو از چپ می‌آد
+        
         .fromTo(cone, { xPercent: -12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.8, ease: "power2.out" }, 0.3)
         .to(beamPaths, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut", stagger: 0.05 }, 0.3)
         .to(curvePaths, { strokeDashoffset: 0, duration: 2, ease: "power2.out", stagger: 0.12 }, 0.6)
@@ -168,8 +161,7 @@ export default function Loader({
           1.0
         )
         .to(sGlow, { opacity: 1, duration: 1.4, ease: "power2.out" }, 1.1)
-        .fromTo(shine, { attr: { x: -120 } }, { attr: { x: 260 }, duration: 1.4, ease: "power2.inOut" }, 1.5)
-        // اسم: حرف‌به‌حرف
+        .fromTo(shine, { attr: { x: -350 } }, { attr: { x: 1150 }, duration: 1.4, ease: "power2.inOut" }, 1.5)        // اسم: حرف‌به‌حرف
         .fromTo(
           letters,
           { opacity: 0, y: 10, filter: "blur(8px)" },
@@ -445,49 +437,85 @@ export default function Loader({
           className="absolute inset-x-0 flex flex-col items-center"
           style={{ top: "36%", "--s": "max(11vw, min(30vw, 18vh))" }}
         >
-          <div data-sw className="relative" style={{ width: "var(--s)", aspectRatio: "180 / 141", opacity: 0 }}>
-            {/* درخشش بنفش پشت S */}
-            <svg
-              data-sglow
-              viewBox="0 0 180 141"
-              className="absolute inset-0 h-full w-full overflow-visible"
-              style={{ opacity: 0, filter: "blur(calc(var(--s) * 0.09))" }}
-              fill="none"
-            >
-              <g transform="translate(22 0) skewX(-14)">
-                <path d={S_PATH} strokeWidth="32" strokeLinejoin="round" stroke={VIOLET} strokeOpacity="0.9" />
-              </g>
-            </svg>
+<div data-sw className="relative" style={{ width: "var(--s)", aspectRatio: "900 / 675", opacity: 0 }}>
+  {/* درخشش بنفش پشت S */}
+  <svg
+    data-sglow
+    viewBox="0 0 900 675"
+    className="absolute inset-0 h-full w-full overflow-visible"
+    style={{ opacity: 0, filter: "blur(calc(var(--s) * 0.09))" }}
+  >
+    <path d={S_ALL} fill={VIOLET} />
+  </svg>
 
-            {/* خودِ S: چند لایه خط برای حس فلزی */}
-            <svg viewBox="0 0 180 141" className="relative h-full w-full overflow-visible" fill="none">
-              <defs>
-                <linearGradient id="siryx-ld-sbase" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="141">
-                  <stop offset="0" stopColor="#D9CEFF" />
-                  <stop offset="0.3" stopColor="#9E86FF" />
-                  <stop offset="0.62" stopColor="#5F43D6" />
-                  <stop offset="1" stopColor="#2B1A78" />
-                </linearGradient>
-                <linearGradient id="siryx-ld-shine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
-                  <stop offset="0.5" stopColor="#fff" stopOpacity="0.9" />
-                  <stop offset="1" stopColor="#fff" stopOpacity="0" />
-                </linearGradient>
-                <mask id="siryx-ld-smask" maskUnits="userSpaceOnUse" x="-40" y="-20" width="280" height="190">
-                  <path d={S_PATH} strokeWidth="26" strokeLinejoin="round" stroke="#fff" fill="none" />
-                </mask>
-              </defs>
-              <g transform="translate(22 0) skewX(-14)" strokeLinejoin="round">
-                <path d={S_PATH} strokeWidth="26" stroke="url(#siryx-ld-sbase)" />
-                <path d={S_PATH} strokeWidth="14" stroke={LAV} strokeOpacity="0.55" />
-                <path d={S_PATH} strokeWidth="4.5" stroke="#F4EFFF" strokeOpacity="0.9" transform="translate(0 -3)" />
-                <g mask="url(#siryx-ld-smask)">
-                  <rect data-shine x="-120" y="-20" width="70" height="190" fill="url(#siryx-ld-shine)" />
-                </g>
-              </g>
-            </svg>
-          </div>
+  {/* خودِ S */}
+  <svg viewBox="0 0 900 675" className="relative h-full w-full overflow-visible">
+    <defs>
+      {/* نوار بالا: آبی‌بنفش چپ ← بنفش ← لاوندر روشن نوک راست */}
+      <linearGradient id="siryx-ld-sa" gradientUnits="userSpaceOnUse" x1="70" y1="250" x2="900" y2="0">
+        <stop offset="0" stopColor="#221A80" />
+        <stop offset="0.1" stopColor="#3A35C8" />
+        <stop offset="0.2" stopColor="#5B6BFF" />
+        <stop offset="0.42" stopColor="#6A3DFF" />
+        <stop offset="0.7" stopColor="#A05CFF" />
+        <stop offset="0.88" stopColor="#D6B4FF" />
+        <stop offset="1" stopColor="#F4EDFF" />
+      </linearGradient>
+      {/* درخشش سرخابی لبه‌ی پایین نوار بالا */}
+      <linearGradient id="siryx-ld-sov" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="172">
+        <stop offset="0" stopColor="#BE46FF" stopOpacity="0" />
+        <stop offset="1" stopColor="#CD5AFF" stopOpacity="0.5" />
+      </linearGradient>
+      {/* نوار وسط: تقریباً سیاه ← بنفش ← لاوندر */}
+      <linearGradient id="siryx-ld-sb" gradientUnits="userSpaceOnUse" x1="305" y1="196" x2="705" y2="325">
+        <stop offset="0" stopColor="#0A0419" />
+        <stop offset="0.4" stopColor="#1C0A66" />
+        <stop offset="0.72" stopColor="#4A1FE0" />
+        <stop offset="1" stopColor="#9078FF" />
+      </linearGradient>
+      {/* قوس راست + نوار پایین: نوک چپ روشن ← بنفش ← تیره ← قوس لاوندر */}
+      <linearGradient id="siryx-ld-sc" gradientUnits="userSpaceOnUse" x1="0" y1="675" x2="820" y2="420">
+        <stop offset="0" stopColor="#ECE4FF" />
+        <stop offset="0.16" stopColor="#B49CFF" />
+        <stop offset="0.36" stopColor="#6E3FFF" />
+        <stop offset="0.6" stopColor="#4A1FE6" />
+        <stop offset="0.78" stopColor="#2B0F94" />
+        <stop offset="0.9" stopColor="#7B63FF" />
+        <stop offset="1" stopColor="#D9D1FF" />
+      </linearGradient>
+      <linearGradient id="siryx-ld-sd" gradientUnits="userSpaceOnUse" x1="640" y1="460" x2="770" y2="545">
+        <stop offset="0" stopColor="#0A0320" />
+        <stop offset="1" stopColor="#3B12B8" />
+      </linearGradient>
 
+      {/* برقی که روی S می‌لغزه */}
+      <linearGradient id="siryx-ld-shine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#fff" stopOpacity="0" />
+        <stop offset="0.5" stopColor="#fff" stopOpacity="0.85" />
+        <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </linearGradient>
+      <mask id="siryx-ld-smask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="980" height="760">
+        <path d={S_ALL} fill="#fff" />
+      </mask>
+    </defs>
+
+    <path d={S_A} fill="url(#siryx-ld-sa)" />
+    <path d={S_A} fill="url(#siryx-ld-sov)" />
+    <path d={S_B} fill="url(#siryx-ld-sb)" />
+    <path d={S_C} fill="url(#siryx-ld-sc)" />
+    <path d={S_D} fill="url(#siryx-ld-sd)" opacity="0.95" />
+
+    {/* لبه‌ی نازک بنفش دور نوار بالا و پایین */}
+    <g fill="none" stroke="#7A4DFF" strokeOpacity="0.9" strokeWidth="4" strokeLinejoin="round">
+      <path d={S_A} />
+      <path d={S_C} />
+    </g>
+
+    <g mask="url(#siryx-ld-smask)">
+      <rect data-shine x="-350" y="-40" width="240" height="760" fill="url(#siryx-ld-shine)" transform="skewX(-20)" />
+    </g>
+  </svg>
+</div>
           <div
             className="flex"
             style={{
