@@ -419,7 +419,7 @@ export default function Portfolio({
                           {tags.map((tag) => (
                             <li
                               key={tag}
-                              className="rounded-full border border-[var(--color-surface)] bg-[var(--color-secondary)] px-3 py-1 text-xs"
+                              className="rounded-full border border-[var(--color-border)] px-3 py-1.5 font-michroma text-[9px] text-[var(--color-muted)]"
                             >
                               {tag}
                             </li>

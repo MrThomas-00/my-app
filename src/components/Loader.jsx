@@ -170,7 +170,7 @@ export default function Loader({
         );
     };
 
-    // ───── خروج: نور به سمت راست پخش می‌شه و سایت نمایان می‌شه ─────
+
     const exit = () => {
       if (killed) return;
       idle.forEach((t) => t.kill());
@@ -245,7 +245,7 @@ export default function Loader({
       dir="ltr"
       role="status"
       aria-label="در حال بارگذاری"
-      className="fixed inset-0 z-[9999] touch-none overscroll-none"
+      className="fixed inset-0 z-[9999] touch-none overscroll-none data-siryx-loader"
     >
       <style>{`
         @keyframes siryx-ld-star { 0%, 100% { opacity: .15 } 50% { opacity: 1 } }
