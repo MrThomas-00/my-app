@@ -86,7 +86,7 @@ export default function RevealSection() {
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_25%_50%,var(--color-glow),transparent)]" />
 
-        <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle,rgba(173,255,47,0.14)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
+        <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle,var(--color-dots)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70" />
       </div>
 
       {/* Main Content */}
@@ -152,9 +152,13 @@ export default function RevealSection() {
               <div className="reveal-outline absolute -left-3 top-3 h-full w-full rounded-2xl border border-[var(--color-primary)]/70 opacity-0 shadow-[0_0_30px_var(--color-glow)] md:-left-5 md:top-5" />
 
               <div className="relative z-[2] h-[190px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] md:h-[360px]">
-                <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=85&w=1400&auto=format&fit=crop"
+                <video
+                  src="./Coding.mp4"
                   alt="محیط کار طراحی و توسعه وب"
+                  loop
+                  autoPlay
+                  muted
+                  playsInline
                   className="reveal-image h-full w-full object-cover grayscale brightness-75"
                 />
 

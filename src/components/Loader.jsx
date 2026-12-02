@@ -6,52 +6,63 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * لودر سینمایی SIRYX
+ *  ۱) پرتو بنفش از لبه‌ی چپ می‌آد و تا وسط صفحه کشیده می‌شه
+ *  ۲) نشان S فلزی و بعد حروف SIRYX یکی‌یکی ظاهر می‌شن (روی دریاچه‌ی تاریک و مه‌آلود)
+ *  ۳) وقتی صفحه آماده شد، نور به سمت راست پخش می‌شه و سایت زیرش نمایان می‌شه
+ *
+ * پراپ‌ها:
+ *   name            اسمی که حرف‌به‌حرف نمایش داده می‌شه   (پیش‌فرض "SIRYX")
+ *   minDuration     حداقل زمان نمایش (میلی‌ثانیه)         (پیش‌فرض 2400)
+ *   oncePerSession  فقط بار اول هر نشست                   (پیش‌فرض false)
+ *
+ * رویدادهای window: "siryx:reveal" (شروع نمایان شدن سایت) و "siryx:loaded" (پایان لودر)
+ * فونت اسم: کلاس font-michroma
+ */
+
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const GAP = 0.14;
-const DOT = 0.085;
+// ───── رنگ‌ها (مستقل از تم سایت) ─────
+const BG = "#04020a";
+const VIOLET = "#7C5CFF";
+const LAV = "#B9A6FF";
+const LAV_SOFT = "#E6DEFF";
 
-// حرف S زاویه‌دار پشت اسم
-const S_PATH = "M0 0H300V90H90V215H300V520H0V430H210V305H0Z";
+// پرتو اصلی از لبه‌ی چپ تا نزدیک افق (مختصات روی بوم ۱۶۷۲×۹۴۱)
+const BEAM = "M-40 262C190 282 390 392 640 524";
 
-// موج‌های گوشه‌ها
-const WAVE =
-  "M0 270C70 250 110 215 150 175C200 125 215 85 270 55C320 28 380 25 450 -10";
-
-function Waves() {
-  return (
-    <g fill="none" strokeLinecap="round" style={{ stroke: "var(--color-primary)" }}>
-      <path d={WAVE} strokeWidth="6" strokeOpacity="0.12" />
-      {Array.from({ length: 5 }).map((_, i) => (
-        <path
-          key={i}
-          d={WAVE}
-          transform={`translate(${-i * 20} ${-i * 16})`}
-          strokeWidth={i === 0 ? 1.6 : 0.9}
-          strokeOpacity={i === 0 ? 0.9 : Math.max(0.1, 0.4 - i * 0.07)}
-        />
-      ))}
-    </g>
-  );
-}
-
-// نقطه‌های پراکنده: [cx, cy, r]
-const DOTS = [
-  ["24%", "24.5%", 4],
-  ["19%", "81%", 3],
-  ["88%", "48%", 3],
-  ["82%", "21%", 2],
-  ["7%", "74%", 2.5],
+// منحنی‌های کم‌رنگ هوا: [مسیر، شفافیت]
+const CURVES = [
+  ["M150 -10C190 90 250 190 270 330", 0.18],
+  ["M470 40C510 110 560 170 590 230", 0.09],
+  ["M1700 205C1560 250 1400 350 1290 470", 0.18],
+  ["M1700 340C1600 360 1500 400 1440 450", 0.1],
+  ["M1380 -10C1330 120 1280 220 1230 300", 0.07],
 ];
 
-const stop = (offset, opacity) => (
-  <stop offset={offset} style={{ stopColor: "var(--color-primary)", stopOpacity: opacity }} />
-);
+// شکل S (با خط ضخیم کشیده می‌شه و بعد کج می‌شه)
+const S_PATH =
+  "M172 13H44C22 13 12 22 12 38C12 54 24 62 46 66L136 78C158 82 168 90 168 104C168 119 156 127 132 127H8";
+
+// ستاره‌های ریز آسمان (ثابت، تا سرور و کلاینت یکی باشن)
+const STARS = Array.from({ length: 38 }, (_, i) => {
+  const a = Math.sin((i + 1) * 127.1) * 43758.5453;
+  const b = Math.sin((i + 1) * 311.7) * 12543.31;
+  return [
+    Math.round((a - Math.floor(a)) * 1672),
+    Math.round((b - Math.floor(b)) * 600),
+    +(0.5 + ((i * 37) % 10) / 12).toFixed(2),
+    +(0.25 + ((i * 53) % 10) / 16).toFixed(2),
+  ];
+});
+
+const layer = "pointer-events-none absolute inset-0 h-full w-full";
 
 export default function Loader({
   name = "SIRYX",
-  minDuration = 1800,
+  minDuration = 2400,
   oncePerSession = false,
 }) {
   const rootRef = useRef(null);
@@ -67,6 +78,7 @@ export default function Loader({
     const root = rootRef.current;
     if (!root) return;
 
+    // قفل اسکرول (iOS هم)
     const html = document.documentElement;
     const body = document.body;
     const prev = {
@@ -83,95 +95,32 @@ export default function Loader({
       html.style.overscrollBehavior = prev.over;
     };
 
-    let killed = false;
-    let minTimer = 0;
-    let raf = 0;
-    let ro = null;
-    let introTl = null;
-    const timelines = [];
+    const q = (s) => root.querySelector(s);
+    const qa = (s) => Array.from(root.querySelectorAll(s));
 
-    const holeG = root.querySelector("[data-hole]");
-    const markG = root.querySelector("[data-mark]");
-    const glowG = root.querySelector("[data-glow]"); // کپی تارِ اسم (فقط درخشش)
-    const blurEl = root.querySelector("[data-glowblur]");
-    const ringG = root.querySelector("[data-ringg]"); // حلقه‌ی لبه‌ی پنجره‌ی نقطه
-    const rings = Array.from(root.querySelectorAll("[data-ring]"));
-    const decorG = root.querySelector("[data-decor]");
-    const uiG = root.querySelector("[data-ui]");
-    const bar = root.querySelector("[data-bar]");
-    const pct = root.querySelector("[data-pct]");
-    const texts = Array.from(root.querySelectorAll("[data-t]"));
-    const dots = Array.from(root.querySelectorAll("[data-d]"));
-    const markText = markG.querySelector("text");
+    const scene = q("[data-scene]");
+    const band = q("[data-band]");
+    const haze = q("[data-haze]");
+    const water = q("[data-water]");
+    const reflect = q("[data-reflect]");
+    const mists = qa("[data-mist]");
+    const cone = q("[data-cone]");
+    const beamPaths = qa("[data-beam]");
+    const curvePaths = qa("[data-curve]");
+    const sWrap = q("[data-sw]");
+    const sGlow = q("[data-sglow]");
+    const shine = q("[data-shine]");
+    const letters = qa("[data-letter]");
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const geo = { cx: 0, cy: 0, r: 0, vw: 0, vh: 0, cap: 1 };
-    const prog = { dot: 0, bar: 0 };
-    let exiting = false;
 
-    const applyDot = () =>
-      dots.forEach((d) => d.setAttribute("r", Math.max(0, geo.r * prog.dot)));
-    const applyBar = () => {
-      const p = Math.min(1, Math.max(0, prog.bar));
-      bar.style.width = `${p * 100}%`;
-      pct.textContent = `${Math.round(p * 100)}%`;
-    };
-
-    const layout = () => {
-      const vw = root.clientWidth || window.innerWidth;
-      const vh = root.clientHeight || window.innerHeight;
-
-      texts.forEach((t) => t.setAttribute("font-size", 100));
-      const em = markText.getComputedTextLength() / 100;
-      const targetW = Math.min(vw * 0.74, 880);
-      const fs = Math.min(targetW / (em + GAP + DOT * 2), 180, vh * 0.28);
-
-      texts.forEach((t) => {
-        t.setAttribute("font-size", fs);
-        t.setAttribute("stroke-width", fs * 0.012);
-      });
-      const tw = markText.getComputedTextLength();
-      const r = fs * DOT;
-      const gap = fs * GAP;
-      const total = tw + gap + r * 2;
-      const x0 = (vw - total) / 2;
-      const baseY = vh * 0.45 + fs * 0.36;
-
-      texts.forEach((t) => {
-        t.setAttribute("x", x0);
-        t.setAttribute("y", baseY);
-      });
-
-      const cx = x0 + tw + gap + r;
-      const cy = baseY - r;
-      [...dots, ...rings].forEach((d) => {
-        d.setAttribute("cx", cx);
-        d.setAttribute("cy", cy);
-      });
-
-      // بلوک زیر اسم: تگ‌لاین و نوار پیشرفت
-      uiG.style.setProperty("--fs", `${fs}px`);
-      uiG.style.left = `${x0}px`;
-      uiG.style.width = `${total}px`;
-      uiG.style.top = `${baseY + fs * 0.2}px`;
-
-      blurEl?.setAttribute("stdDeviation", (fs * 0.07).toFixed(1));
-
-      const cap = Math.max(2, (cx / (gap + r)) * 1.25);
-
-      Object.assign(geo, { cx, cy, r, vw, vh, cap });
-      applyDot();
-      applyBar();
-    };
-
-    const setZoom = (s) => {
-      const { cx, cy, r, cap } = geo;
-      const ts = Math.min(s, cap);
-      const tf = `translate(${cx} ${cy}) scale(${ts}) translate(${-cx} ${-cy})`;
-      texts.forEach((t) => t.setAttribute("transform", tf));
-      dots.forEach((d) => d.setAttribute("r", r * s));
-      rings.forEach((c) => c.setAttribute("r", r * s));
-    };
+    let killed = false;
+    let minTimer = 0;
+    let introTl = null;
+    let exitTl = null;
+    const idle = [];
+    let resolveIntro = () => {};
+    const introDone = new Promise((res) => (resolveIntro = res));
 
     const finish = () => {
       unlock();
@@ -182,77 +131,82 @@ export default function Loader({
       window.dispatchEvent(new Event("siryx:loaded"));
     };
 
-    const intro = () => {
-      prog.dot = 0;
-      prog.bar = 0;
-      applyDot();
-      applyBar();
-
-      introTl = gsap
-        .timeline()
-        .fromTo(
-          markG,
-          { opacity: 0, filter: "blur(14px)" },
-          { opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out", clearProps: "filter" },
-          0
+    // ───── حرکت‌های آرام بعد از ورود ─────
+    const startIdle = () => {
+      if (killed) return;
+      idle.push(
+        gsap.to(sGlow, { opacity: 0.6, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+        gsap.to(reflect, { opacity: 0.7, scaleX: 1.12, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+        ...mists.map((m, i) =>
+          gsap.to(m, { x: i ? -50 : 50, duration: 8 + i * 2, ease: "sine.inOut", yoyo: true, repeat: -1 })
         )
-        .fromTo(glowG, { opacity: 0 }, { opacity: 0.7, duration: 1, ease: "power2.out" }, 0.2)
-        .fromTo(decorG, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.out" }, 0)
-        .to(prog, { dot: 1, duration: 0.6, ease: "back.out(2.5)", onUpdate: applyDot }, 0.5)
-        .fromTo(uiG, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.4)
-        .to(prog, { bar: 0.9, duration: 1.6, ease: "power2.out", onUpdate: applyBar }, 0.3);
-
-      timelines.push(introTl);
+      );
     };
 
+    // ───── ورود ─────
+    const intro = () => {
+      introTl = gsap.timeline({
+        onComplete: () => {
+          startIdle();
+          resolveIntro();
+        },
+      });
+
+      introTl
+        .to(haze, { opacity: 1, duration: 1.6, ease: "power2.out" }, 0)
+        .to(water, { opacity: 1, duration: 1.8, ease: "power2.out" }, 0.2)
+        .to(mists, { opacity: 1, duration: 2.2, ease: "power1.out", stagger: 0.2 }, 0.6)
+        // پرتو از چپ می‌آد
+        .fromTo(cone, { xPercent: -12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.8, ease: "power2.out" }, 0.3)
+        .to(beamPaths, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut", stagger: 0.05 }, 0.3)
+        .to(curvePaths, { strokeDashoffset: 0, duration: 2, ease: "power2.out", stagger: 0.12 }, 0.6)
+        // نشان S: وقتی پرتو بهش می‌رسه روشن می‌شه و نور روش می‌لغزه
+        .fromTo(
+          sWrap,
+          { opacity: 0, scale: 0.94, filter: "blur(14px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out", clearProps: "filter" },
+          1.0
+        )
+        .to(sGlow, { opacity: 1, duration: 1.4, ease: "power2.out" }, 1.1)
+        .fromTo(shine, { attr: { x: -120 } }, { attr: { x: 260 }, duration: 1.4, ease: "power2.inOut" }, 1.5)
+        // اسم: حرف‌به‌حرف
+        .fromTo(
+          letters,
+          { opacity: 0, y: 10, filter: "blur(8px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "filter" },
+          1.6
+        );
+    };
+
+    // ───── خروج: نور به سمت راست پخش می‌شه و سایت نمایان می‌شه ─────
     const exit = () => {
       if (killed) return;
-      exiting = true;
+      idle.forEach((t) => t.kill());
 
-      introTl?.kill();
-      prog.dot = 1;
-      layout();
+      const vw = root.clientWidth || window.innerWidth;
+      const bw = Math.max(vw * 0.42, 280);
+      const core = bw * 0.8; // جایی از نوار که لبه‌ی روشن اونجاست
+      const edge = { x: 0 };
 
-      const { cx, cy, r, vw, vh } = geo;
-      const D = Math.max(
-        Math.hypot(cx, cy),
-        Math.hypot(vw - cx, cy),
-        Math.hypot(cx, vh - cy),
-        Math.hypot(vw - cx, vh - cy)
-      );
-      const Z = (D / r) * 1.2;
-      const zoom = { k: 0 };
+      gsap.set(band, { width: bw });
+      const place = () => {
+        scene.style.clipPath = `inset(0px 0px 0px ${Math.min(edge.x, vw + 1)}px)`;
+        band.style.transform = `translate3d(${edge.x - core}px,0,0)`;
+      };
+      place();
 
-      timelines.push(
-        gsap
-          .timeline({ onComplete: finish })
-          .to(prog, { bar: 1, duration: 0.3, ease: "power2.out", onUpdate: applyBar })
-          // فقط نوار و درخشش محو می‌شن؛ خودِ اسم همچنان پررنگ می‌مونه
-          .to([uiG, glowG], { opacity: 0, duration: 0.3 })
-          .add(() => {
-            gsap.set([holeG, ringG], { opacity: 1 });
-            window.dispatchEvent(new Event("siryx:reveal"));
-          })
-          .to(
-            zoom,
-            {
-              k: 1,
-              duration: 1.9,
-              ease: "power2.inOut",
-              onUpdate: () => setZoom(Math.pow(Z, zoom.k)),
-            },
-            ">"
-          )
-          // اسم زود و وقتی هنوز بزرگ نشده جاش رو به پنجره می‌ده
-          .to(markG, { opacity: 0, duration: 0.35, ease: "power1.out" }, "<0.1")
-      );
+      exitTl = gsap
+        .timeline({ onComplete: finish })
+        .to(sGlow, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0)
+        .to(band, { opacity: 1, duration: 0.3 }, 0)
+        .add(() => window.dispatchEvent(new Event("siryx:reveal")), 0.3)
+        .to(edge, { x: vw + core, duration: 1.7, ease: "power2.inOut", onUpdate: place }, 0.3);
     };
 
-    const onResize = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        if (!exiting && !killed) layout();
-      });
+    // کاهش حرکت: صحنه‌ی نهایی ثابت، بعد محو
+    const showFinal = () => {
+      gsap.set([haze, water, mists, cone, sWrap, sGlow, letters], { opacity: 1 });
+      gsap.set([...beamPaths, ...curvePaths], { strokeDashoffset: 0 });
     };
 
     const run = async () => {
@@ -260,37 +214,23 @@ export default function Loader({
       if (document.fonts?.ready) await document.fonts.ready;
       if (killed) return;
 
-      layout();
-      ro = new ResizeObserver(onResize);
-      ro.observe(root);
-
-      if (reduce) {
-        gsap.set([markG, uiG, decorG], { opacity: 1 });
-        gsap.set(glowG, { opacity: 0.7 });
-        prog.dot = 1;
-        prog.bar = 1;
-        applyDot();
-        applyBar();
-      } else {
-        intro();
-      }
+      if (reduce) showFinal();
+      else intro();
 
       const loaded = new Promise((res) => {
         if (document.readyState === "complete") res();
         else window.addEventListener("load", res, { once: true });
       });
       const minTime = new Promise((res) => {
-        minTimer = window.setTimeout(res, reduce ? 400 : minDuration);
+        minTimer = window.setTimeout(res, reduce ? 500 : minDuration);
       });
 
-      await Promise.all([loaded, minTime]);
+      // هم صفحه لود شده باشه، هم حداقل زمان، هم انیمیشن ورود کامل شده باشه
+      await Promise.all([loaded, minTime, reduce ? Promise.resolve() : introDone]);
       if (killed) return;
 
-      if (reduce) {
-        timelines.push(gsap.to(root, { opacity: 0, duration: 0.4, onComplete: finish }));
-      } else {
-        exit();
-      }
+      if (reduce) gsap.to(root, { opacity: 0, duration: 0.5, onComplete: finish });
+      else exit();
     };
 
     run();
@@ -298,9 +238,9 @@ export default function Loader({
     return () => {
       killed = true;
       window.clearTimeout(minTimer);
-      cancelAnimationFrame(raf);
-      ro?.disconnect();
-      timelines.forEach((t) => t && t.kill());
+      introTl?.kill();
+      exitTl?.kill();
+      idle.forEach((t) => t.kill());
       unlock();
     };
   }, []);
@@ -316,177 +256,269 @@ export default function Loader({
       className="fixed inset-0 z-[9999] touch-none overscroll-none"
     >
       <style>{`
-        @keyframes siryx-ld-twinkle { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
-        .siryx-ld-twinkle { animation: siryx-ld-twinkle var(--d, 3.5s) ease-in-out var(--dl, 0s) infinite; }
-        @media (prefers-reduced-motion: reduce) { .siryx-ld-twinkle { animation: none } }
+        @keyframes siryx-ld-star { 0%, 100% { opacity: .15 } 50% { opacity: 1 } }
+        .siryx-ld-star { animation: siryx-ld-star var(--d, 4s) ease-in-out var(--dl, 0s) infinite; }
+        @media (prefers-reduced-motion: reduce) { .siryx-ld-star { animation: none } }
       `}</style>
 
-      <svg width="100%" height="100%" className="block" aria-hidden="true">
-        <defs>
-          <radialGradient id="siryx-loader-glow" cx="50%" cy="50%" r="50%">
-            {stop(0, 0.18)}
-            {stop(1, 0)}
-          </radialGradient>
+      {/* ───── صحنه: با نور از چپ به راست کنار می‌رود ───── */}
+      <div
+        data-scene
+        className="absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+        style={{ background: `radial-gradient(120% 90% at 50% 40%, #0a0618 0%, ${BG} 70%)` }}
+      >
+        {/* مه‌ی بنفش آسمان */}
+        <div
+          data-haze
+          className="absolute inset-0"
+          style={{
+            opacity: 0,
+            background:
+              "radial-gradient(55% 45% at 50% 42%, rgba(96,64,220,.2), transparent 70%), radial-gradient(75% 28% at 50% 76%, rgba(110,80,235,.28), transparent 70%), radial-gradient(42% 42% at 6% 30%, rgba(125,95,255,.2), transparent 70%)",
+          }}
+        />
 
-          {/* گرادیان بنفش اسم */}
-          <linearGradient id="siryx-loader-text" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#7C5CFF" />
-            <stop offset="0.55" stopColor="#9B86FF" />
-            <stop offset="1" stopColor="#E8E2FF" />
-          </linearGradient>
+        {/* ستاره‌ها */}
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className={layer}>
+          {STARS.map(([x, y, r, o], i) => (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r={r}
+              fill={LAV_SOFT}
+              opacity={o}
+              className={i % 3 === 0 ? "siryx-ld-star" : undefined}
+              style={i % 3 === 0 ? { "--d": `${3 + (i % 4)}s`, "--dl": `${(i * 0.37).toFixed(2)}s` } : undefined}
+            />
+          ))}
+        </svg>
 
-          {/* تار کردن کپیِ درخشش */}
-          <filter id="siryx-loader-blur" x="-20%" y="-80%" width="140%" height="260%">
-            <feGaussianBlur data-glowblur in="SourceGraphic" stdDeviation="10" />
-          </filter>
+        {/* دریاچه: افق، بازتاب و موج‌های ریز */}
+        <div data-water className="absolute inset-x-0 bottom-0" style={{ top: "73.9%", opacity: 0 }}>
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(to bottom, rgba(70,48,170,.3), rgba(10,6,28,0) 55%, transparent)" }}
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-px"
+            style={{ background: "linear-gradient(90deg, transparent, rgba(170,145,255,.75) 50%, transparent)" }}
+          />
+          <div
+            className="absolute inset-x-[15%] -top-[3%] h-[6%]"
+            style={{ background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(150,120,255,.5), transparent)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "repeating-linear-gradient(to bottom, rgba(150,125,255,.06) 0 1px, transparent 1px 10px)",
+              WebkitMaskImage: "linear-gradient(to bottom, #000, transparent 85%)",
+              maskImage: "linear-gradient(to bottom, #000, transparent 85%)",
+            }}
+          />
+          {/* بازتاب نور روی آب */}
+          <div
+            data-reflect
+            className="absolute inset-y-0 left-1/2 -ml-[8vw] w-[16vw] will-change-transform"
+            style={{
+              transformOrigin: "50% 0%",
+              background: "linear-gradient(to bottom, rgba(170,140,255,.55), rgba(110,80,230,.2) 45%, transparent)",
+              WebkitMaskImage: "linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent)",
+              maskImage: "linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent)",
+            }}
+          />
+          <div
+            className="absolute inset-y-0 left-1/2 -ml-[1.5vw] w-[3vw]"
+            style={{
+              background: "linear-gradient(to bottom, rgba(225,215,255,.5), rgba(160,130,255,.12) 40%, transparent 80%)",
+              WebkitMaskImage: "linear-gradient(90deg, transparent, #000 50%, transparent)",
+              maskImage: "linear-gradient(90deg, transparent, #000 50%, transparent)",
+            }}
+          />
+        </div>
 
-          {/* خط عمودی وسط: پررنگ در دو سر، محو در وسط */}
-          <linearGradient id="siryx-ld-vline" x1="0" y1="0" x2="0" y2="1">
-            {stop(0, 1)}
-            {stop(0.2, 0.5)}
-            {stop(0.38, 0.05)}
-            {stop(0.62, 0.05)}
-            {stop(0.8, 0.5)}
-            {stop(1, 1)}
-          </linearGradient>
+        {/* صخره‌های دو طرف افق */}
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" className={layer}>
+          <g fill="#06040d">
+            <path d="M0 662L38 664 74 676 112 688 168 690 214 706 262 712 318 722 390 739 330 750 220 752 120 752 0 760Z" />
+            <path d="M1672 640L1630 646 1590 652 1556 668 1520 688 1470 704 1420 710 1366 722 1362 731 1480 750 1672 760Z" />
+            <path d="M1170 696L1225 684 1290 672 1340 664 1400 650 1460 646 1520 656 1450 690 1380 700 1300 704 1230 700Z" fill="#0a0719" />
+          </g>
+          <g fill="none" strokeWidth="1" stroke={LAV} strokeOpacity="0.25">
+            <path d="M0 662L38 664 74 676 112 688 168 690 214 706 262 712 318 722 390 739" />
+            <path d="M1672 640L1630 646 1590 652 1556 668 1520 688 1470 704 1420 710 1366 722" />
+          </g>
+        </svg>
 
-          <mask id="siryx-loader-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-            <rect width="100%" height="100%" fill="#fff" />
-            <g data-hole style={{ opacity: 0 }}>
-              <text data-t className="font-michroma" fill="#000" stroke="#000" strokeLinejoin="round" x="50%" y="50%">
-                {name}
-              </text>
-              <circle data-d r="0" fill="#000" />
-            </g>
-          </mask>
-        </defs>
+        {/* مه‌ی کنار صخره‌ها */}
+        <div
+          data-mist
+          className="absolute will-change-transform"
+          style={{
+            left: "-8%",
+            top: "63%",
+            width: "38%",
+            height: "16%",
+            opacity: 0,
+            background: "radial-gradient(ellipse at 45% 60%, rgba(125,100,240,.32), transparent 70%)",
+            filter: "blur(18px)",
+          }}
+        />
+        <div
+          data-mist
+          className="absolute will-change-transform"
+          style={{
+            right: "-8%",
+            top: "62%",
+            width: "34%",
+            height: "16%",
+            opacity: 0,
+            background: "radial-gradient(ellipse at 55% 60%, rgba(125,100,240,.28), transparent 70%)",
+            filter: "blur(18px)",
+          }}
+        />
 
-        {/* پوشش تمام‌صفحه + تزئینات (همه با حروف و نقطه «سوراخ» می‌شوند) */}
-        <g mask="url(#siryx-loader-hole)">
-          <rect width="100%" height="100%" style={{ fill: "var(--color-bg)" }} />
-          <rect width="100%" height="100%" fill="url(#siryx-loader-glow)" />
+        {/* هاله‌ی نرم پرتو */}
+        <svg data-cone viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className={layer} style={{ opacity: 0, filter: "blur(22px)" }}>
+          <defs>
+            <linearGradient id="siryx-ld-cone" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor={VIOLET} stopOpacity="0.5" />
+              <stop offset="1" stopColor={VIOLET} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M-20 170C230 235 430 385 650 528C420 445 210 365 -20 345Z" fill="url(#siryx-ld-cone)" />
+        </svg>
 
-          <g data-decor style={{ opacity: 0 }}>
-            {/* حرف S محو پشت اسم */}
-            <svg x="32%" y="10%" width="36%" height="80%" viewBox="0 0 440 520" preserveAspectRatio="xMidYMid meet" overflow="visible">
-              <path
-                d={S_PATH}
-                transform="matrix(1 0 -0.25 1 130 0)"
-                fill="none"
-                strokeOpacity="0.14"
-                strokeWidth="1.2"
-                vectorEffect="non-scaling-stroke"
-                style={{ stroke: "var(--color-primary)" }}
-              />
-            </svg>
+        {/* پرتو اصلی و منحنی‌های کم‌رنگ */}
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className={layer} fill="none">
+          <defs>
+            <linearGradient id="siryx-ld-beam" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="640" y2="524">
+              <stop offset="0" stopColor={VIOLET} stopOpacity="0.55" />
+              <stop offset="0.4" stopColor={LAV} stopOpacity="1" />
+              <stop offset="1" stopColor={LAV_SOFT} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[
+            [64, 0.07],
+            [30, 0.12],
+            [14, 0.25],
+            [5, 0.6],
+            [1.8, 1],
+          ].map(([w, o]) => (
+            <path
+              key={w}
+              data-beam
+              d={BEAM}
+              pathLength="1"
+              strokeDasharray="1 1"
+              strokeDashoffset="1"
+              strokeWidth={w}
+              strokeOpacity={o}
+              strokeLinecap="round"
+              stroke="url(#siryx-ld-beam)"
+            />
+          ))}
+          {CURVES.map(([d, o], i) => (
+            <path
+              key={i}
+              data-curve
+              d={d}
+              pathLength="1"
+              strokeDasharray="1 1"
+              strokeDashoffset="1"
+              strokeWidth="1.2"
+              strokeOpacity={o}
+              stroke={LAV}
+            />
+          ))}
+        </svg>
 
-            {/* موج‌های بالا-چپ و پایین-راست */}
-            <svg x="0" y="0" width="42%" height="42%" viewBox="0 0 600 400" preserveAspectRatio="xMinYMin meet" overflow="visible">
-              <Waves />
-            </svg>
-            <svg x="58%" y="58%" width="42%" height="42%" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax meet" overflow="visible">
-              <g transform="rotate(180 300 200)">
-                <Waves />
+        {/* تاریکی لبه‌ها */}
+        <div
+          className="absolute inset-0"
+          style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%)" }}
+        />
+
+        {/* ───── نشان S و اسم ───── */}
+        <div
+          className="absolute inset-x-0 flex flex-col items-center"
+          style={{ top: "36%", "--s": "max(11vw, min(30vw, 18vh))" }}
+        >
+          <div data-sw className="relative" style={{ width: "var(--s)", aspectRatio: "180 / 141", opacity: 0 }}>
+            {/* درخشش بنفش پشت S */}
+            <svg
+              data-sglow
+              viewBox="0 0 180 141"
+              className="absolute inset-0 h-full w-full overflow-visible"
+              style={{ opacity: 0, filter: "blur(calc(var(--s) * 0.09))" }}
+              fill="none"
+            >
+              <g transform="translate(22 0) skewX(-14)">
+                <path d={S_PATH} strokeWidth="32" strokeLinejoin="round" stroke={VIOLET} strokeOpacity="0.9" />
               </g>
             </svg>
 
-            {/* خط عمودی وسط با دو ستاره */}
-            <rect x="50%" y="0" width="2" height="100%" fill="url(#siryx-ld-vline)" transform="translate(-1 0)" />
-            {["14%", "82.5%"].map((y, i) => (
-              <svg key={y} x="50%" y={y} overflow="visible" className="siryx-ld-twinkle" style={{ "--dl": `${i * 0.9}s` }}>
-                <path
-                  d="M0 -15 2.8 -2.8 15 0 2.8 2.8 0 15 -2.8 2.8 -15 0 -2.8 -2.8Z"
-                  style={{ fill: "var(--color-primary)" }}
-                />
-              </svg>
-            ))}
-
-            {/* نقطه‌های پراکنده */}
-            {DOTS.map(([cx, cy, r], i) => (
-              <circle
-                key={i}
-                cx={cx}
-                cy={cy}
-                r={r}
-                className="siryx-ld-twinkle"
-                style={{ fill: "var(--color-primary)", "--d": `${3 + (i % 3)}s`, "--dl": `${(i * 0.4).toFixed(1)}s` }}
-              />
-            ))}
-          </g>
-        </g>
-
-        {/* درخشش: کپی تار شده‌ی اسم (جدا از خودِ اسم تا بشه جدا محوش کرد) */}
-        <g data-glow filter="url(#siryx-loader-blur)" style={{ opacity: 0 }}>
-          <text data-t className="font-michroma" style={{ fill: "var(--color-primary)" }} x="50%" y="50%">
-            {name}
-          </text>
-          <circle data-d r="0" style={{ fill: "var(--color-primary)" }} />
-        </g>
-
-        {/* اسم + نقطه‌ی بنفش (لایه‌ی دیدنی) */}
-        <g data-mark style={{ opacity: 0 }}>
-          <text
-            data-t
-            className="font-michroma"
-            fill="url(#siryx-loader-text)"
-            stroke="url(#siryx-loader-text)"
-            strokeLinejoin="round"
-            x="50%"
-            y="50%"
-          >
-            {name}
-          </text>
-          <circle data-d r="0" style={{ fill: "var(--color-primary)" }} />
-        </g>
-
-        {/* حلقه‌ی بنفش لبه‌ی پنجره‌ی نقطه موقع زوم */}
-        <g data-ringg fill="none" style={{ opacity: 0 }}>
-          <circle data-ring r="0" strokeWidth="14" strokeOpacity="0.16" style={{ stroke: "var(--color-primary)" }} />
-          <circle data-ring r="0" strokeWidth="2.5" style={{ stroke: "var(--color-primary)" }} />
-        </g>
-      </svg>
-
-      {/* بلوک زیر اسم: تگ‌لاین و نوار پیشرفت با درصد */}
-      <div
-        data-ui
-        className="absolute select-none font-michroma"
-        style={{ opacity: 0, "--fs": "100px" }}
-      >
-        <div
-          className="flex items-center justify-center whitespace-nowrap text-[#8a93a3]"
-          style={{
-            fontSize: "max(7px, calc(var(--fs) * 0.085))",
-            letterSpacing: "0.42em",
-            paddingLeft: "0.42em",
-            gap: "1.1em",
-          }}
-        >
-
-        </div>
-
-        <div className="relative" style={{ marginTop: "calc(var(--fs) * 0.2)" }}>
-          <div
-            className="w-full rounded-full border border-[color-mix(in_srgb,var(--color-primary)_40%,transparent)] bg-black/40 p-[3px]"
-            style={{ height: "max(12px, calc(var(--fs) * 0.15))" }}
-          >
-            <div
-              data-bar
-              className="h-full w-0 rounded-full bg-[linear-gradient(90deg,#6D4AFF,var(--color-primary)_55%,#DCD3FF)] shadow-[0_0_10px_-1px_var(--color-primary)]"
-            />
+            {/* خودِ S: چند لایه خط برای حس فلزی */}
+            <svg viewBox="0 0 180 141" className="relative h-full w-full overflow-visible" fill="none">
+              <defs>
+                <linearGradient id="siryx-ld-sbase" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="141">
+                  <stop offset="0" stopColor="#D9CEFF" />
+                  <stop offset="0.3" stopColor="#9E86FF" />
+                  <stop offset="0.62" stopColor="#5F43D6" />
+                  <stop offset="1" stopColor="#2B1A78" />
+                </linearGradient>
+                <linearGradient id="siryx-ld-shine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                  <stop offset="0.5" stopColor="#fff" stopOpacity="0.9" />
+                  <stop offset="1" stopColor="#fff" stopOpacity="0" />
+                </linearGradient>
+                <mask id="siryx-ld-smask" maskUnits="userSpaceOnUse" x="-40" y="-20" width="280" height="190">
+                  <path d={S_PATH} strokeWidth="26" strokeLinejoin="round" stroke="#fff" fill="none" />
+                </mask>
+              </defs>
+              <g transform="translate(22 0) skewX(-14)" strokeLinejoin="round">
+                <path d={S_PATH} strokeWidth="26" stroke="url(#siryx-ld-sbase)" />
+                <path d={S_PATH} strokeWidth="14" stroke={LAV} strokeOpacity="0.55" />
+                <path d={S_PATH} strokeWidth="4.5" stroke="#F4EFFF" strokeOpacity="0.9" transform="translate(0 -3)" />
+                <g mask="url(#siryx-ld-smask)">
+                  <rect data-shine x="-120" y="-20" width="70" height="190" fill="url(#siryx-ld-shine)" />
+                </g>
+              </g>
+            </svg>
           </div>
-          <span
-            data-pct
-            className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[var(--color-primary)]"
+
+          <div
+            className="flex"
             style={{
-              left: "100%",
-              paddingLeft: "calc(var(--fs) * 0.12)",
-              fontSize: "max(10px, calc(var(--fs) * 0.1))",
+              marginTop: "calc(var(--s) * 0.22)",
+              fontSize: "calc(var(--s) * 0.16)",
+              gap: "1.15em",
+              color: LAV_SOFT,
+              textShadow: "0 0 14px rgba(155,120,255,.55)",
             }}
           >
-            0%
-          </span>
+            {name.split("").map((ch, i) => (
+              <span key={i} data-letter className="inline-block font-michroma" style={{ opacity: 0 }}>
+                {ch}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* لبه‌ی روشن نور که موقع نمایان شدن سایت از چپ به راست می‌ره */}
+      <div
+        data-band
+        className="pointer-events-none absolute inset-y-0 left-0 will-change-transform"
+        style={{
+          width: "42vw",
+          opacity: 0,
+          transform: "translate3d(-100vw,0,0)",
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(110,80,240,.14) 45%, rgba(190,165,255,.5) 74%, rgba(255,255,255,.9) 80%, rgba(170,140,255,.28) 88%, transparent 100%)",
+        }}
+      />
     </div>
   );
 }

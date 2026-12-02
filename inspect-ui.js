@@ -1,0 +1,4 @@
+
+const fs=require('fs'); const ws=new WebSocket('ws://127.0.0.1:9222/devtools/page/A975D46F7F885EB0FEDD8010BB5E96C2');
+ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id===1){console.log('REVEALED',JSON.stringify(m.result?.result?.value));} if(m.id===2){fs.writeFileSync('C:/my-app/ui-inspected.png',Buffer.from(m.result.data,'base64'));console.log('CAPTURED');ws.close();}};
+ws.onopen=()=>{ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{returnByValue:true,expression:`(()=>{document.querySelector('[aria-label="در حال بارگذاری"]')?.remove();window.__siryxLoaded=true;window.dispatchEvent(new Event('siryx:loaded'));return {hero:!!document.querySelector('.hero-stage'),text:document.body.innerText.slice(0,200)}})()`}}));setTimeout(()=>ws.send(JSON.stringify({id:2,method:'Page.captureScreenshot',params:{format:'png'}})),3500);};

@@ -14,6 +14,8 @@
   --color-muted: #969CB0;
 
   --color-glow: rgba(124, 92, 255, 0.18);
+  --color-dots: rgba(173, 255, 47, 0.14);
+  --color-dots-muted: #2A3145;
   --color-on-primary: #FFFFFF;
 }
 
@@ -30,8 +32,11 @@
   --color-muted: #716D82;
 
   --color-glow: rgba(101, 71, 216, 0.12);
+  --color-dots: rgba(101, 71, 216, 0.30);
+  --color-dots-muted: rgba(101, 71, 216, 0.30);
   --color-on-primary: #FFFFFF;
-}::view-transition-old(root),
+}
+::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;

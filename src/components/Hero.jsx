@@ -303,12 +303,23 @@ export default function Hero() {
       }, root);
     };
 
+    let fallbackTimer = 0;
+    const onLoaded = () => {
+      window.clearTimeout(fallbackTimer);
+      play();
+    };
+
     if (window.__siryxLoaded) play();
-    else window.addEventListener("siryx:loaded", play, { once: true });
+    else {
+      window.addEventListener("siryx:loaded", onLoaded, { once: true });
+      // Avoid a permanently invisible hero if the loader event is missed.
+      fallbackTimer = window.setTimeout(play, 9500);
+    }
 
     return () => {
       cancelled = true;
-      window.removeEventListener("siryx:loaded", play);
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener("siryx:loaded", onLoaded);
       ctx?.revert();
     };
   }, []);

@@ -291,7 +291,7 @@ export default function Portfolio({
       {/* Dot Grid Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-40 [background-image:radial-gradient(circle,rgba(173,255,47,0.14)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 z-0 opacity-40 [background-image:radial-gradient(circle,var(--color-dots)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70"
       />
 
       <div className="relative z-10 mx-auto max-w-5xl">
