@@ -39,10 +39,11 @@ const pioneer = localFont({
 
 export const metadata = {
   title: {
-    default: "My App",
-    template: "%s | My App",
+    default: "Siryx",
+    template: "%s | Siryx",
   },
-  description: "Personal portfolio and creative studio website",
+  description:
+    "SIRYX یک استودیوی خلاق در زمینه طراحی و توسعه وب است؛ با تمرکز بر ساخت وب‌سایت‌های مدرن، تجربه کاربری جذاب و راهکارهای دیجیتال حرفه‌ای برای رشد کسب‌وکارها.",
 };
 
 export default function RootLayout({ children }) {
