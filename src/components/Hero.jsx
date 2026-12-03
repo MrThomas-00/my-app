@@ -3,6 +3,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useRef } from "react";
+import LavaLink from "./LavaLink";
 import gsap from "gsap";
 
 const LINES = [
@@ -17,7 +18,7 @@ const LINES = [
 ];
 
 const ACCENT = "اثر";
-const SUBTITLE = "از یه ایده شروع می‌کنیم و با طراحی و توسعه، بهش شکل می‌دیم.";
+const SUBTITLE = "از یه ایده شروع می‌کنیم و با طراحی و توسعه، بهش شکل می‌دیم";
 
 const OVERLAY = [
 
@@ -526,6 +527,8 @@ export default function Hero() {
 
         <p className="
           hero-fade max-w-[min(92vw,32rem)]
+          max-sm:mx-12 mt-4 text-center
+          text-[var(--color-muted)]
           text-sm leading-7 text-white/85
           [html[data-theme='light']_&]:text-[var(--color-muted)]
           opacity-0
@@ -542,6 +545,7 @@ export default function Hero() {
           sm:flex-row sm:gap-6
           md:gap-8
         ">
+          <div className="flex my-4 gap-4 sm:flex-row sm:gap-6 md:gap-8">
           <Link
             href="/about"
             className="
@@ -576,43 +580,8 @@ export default function Hero() {
               </svg>
             </span>
           </Link>
-
-          <Link
-            href="/projects"
-            className="
-              group flex items-center gap-2
-              rounded-full border border-[var(--color-primary)]
-              bg-[var(--color-bg)]/50
-              px-5 py-3 text-xs
-              text-[var(--color-text)]
-              shadow-[0_0_24px_var(--color-glow),inset_0_0_18px_var(--color-glow)]
-              backdrop-blur transition
-              hover:bg-[var(--color-primary)]
-              hover:text-[var(--color-on-primary)]
-              sm:gap-3 sm:px-7 sm:py-3.5 sm:text-sm
-              md:px-8 md:py-4
-            "
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="
-                size-4 text-[var(--color-primary)]
-                transition group-hover:translate-x-1
-                group-hover:text-[var(--color-on-primary)]
-                sm:size-5
-              "
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-
-            <span>دیدن کارهامون</span>
-          </Link>
+            <LavaLink />
+          </div>
         </div>
       </div>
     </section>

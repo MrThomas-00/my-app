@@ -108,3 +108,91 @@ body::after {
     scrollbar-color: var(--color-primary) transparent;
   }
 }
+
+/* TV Static Background */
+.tv-static {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #04020a;
+}
+
+.tv-static::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.tv-static::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 20%, #04020a 90%),
+    linear-gradient(
+      180deg,
+      transparent 49.5%,
+      rgba(124, 92, 255, 0.035) 50%,
+      transparent 50.5%
+    );
+}
+
+.specular-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--sb-base) 72%, transparent);
+  border-radius: var(--sb-radius);
+  color: var(--sb-text);
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--sb-blur));
+  backdrop-filter: blur(var(--sb-blur));
+  box-shadow: 0 10px 24px -14px rgba(0,0,0,.45);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+}
+.specular-button:hover {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--sb-line) 20%, transparent), 0 10px 30px -14px rgba(0,0,0,.55);
+}
+.specular-button:active { transform: scale(.97); }
+.specular-button:focus-visible { outline: 2px solid color-mix(in srgb, var(--sb-text) 60%, transparent); outline-offset: 4px; }
+.specular-button[aria-disabled="true"], .specular-button:disabled { opacity: .5; cursor: default; }
+.specular-button__shine {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1.2px;
+  background:
+    radial-gradient(ellipse 42% 120% at var(--sb-x) var(--sb-y),
+      var(--sb-line) 0%, color-mix(in srgb, var(--sb-line) 70%, transparent) 12%, transparent 72%),
+    conic-gradient(from 0deg,
+      color-mix(in srgb, var(--sb-line) 85%, transparent),
+      transparent 12%, color-mix(in srgb, var(--sb-base) 75%, transparent) 28%,
+      transparent 48%, color-mix(in srgb, var(--sb-line) 55%, transparent) 68%,
+      transparent 86%, color-mix(in srgb, var(--sb-line) 85%, transparent));
+  opacity: var(--sb-light);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--sb-line) 65%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
