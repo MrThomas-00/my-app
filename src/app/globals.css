@@ -114,7 +114,7 @@ body::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #04020a;
+  background: var(--color-bg);
 }
 
 .tv-static::before {
@@ -135,7 +135,7 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at center, transparent 20%, #04020a 90%),
+    radial-gradient(ellipse at center, transparent 20%, var(--color-bg) 90%),
     linear-gradient(
       180deg,
       transparent 49.5%,

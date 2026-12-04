@@ -329,7 +329,7 @@ export default function Hero() {
     <section
       ref={root}
       dir="rtl"
-      className="relative flex h-screen min-h-[640px] w-full select-none items-center justify-center overflow-x-clip bg-[var(--color-bg)] pb-20 pt-24 text-[var(--color-text)]"
+      className=" relative flex h-screen min-h-[640px] w-full select-none items-center justify-center overflow-x-clip bg-[var(--color-bg)] pb-20 pt-24 text-[var(--color-text)]"
     >
 
   

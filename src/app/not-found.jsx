@@ -2,7 +2,7 @@ import Link from "next/link";
 import FuzzyText from "@/components/FuzzyText";
 
 export const metadata = {
-  title: "صفحه پیدا نشد | SIRYX",
+  title: "صفحه پیدا نشد",
   robots: {
     index: false,
     follow: true,
@@ -13,14 +13,14 @@ export default function NotFound() {
   return (
     <main
       dir="rtl"
-      className="tv-static relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--bg)] px-6 text-center"
+      className="tv-static relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-6 text-center text-[#B9A6FF] [html[data-theme=light]_&]:text-[#6547D8]"
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/[0.09] blur-[120px]" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center">
-        <p className="mb-5 font-[family-name:var(--font-Michroma)] text-xs tracking-[0.5em] text-purple-400">
+        <p className="mb-5 font-[family-name:var(--font-Michroma)] text-xs tracking-[0.5em] text-[var(--color-primary)]">
           SIRYX / ERROR
         </p>
 
@@ -29,7 +29,7 @@ export default function NotFound() {
             fontSize="clamp(110px, 25vw, 230px)"
             fontWeight={900}
             fontFamily="Michroma"
-            color="#B9A6FF"
+            color="currentColor"
             baseIntensity={0.15}
             hoverIntensity={0.65}
             fuzzRange={35}
@@ -48,11 +48,11 @@ export default function NotFound() {
           </FuzzyText>
         </div>
 
-        <h2 className="mt-8 text-2xl font-bold text-[var(--text)] md:text-3xl">
+        <h2 className="mt-8 text-2xl font-bold text-[var(--color-text)] md:text-3xl">
           این صفحه وجود نداره!
         </h2>
 
-        <p className="mx-auto mt-4 max-sm:mx-12 max-w-md text-sm leading-8 text-[var(--muted)] md:text-base">
+        <p className="mx-auto mt-4 max-sm:mx-12 max-w-md text-sm leading-8 text-[var(--color-muted)] md:text-base">
           انگار مسیری که دنبالش بودی توی این دنیا پیدا نشد.
           شاید بهتر باشه برگردی و از یه مسیر دیگه ادامه بدی.
         </p>
@@ -96,7 +96,7 @@ export default function NotFound() {
           </Link>
       </div>
 
-      <div className="absolute bottom-8 font-[family-name:var(--font-Michroma)] text-[10px] tracking-[0.3em] text-[var(--muted)]/40">
+      <div className="absolute bottom-8 font-[family-name:var(--font-Michroma)] text-[10px] tracking-[0.3em] text-[var(--color-muted)]/60">
         SIRYX DIGITAL STUDIO © 2026
       </div>
     </main>

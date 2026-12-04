@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SILVER =
-  "bg-linear-to-b from-[#202833] via-[#596575] to-[#111820] bg-clip-text text-transparent [text-shadow:0_2px_12px_rgba(0,0,0,0.12)] [html[data-theme='dark']_&]:bg-linear-to-b [html[data-theme='dark']_&]:from-white [html[data-theme='dark']_&]:via-[#dfe3ea] [html[data-theme='dark']_&]:to-[#8f98a8] [html[data-theme='dark']_&]:[text-shadow:0_0_16px_rgba(255,255,255,0.16)]";
+  "text-[var(--color-text)]";
 
 const LIME_GLOW =
   "text-[var(--color-primary)] [text-shadow:0_0_22px_color-mix(in_srgb,var(--color-primary)_28%,transparent)] [html[data-theme='dark']_&]:[text-shadow:0_0_30px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]";
@@ -154,16 +154,13 @@ export default function RevealSection() {
               <div className="relative z-[2] h-[190px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] md:h-[360px]">
                 <video
                   src="./Coding.mp4"
-                  alt="محیط کار طراحی و توسعه وب"
                   loop
                   autoPlay
                   muted
                   playsInline
-                  className="reveal-image h-full w-full object-cover grayscale brightness-75"
+                  className="reveal-image h-full w-full object-cover grayscale brightness-75 "
                 />
-
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--color-bg)_0%,transparent_55%)] opacity-80" />
-
+                <div className="[html[data-theme='light']_&]:opacity-45 pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--color-bg)_0%,transparent_55%)] opacity-80" />
                 <div className="pointer-events-none absolute inset-0 bg-[var(--color-primary)] opacity-[0.07] mix-blend-overlay" />
               </div>
             </div>

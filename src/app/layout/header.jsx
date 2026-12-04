@@ -77,14 +77,6 @@ const prefersReduced = () =>
 const TAIL = 0.5
 
 const isPathActive = (pathname, path) => (path === '/' ? pathname === '/' : pathname.startsWith(path))
-const getInitialTheme = () => {
-  try {
-    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
-  } catch {
-    return 'dark'
-  }
-}
-
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]'
 
@@ -151,7 +143,8 @@ function ThemeToggle({ theme, onToggle, ...rest }) {
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setTheme] = useState('dark')
+  const themePersistReady = useRef(false)
   const pathname = usePathname()
 
   const headerRef = useRef(null)
@@ -178,7 +171,21 @@ export default function Header() {
   const activeIndex = navLinks.findIndex((l) => isPathActive(pathname, l.path))
 
   useEffect(() => {
+    let savedTheme = 'dark'
+    try {
+      savedTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+    } catch {
+    }
+    document.documentElement.dataset.theme = savedTheme
+    setTheme(savedTheme)
+  }, [])
+
+  useEffect(() => {
     document.documentElement.dataset.theme = theme
+    if (!themePersistReady.current) {
+      themePersistReady.current = true
+      return
+    }
     try {
       localStorage.setItem('theme', theme)
     } catch {
