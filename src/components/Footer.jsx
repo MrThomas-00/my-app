@@ -65,7 +65,7 @@ export default function Footer({
   links = defaultLinks,
   socials = defaultSocials,
   city = "تهران، ایران",
-  makers = "SIR و th0mas",
+  makers = "SIRYX",
 }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
