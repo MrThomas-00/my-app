@@ -8,10 +8,10 @@ export default function LavaLink() {
       href="/projects"
       size="md"
       radius={999}
-      tint="#100D1C"
+      tint="var(--hero-button-tint)"
       tintOpacity={0.96}
       blur={2}
-      textColor="#F5F3FF"
+      textColor="var(--hero-button-text)"
       lineColor="#E6DEFF"
       baseColor="#7C5CFF"
       intensity={1.35}
@@ -21,7 +21,7 @@ export default function LavaLink() {
       className="group !text-xs gap-3 border border-[#7C5CFF]/50 px-6 py-3.5 font-normal shadow-[0_8px_30px_rgba(70,42,150,0.18)] transition-transform duration-300 hover:-translate-y-0.5 sm:!text-sm sm:px-8 sm:py-4"
     >
       <span>دیدن کارهامون</span>
-      <svg viewBox="0 0 24 24" className="size-4 text-[#C9B9FF] transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="size-4 text-[var(--hero-button-icon)] transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
     </SpecularButton>

@@ -3,11 +3,11 @@ import About from "@/components/AboutSection";
 import Hero from "@/components/Hero";
 import RevealSection from "@/components/RevealSection";
 import Services from "@/components/Services";
-import Footer from "@/components/Footer";
+
 
 
 export const metadata = {
-  title: "خانه",
+  title: "Siryx | خانه",
 };
 
 export default function Home() {
@@ -20,7 +20,7 @@ export default function Home() {
 <About
   image={
     <video
-      src="/AboutVideo.mp4"
+      src="/videos/AboutVideo.mp4"
       autoPlay
       muted
       playsInline
@@ -29,7 +29,7 @@ export default function Home() {
     />
   }
 />
-      <Footer />
+
     </main>
   );
 }

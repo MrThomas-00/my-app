@@ -12,6 +12,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <main
+      data-no-loader
       dir="rtl"
       className="tv-static relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-6 text-center text-[#B9A6FF] [html[data-theme=light]_&]:text-[#6547D8]"
     >

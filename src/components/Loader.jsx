@@ -236,6 +236,12 @@ export default function Loader({
   const [done, setDone] = useState(false);
 
   useIsoLayoutEffect(() => {
+    if (document.querySelector("[data-no-loader]")) {
+      window.__siryxLoaded = true;
+      setDone(true);
+      return;
+    }
+
     if (oncePerSession && sessionStorage.getItem("siryx-loaded")) {
       window.__siryxLoaded = true;
       setDone(true);

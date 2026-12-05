@@ -42,9 +42,9 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-8 focus-visi
 
 // ::before is the accent plate peeking out, ::after is the face.
 const PRIMARY = [
-  "group/cta relative isolate flex min-h-14 min-w-60 items-center justify-between gap-8 ps-[30px] pe-[34px] text-[15px] font-bold text-(--color-bg) transition-colors duration-300 hover:text-(--color-on-primary)",
+  "group/cta relative isolate flex min-h-14 min-w-60 items-center justify-between gap-8 ps-[30px] pe-[34px] text-[15px] font-bold text-(--color-bg) transition-colors duration-300 hover:text-(--color-on-primary) [html[data-theme='light']_&]:text-(--color-text)",
   "before:absolute before:inset-0 before:-z-10 before:translate-x-1 before:translate-y-0.5 before:bg-(--color-primary) before:transition before:duration-300 hover:before:translate-x-[7px] hover:before:translate-y-1 motion-reduce:before:transition-none",
-  "after:absolute after:inset-0 after:-z-10 after:bg-(--color-text) after:transition after:duration-300 hover:after:bg-(--color-primary) motion-reduce:after:transition-none",
+  "after:absolute after:inset-0 after:-z-10 after:bg-(--color-text) after:transition after:duration-300 hover:after:bg-(--color-primary) motion-reduce:after:transition-none [html[data-theme='light']_&]:after:bg-(--color-surface)",
   "before:[clip-path:polygon(12px_0,100%_0,100%_calc(100%_-_14px),calc(100%_-_14px)_100%,0_100%,0_12px)] after:[clip-path:polygon(12px_0,100%_0,100%_calc(100%_-_14px),calc(100%_-_14px)_100%,0_100%,0_12px)]",
   "@min-[700px]:min-w-[190px] @min-[700px]:ps-6 @min-[700px]:pe-[26px]",
   "@min-[1100px]:min-h-[max(48px,calc(64*var(--u)))] @min-[1100px]:min-w-[calc(314*var(--u))] @min-[1100px]:ps-[calc(37*var(--u))] @min-[1100px]:pe-[calc(38*var(--u))] @min-[1100px]:text-[length:max(14px,calc(22*var(--u)))]",
@@ -52,7 +52,7 @@ const PRIMARY = [
 ].join(" ");
 
 const SECONDARY = [
-  "relative inline-block py-2.5 text-[14px] text-(--color-muted) transition-colors duration-300 hover:text-(--color-text) @min-[1100px]:text-[length:max(13px,calc(20*var(--u)))]",
+  "relative inline-block py-2.5 text-[14px] text-(--color-muted) transition-colors duration-300 hover:text-(--color-text) [html[data-theme='light']_&]:text-(--color-primary) [html[data-theme='light']_&]:hover:text-(--color-text) @min-[1100px]:text-[length:max(13px,calc(20*var(--u)))]",
   "before:absolute before:inset-x-0 before:bottom-0 before:h-px before:bg-(--color-border)",
   "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-[0.35] after:bg-(--color-primary) after:transition-transform after:duration-[400ms] hover:after:scale-x-100 motion-reduce:after:transition-none",
   FOCUS,

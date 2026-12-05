@@ -334,7 +334,7 @@ export default function Hero() {
 
   
       <img
-        src="/MainTree.png"
+        src="/images/MainTree.png"
         alt=""
         aria-hidden="true"
         draggable={false}

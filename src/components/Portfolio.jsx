@@ -8,7 +8,27 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const AMPLITUDE = 36;
+
+// ───── دوربین روی عکس پروژه‌ها ─────
+const ZOOM = 2; // مقدار زوم
+const MOVE = 0.9; // زمان حرکت تا هر گوشه (ثانیه)
+const HOLD = 0.7; // مکث روی هر گوشه (ثانیه)
+const DWELL = 5000; // بدون موس: بعد از این‌قدر ماندن روی عکس اجرا شود (میلی‌ثانیه)
+// ترتیب گوشه‌ها: بالا چپ، بالا راست، پایین چپ، پایین راست  [x, y]
+const CORNERS = [
+  [0, 0],
+  [1, 0],
+  [0, 1],
+  [1, 1],
+];
 const FADE = 120;
+
+// گوشه‌های بریده‌ی قاب تصویر (هماهنگ با سکشن About)
+const CUT =
+  "[clip-path:polygon(24px_0,100%_0,100%_calc(100%_-_24px),calc(100%_-_24px)_100%,0_100%,0_24px)]";
+
+// شماره‌ی پروژه با رقم فارسی: ۰۱، ۰۲ ...
+const faNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -30,7 +50,7 @@ const defaultProjects = [
     description: "ابزاری برای اینکه تیم‌های کوچک کارهای روزانه‌شون رو راحت‌تر برنامه‌ریزی و پیگیری کنن.",
     category: "اپلیکیشن",
     tags: ["React Native", "Firebase"],
-    image: "",
+    image: "./images/lady2.jpg",
     link: "/projects",
   },
   {
@@ -86,7 +106,7 @@ export default function Portfolio({
       const extra = Math.max(0, Math.round(rr.bottom - lr.bottom));
       const H = h + extra;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
-      const cx = desktop ? w / 2 : 14;
+      const cx = desktop ? w / 2 : w - 14; // موبایل: خط سمت راست (شروع خواندن)
       const jx = Math.round(lr.left - rr.left + cx);
 
       const nodes = Array.from(list.querySelectorAll("[data-item]")).map(
@@ -192,6 +212,14 @@ export default function Portfolio({
         .fromTo(light, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" });
 
       items.forEach((item, i) => {
+        // پروژه‌ای که وسط صفحه است برجسته می‌شود
+        ScrollTrigger.create({
+          trigger: item,
+          start: "top center",
+          end: "bottom center",
+          onToggle: (self) => item.toggleAttribute("data-active", self.isActive),
+        });
+
         const content = item.querySelector("[data-content]");
         const ring = `[data-ring="${i}"]`;
         const core = `[data-core="${i}"]`;
@@ -244,6 +272,12 @@ export default function Portfolio({
             duration: { min: 0.25, max: 0.7 },
             ease: "power2.inOut",
             snapTo: (progress, self) => {
+              // اگه پروژه‌ای در صفحه جا نمی‌شه، اسنپ نکن تا هیچ بخشی غیرقابل‌دیدن نشه
+              const tooTall = items.some(
+                (li) => li.querySelector("[data-content]").offsetHeight > window.innerHeight * 0.92
+              );
+              if (tooTall) return progress;
+
               const pts = points();
               const first = pts[0];
               const last = pts[pts.length - 1];
@@ -277,8 +311,121 @@ export default function Portfolio({
       }
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      rootRef.current?.querySelectorAll("[data-item]").forEach((li) => li.removeAttribute("data-active"));
+    };
   }, [geo, snap]);
+
+  // ───── زوم دوربین روی گوشه‌های عکس ─────
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const shots = Array.from(root.querySelectorAll("[data-shot]"));
+    const cameraOf = (shot) => shot.querySelector("[data-camera]");
+    let current = null; // عکسی که الان دوربین رویش است
+    let hovered = null;
+    let dwellTimer;
+
+    // با مبدأ بالا-چپ، این جابه‌جایی دقیقاً گوشه‌ی موردنظر را در قاب نگه می‌دارد
+    const shift = (side) => -(ZOOM - 1) * 100 * side;
+
+    const stop = () => {
+      if (!current) return;
+      const camera = cameraOf(current);
+      current = null;
+      gsap.killTweensOf(camera);
+      gsap.to(camera, { scale: 1, xPercent: 0, yPercent: 0, duration: 0.6, ease: "power2.out" });
+    };
+
+    const play = (shot) => {
+      if (current === shot) return;
+      stop();
+      current = shot;
+      const camera = cameraOf(shot);
+      gsap.killTweensOf(camera);
+      gsap.set(camera, { transformOrigin: "0 0" });
+
+      const tl = gsap.timeline({
+        defaults: { duration: MOVE, ease: "power2.inOut" },
+        onUpdate: () => {
+          if (!camera.isConnected) tl.kill();
+        },
+      });
+      CORNERS.forEach(([x, y], i) => {
+        tl.to(camera, { scale: ZOOM, xPercent: shift(x), yPercent: shift(y) }, i === 0 ? 0 : `+=${HOLD}`);
+      });
+      tl.to(camera, { scale: 1, xPercent: 0, yPercent: 0 }, `+=${HOLD}`);
+      tl.eventCallback("onComplete", () => {
+        if (current === shot) current = null;
+      });
+    };
+
+    // چه مقدار از عکس داخل صفحه است (۰ تا ۱)
+    const visibility = (shot) => {
+      const r = shot.getBoundingClientRect();
+      const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      return Math.max(0, seen) / Math.min(r.height, window.innerHeight);
+    };
+
+    // عکسی که کاربر رویش ایستاده: تقریباً کامل دیده می‌شود و از همه به وسط صفحه نزدیک‌تر است
+    const watched = () => {
+      const distance = (shot) => {
+        const r = shot.getBoundingClientRect();
+        return Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+      };
+      return shots.filter((shot) => visibility(shot) >= 0.8).sort((a, b) => distance(a) - distance(b))[0];
+    };
+
+    const startDwell = () => {
+      clearTimeout(dwellTimer);
+      dwellTimer = setTimeout(() => {
+        const shot = hovered || watched();
+        if (shot && !document.hidden) play(shot);
+      }, DWELL);
+    };
+
+    // با هر اسکرول شمارش ۵ ثانیه از اول شروع می‌شود
+    const onScroll = () => {
+      if (current && current !== hovered && visibility(current) < 0.5) stop();
+      startDwell();
+    };
+
+    const cleanups = shots.map((shot) => {
+      let hoverTimer;
+      // مکث خیلی کوتاه تا عبور سریع موس هنگام اسکرول چیزی را اجرا نکند
+      const enter = (e) => {
+        if (e.pointerType !== "mouse") return;
+        hovered = shot;
+        hoverTimer = setTimeout(() => play(shot), 120);
+      };
+      const leave = (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(hoverTimer);
+        if (hovered === shot) hovered = null;
+        if (current === shot) stop();
+      };
+      shot.addEventListener("pointerenter", enter);
+      shot.addEventListener("pointerleave", leave);
+      return () => {
+        clearTimeout(hoverTimer);
+        shot.removeEventListener("pointerenter", enter);
+        shot.removeEventListener("pointerleave", leave);
+        gsap.killTweensOf(cameraOf(shot));
+        gsap.set(cameraOf(shot), { clearProps: "transform" });
+      };
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    startDwell();
+
+    return () => {
+      clearTimeout(dwellTimer);
+      window.removeEventListener("scroll", onScroll);
+      cleanups.forEach((fn) => fn());
+    };
+  }, [projects]);
 
   return (
     <section
@@ -291,25 +438,26 @@ export default function Portfolio({
       {/* Dot Grid Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-40 [background-image:radial-gradient(circle,var(--color-dots)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70"
+        className="pointer-events-none absolute inset-0 z-0 opacity-90 [background-image:radial-gradient(circle,var(--color-dots-muted,var(--color-border))_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl">
-<header className="w-full text-center">
-  <div className="flex items-center justify-center gap-4">
-    <span className="h-[2px] rounded-full flex-1 max-w-24 bg-gradient-to-r from-transparent to-[var(--color-primary)] opacity-70" />
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <header className="mx-auto max-w-2xl text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/70 px-4 py-2 text-[10px] font-michroma tracking-[0.2em] text-[var(--color-muted)] shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)]" />
+            SELECTED WORKS
+          </div>
+          <div className="flex items-center justify-center gap-3 sm:gap-5">
+            <span className="h-px w-8 rounded-full bg-gradient-to-r from-transparent to-[var(--color-primary)] opacity-70 sm:w-16" />
+            <h2 className="shrink-0 text-4xl font-lalezar leading-tight sm:text-6xl">
+              {title}{title2 ? <span className="text-[var(--color-primary)]">{title2}</span> : null}
+            </h2>
+            <span className="h-px w-8 rounded-full bg-gradient-to-l from-transparent to-[var(--color-primary)] opacity-70 sm:w-16" />
+          </div>
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-8 text-[var(--color-muted)] sm:text-base">{subtitle}</p>
+        </header>
 
-    <h2 className="shrink-0 text-3xl sm:text-5xl font-lalezar">
-      {title}{title2 ? <span className="text-[var(--color-primary)]">{title2}</span> : null}
-    </h2>
-
-    <span className="h-[2px] rounded-full flex-1 max-w-24 bg-gradient-to-l from-transparent to-[var(--color-primary)] opacity-70" />
-  </div>
-
-  <p className="mt-4 leading-8 opacity-70">{subtitle}</p>
-</header>
-
-        <div ref={listRef} data-list className="relative mt-16">
+        <div ref={listRef} data-list className="relative mt-14 sm:mt-20">
           {geo.h > 0 && (
             <svg
               aria-hidden="true"
@@ -371,14 +519,14 @@ export default function Portfolio({
                     cy={n.y}
                     r="0"
                     strokeWidth="2"
-                    style={{ fill: "var(--color-bg)", stroke: "var(--color-surface)" }}
+                    style={{ fill: "var(--color-bg)", stroke: "var(--color-border)" }}
                   />
                   <circle
                     data-core={i}
                     cx={n.x}
                     cy={n.y}
                     r="0"
-                    style={{ fill: "var(--color-primary)" }}
+                    style={{ fill: "var(--color-primary)", filter: "drop-shadow(0 0 6px var(--color-primary))" }}
                   />
                 </g>
               ))}
@@ -387,39 +535,66 @@ export default function Portfolio({
 
           <ul className="relative z-10">
             {projects.map((project, i) => {
-              const { title, description, category, tags = [], image, link } =
-                project;
+              const { title, description, category, tags = [], image, link } = project;
               const imageOnLeft = i % 2 === 0;
+              const number = faNumber.format(i + 1);
+
+              const media = image ? (
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
+              ) : (
+                // جای خالی تا وقتی تصویر اضافه شود
+                <div className="relative flex size-full items-center justify-center [background-image:linear-gradient(150deg,var(--color-surface),var(--color-secondary)_70%)]">
+                  <div className="absolute inset-0 [background-image:radial-gradient(var(--color-border)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(closest-side,black,transparent)]" />
+                  <div dir="ltr" className="absolute inset-x-0 top-0 flex gap-1.5 border-b border-[var(--color-border)] px-7 py-3.5">
+                    <span className="size-1.5 rounded-full bg-[var(--color-primary)]" />
+                    <span className="size-1.5 rounded-full bg-[var(--color-border)]" />
+                    <span className="size-1.5 rounded-full bg-[var(--color-border)]" />
+                  </div>
+                  <span className="relative font-lalezar text-8xl leading-none text-[var(--color-primary)] opacity-40 transition-opacity duration-500 group-hover/media:opacity-80 motion-reduce:transition-none">
+                    {title.slice(0, 1)}
+                  </span>
+                </div>
+              );
+
+              const frame = (
+                <div className={`size-full bg-[var(--color-border)] p-px transition-colors duration-500 group-hover/media:bg-[var(--color-primary)] group-data-active/item:bg-[color-mix(in_srgb,var(--color-primary)_55%,var(--color-border))] ${CUT}`}>
+                  <div className={`size-full overflow-hidden bg-[var(--color-secondary)] ${CUT}`}>
+                    {/* GSAP فقط همین لایه را زوم می‌کند */}
+                    <div data-camera className="size-full">
+                      {media}
+                    </div>
+                  </div>
+                </div>
+              );
 
               return (
-                <li
-                  key={project.id}
-                  data-item
-                  className="py-14 pl-11 md:py-24 md:pl-0"
-                >
-                  <article
-                    data-content
-                    className="grid items-center gap-8 md:grid-cols-2 md:gap-x-28"
-                  >
-                    <div
-                      className={`order-2 ${
-                        imageOnLeft ? "md:order-1" : "md:order-2"
-                      }`}
-                    >
-                      <span className="text-sm opacity-60 font-vazirmatn">{category}</span>
-                      <h3 className="mt-2 text-2xl leading-snug font-lalezar!">
-                        {title}
-                      </h3>
-                      <p className="mt-3 max-w-md leading-8 opacity-70 font-vazirmatn ">
-                        {description}
-                      </p>
+                <li key={project.id} data-item className="group/item py-10 pr-11 md:py-20 md:pr-0">
+                  <article data-content className="grid items-center gap-7 md:grid-cols-2 md:gap-x-28">
+                    <div className={`order-2 min-w-0 ${imageOnLeft ? "md:order-1" : "md:order-2"}`}>
+                      <div className="flex items-center gap-3">
+                        <span className="font-lalezar text-3xl leading-none text-[var(--color-primary)]">{number}</span>
+                        <span aria-hidden="true" className="h-px w-8 bg-[var(--color-border)] transition-all duration-500 group-data-active/item:w-14 group-data-active/item:bg-[var(--color-primary)]" />
+                        <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-secondary)] px-3 py-1 font-vazirmatn text-xs text-[var(--color-muted)]">
+                          {category}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 text-3xl leading-snug font-lalezar! md:text-4xl">{title}</h3>
+                      <p className="mt-3 max-w-md font-vazirmatn leading-8 text-[var(--color-muted)]">{description}</p>
 
                       {tags.length > 0 && (
-                        <ul className="mt-5 flex flex-wrap gap-2 font-vazirmatn">
+                        <ul className="mt-5 flex flex-wrap gap-2">
                           {tags.map((tag) => (
                             <li
                               key={tag}
-                              className="rounded-full border border-[var(--color-border)] px-3 py-1.5 font-michroma text-[9px] text-[var(--color-muted)]"
+                              dir="auto"
+                              className="rounded-md border border-[var(--color-border)] px-2.5 py-1 font-vazirmatn text-xs text-[var(--color-muted)]"
                             >
                               {tag}
                             </li>
@@ -430,32 +605,51 @@ export default function Portfolio({
                       {link && (
                         <Link
                           href={link}
-                          className="mt-6 inline-block rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
+                          aria-label={`دیدن پروژه: ${title}`}
+                          className="group mt-7 inline-flex items-center gap-3 rounded-full border border-[var(--color-primary)] py-2 pr-6 pl-2 text-sm text-[var(--color-text)] shadow-[0_0_24px_var(--color-glow),inset_0_0_18px_var(--color-glow)] transition-colors duration-300 hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
                         >
-                          دیدن پروژه
+                          <span className="font-vazirmatn">دیدن پروژه</span>
+                          <span className="flex size-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] transition duration-300 group-hover:-translate-x-1 group-hover:bg-[var(--color-on-primary)] group-hover:text-[var(--color-primary)]">
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="size-4"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M17 17 7 7M16 7H7v9" />
+                            </svg>
+                          </span>
                         </Link>
                       )}
                     </div>
 
-                    <div
-                      className={`order-1 aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--color-surface)] bg-[var(--color-secondary)] ${
-                        imageOnLeft ? "md:order-2" : "md:order-1"
-                      }`}
-                    >
-                      {image ? (
-                        <img
-                          src={image}
-                          alt={title}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
+                    <div data-shot className={`group/media relative order-1 aspect-[4/3] min-w-0 ${imageOnLeft ? "md:order-2" : "md:order-1"}`}>
+                      {link ? (
+                        // لینک تکراری است، پس از ترتیب Tab و صفحه‌خوان حذف می‌شود
+                        <Link href={link} tabIndex={-1} aria-hidden="true" className="block size-full">
+                          {frame}
+                        </Link>
                       ) : (
-                        <div className="flex h-full items-end p-5">
-                          <span className="text-7xl font-bold text-[var(--color-surface)]">
-                            {title.slice(0, 1)}
-                          </span>
-                        </div>
+                        frame
                       )}
+
+                      {/* گوشه‌های رنگی قاب */}
+                      {["-top-px -left-px", "-right-px -bottom-px rotate-180"].map((position) => (
+                        <svg
+                          key={position}
+                          aria-hidden="true"
+                          viewBox="0 0 54 56"
+                          fill="none"
+                          strokeWidth="3"
+                          className={`pointer-events-none absolute h-14 w-[54px] overflow-visible stroke-[var(--color-primary)] opacity-50 transition-opacity duration-500 [filter:drop-shadow(0_0_5px_var(--color-primary))] group-hover/media:opacity-100 group-data-active/item:opacity-100 ${position}`}
+                        >
+                          <path d="M1.5 55V24L24 1.5H53" />
+                        </svg>
+                      ))}
                     </div>
                   </article>
                 </li>

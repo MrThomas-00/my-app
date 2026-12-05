@@ -216,7 +216,7 @@ export default function Services() {
       >
         <video
           className="h-full w-full object-cover object-center opacity-[0.24]  [html[data-theme='light']_&]:opacity-[0.51]"
-          src="/Laptop.mp4"
+          src="/videos/Laptop.mp4"
           autoPlay
           muted
           loop

@@ -153,7 +153,7 @@ export default function RevealSection() {
 
               <div className="relative z-[2] h-[190px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] md:h-[360px]">
                 <video
-                  src="./Coding.mp4"
+                  src="/videos/Coding.mp4"
                   loop
                   autoPlay
                   muted
