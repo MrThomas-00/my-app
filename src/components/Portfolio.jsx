@@ -41,7 +41,7 @@ const defaultProjects = [
       "یه فروشگاه آنلاین با سبد خرید، فیلتر محصولات و فرایند پرداخت ساده.",
     category: "وب‌سایت",
     tags: ["React", "Tailwind", "Node.js"],
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-27-02.png",
     link: "/projects",
   },
   {
@@ -50,7 +50,7 @@ const defaultProjects = [
     description: "ابزاری برای اینکه تیم‌های کوچک کارهای روزانه‌شون رو راحت‌تر برنامه‌ریزی و پیگیری کنن.",
     category: "اپلیکیشن",
     tags: ["React Native", "Firebase"],
-    image: "./images/lady2.jpg",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-29-31.png",
     link: "/projects",
   },
   {
@@ -59,7 +59,7 @@ const defaultProjects = [
     description: "طراحی هویت بصری یک کافه‌رستوران؛ از لوگو و منو تا بسته‌بندی.",
     category: "برندینگ",
     tags: ["لوگو", "منو", "بسته‌بندی"],
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-32-50.png",
     link: "",
   },
   {
@@ -68,7 +68,7 @@ const defaultProjects = [
     description: "نمایش آمار فروش با نمودارهای روشن و گزارش‌هایی که راحت می‌شه خروجی گرفت.",
     category: "وب‌سایت",
     tags: ["React", "Recharts"],
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-37-34.png",
     link: "/projects",
   },
   {
@@ -77,7 +77,7 @@ const defaultProjects = [
     description: "نمایش آمار فروش با نمودارهای روشن و گزارش‌هایی که راحت می‌شه خروجی گرفت.",
     category: "وب‌سایت",
     tags: ["React", "Recharts"],
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-39-18.png",
     link: "/projects",
   },
 ];

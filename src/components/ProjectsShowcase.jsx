@@ -33,7 +33,7 @@ const defaultProjects = [
     subtitle: "سایت استودیو دیجیتال",
     subtitleAccent: "سیریکس",
     description: "یک وب‌سایت مدرن و مینیمال برای معرفی استودیو طراحی ما با تمرکز بر تجربه کاربری و انیمیشن‌های روان.",
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-27-02.png",
     tech: ["React", "Next.js", "Tailwind", "GSAP"],
     link: "/projects",
     detailsLink: "/projects",
@@ -45,7 +45,7 @@ const defaultProjects = [
     subtitle: "فروشگاه آنلاین",
     subtitleAccent: "لوازم خانگی",
     description: "یه فروشگاه آنلاین با سبد خرید، فیلتر محصولات و فرایند پرداخت ساده.",
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-29-31.png",
     tech: ["React", "Tailwind", "Node.js"],
     link: "/projects",
     detailsLink: "/projects",
@@ -57,7 +57,7 @@ const defaultProjects = [
     subtitle: "اپلیکیشن",
     subtitleAccent: "مدیریت وظایف",
     description: "ابزاری برای اینکه تیم‌های کوچک کارهای روزانه‌شون رو راحت‌تر برنامه‌ریزی و پیگیری کنن.",
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-32-50.png",
     tech: ["React Native", "Firebase"],
     link: "/projects",
     detailsLink: "/projects",
@@ -69,7 +69,7 @@ const defaultProjects = [
     subtitle: "هویت بصری",
     subtitleAccent: "کافه‌رستوران",
     description: "طراحی هویت بصری یک کافه‌رستوران؛ از لوگو و منو تا بسته‌بندی.",
-    image: "",
+    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-37-34.png",
     tech: ["لوگو", "منو", "بسته‌بندی"],
     link: "/projects",
   },
@@ -87,10 +87,6 @@ const BOX_CLASS = [
 ].join(" ");
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]";
-
-// قاب تصویر: برش بزرگ بالا-چپ و پایین-راست، برش کوچک دو گوشه‌ی دیگر
-const FRAME =
-  "[clip-path:polygon(var(--c)_0,calc(100%_-_var(--s))_0,100%_var(--s),100%_calc(100%_-_var(--c)),calc(100%_-_var(--c))_100%,var(--s)_100%,0_calc(100%_-_var(--s)),0_var(--c))]";
 
 const pad = (n) => String(n).padStart(2, "0");
 const external = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -116,8 +112,58 @@ function ArrowButton({ back, onClick, className }) {
   );
 }
 
+const TECH_LOGOS = {
+  "React": "https://cdn.simpleicons.org/react/61DAFB",
+  "Next.js": "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
+  "Tailwind": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+  "Tailwind CSS": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+  "GSAP": "https://cdn.simpleicons.org/greensock/88CE02",
+  "Node.js": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
+  "React Native": "https://cdn.simpleicons.org/react/61DAFB",
+  "Firebase": "https://cdn.simpleicons.org/firebase/FFCA28",
+  "TypeScript": "https://cdn.simpleicons.org/typescript/3178C6",
+  "JavaScript": "https://cdn.simpleicons.org/javascript/F7DF1E",
+  "HTML": "https://cdn.simpleicons.org/html5/E34F26",
+  "CSS": "https://cdn.simpleicons.org/css3/1572B6",
+  "Figma": "https://cdn.simpleicons.org/figma/F24E1E",
+  "MongoDB": "https://cdn.simpleicons.org/mongodb/47A248",
+  "Express": "https://cdn.simpleicons.org/express/FFFFFF",
+  "Python": "https://cdn.simpleicons.org/python/3776AB",
+  "Recharts": "https://cdn.simpleicons.org/recharts/FFFFFF",
+  "Vite": "https://cdn.simpleicons.org/vite/646CFF",
+  "Git": "https://cdn.simpleicons.org/git/F05032",
+  "GitHub": "https://cdn.simpleicons.org/github/FFFFFF",
+  "GitLab": "https://cdn.simpleicons.org/gitlab/FC6D26",
+  "Redux": "https://cdn.simpleicons.org/redux/764ABC",
+  "Zustand": "https://cdn.simpleicons.org/zustand/443E38",
+  "Sass": "https://cdn.simpleicons.org/sass/CC6699",
+  "Bootstrap": "https://cdn.simpleicons.org/bootstrap/7952B3",
+  "shadcn/ui": "https://cdn.simpleicons.org/shadcnui/FFFFFF",
+  "Framer Motion": "https://cdn.simpleicons.org/framer/0055FF",
+  "Three.js": "https://cdn.simpleicons.org/threedotjs/FFFFFF",
+  "WordPress": "https://cdn.simpleicons.org/wordpress/21759B",
+  "PHP": "https://cdn.simpleicons.org/php/777BB4",
+  "Laravel": "https://cdn.simpleicons.org/laravel/FF2D20",
+  "Supabase": "https://cdn.simpleicons.org/supabase/3FCF8E",
+  "PostgreSQL": "https://cdn.simpleicons.org/postgresql/4169E1",
+  "MySQL": "https://cdn.simpleicons.org/mysql/4479A1",
+  "Prisma": "https://cdn.simpleicons.org/prisma/2D3748",
+  "Docker": "https://cdn.simpleicons.org/docker/2496ED",
+  "GraphQL": "https://cdn.simpleicons.org/graphql/E10098",
+  "Vercel": "https://cdn.simpleicons.org/vercel/FFFFFF",
+  "Netlify": "https://cdn.simpleicons.org/netlify/00C7B7",
+  "Cloudflare": "https://cdn.simpleicons.org/cloudflare/F38020",
+  "Illustrator": "https://cdn.simpleicons.org/adobeillustrator/FF9A00",
+  "Photoshop": "https://cdn.simpleicons.org/adobephotoshop/31A8FF",
+  "After Effects": "https://cdn.simpleicons.org/adobeaftereffects/9999FF",
+  "Premiere Pro": "https://cdn.simpleicons.org/adobepremierepro/9999FF",
+  "Adobe XD": "https://cdn.simpleicons.org/adobexd/FF61F6",
+  "Canva": "https://cdn.simpleicons.org/canva/00C4CC",
+};
+
 function TechChip({ item }) {
   const { name, icon } = typeof item === "string" ? { name: item } : item;
+  const logo = icon || TECH_LOGOS[name];
   return (
     <li
       dir="ltr"
@@ -127,15 +173,15 @@ function TechChip({ item }) {
         aria-hidden="true"
         className="flex size-5 flex-none items-center justify-center text-[var(--color-primary)] @min-[1024px]:size-[max(16px,calc(30*var(--u)))] [&>svg]:size-full"
       >
-        {typeof icon === "string" ? (
+        {typeof logo === "string" ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={icon} alt="" className="size-full object-contain" />
+          <img src={logo} alt="" loading="lazy" className="size-full object-contain" />
         ) : (
-          (icon ?? (
+          logo ?? (
             <span className="flex size-full items-center justify-center rounded-full border border-current text-[0.7em] font-bold">
               {name.slice(0, 1)}
             </span>
-          ))
+          )
         )}
       </span>
       {name}
@@ -223,7 +269,7 @@ function Actions({ project, active }) {
             href={link}
             {...external(link)}
             aria-label={`مشاهده پروژه: ${title}${titleAccent}`}
-            className={`group/cta ${FOCUS} relative isolate flex min-h-12 items-center justify-center gap-5 px-6 text-[14px] font-bold text-[var(--hero-button-text)] transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-x-1 before:translate-y-0.5 before:bg-[var(--color-primary)] before:transition before:duration-300 before:[clip-path:polygon(10px_0,100%_0,100%_calc(100%_-_16px),calc(100%_-_16px)_100%,0_100%,0_10px)] after:absolute after:inset-0 after:-z-10 after:bg-[var(--hero-button-tint)] after:transition-colors after:duration-300 after:[clip-path:polygon(10px_0,100%_0,100%_calc(100%_-_16px),calc(100%_-_16px)_100%,0_100%,0_10px)] hover:text-[var(--color-on-primary)] hover:before:translate-x-[7px] hover:before:translate-y-1 hover:after:bg-[var(--color-primary)] @min-[1024px]:min-h-[max(48px,calc(73*var(--u)))] @min-[1024px]:min-w-[calc(275*var(--u))] @min-[1024px]:gap-[calc(32*var(--u))] @min-[1024px]:text-[length:max(14px,calc(22*var(--u)))]`}
+            className={`group/cta ${FOCUS} relative isolate flex min-h-12 items-center justify-center gap-5 px-6 text-[14px] font-bold text-[#111111] transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-x-1 before:translate-y-0.5 before:bg-[var(--color-primary)] before:transition before:duration-300 before:[clip-path:polygon(10px_0,100%_0,100%_calc(100%_-_16px),calc(100%_-_16px)_100%,0_100%,0_10px)] after:absolute after:inset-0 after:-z-10 after:bg-white after:transition-colors after:duration-300 after:[clip-path:polygon(10px_0,100%_0,100%_calc(100%_-_16px),calc(100%_-_16px)_100%,0_100%,0_10px)] hover:text-[var(--color-on-primary)] hover:before:translate-x-[7px] hover:before:translate-y-1 hover:after:bg-[var(--color-primary)] @min-[1024px]:min-h-[max(48px,calc(73*var(--u)))] @min-[1024px]:min-w-[calc(275*var(--u))] @min-[1024px]:gap-[calc(32*var(--u))] @min-[1024px]:text-[length:max(14px,calc(22*var(--u)))]`}
           >
             <span dir="rtl">مشاهده پروژه</span>
             <svg
@@ -264,6 +310,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
   const hasProjects = total > 0;
   const [current, setCurrent] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
+  const [imageOpen, setImageOpen] = useState(false);
   const index = Math.min(current, Math.max(total - 1, 0)); // اگه آرایه کوتاه‌تر شد
   const rootRef = useRef(null);
   const shownRef = useRef(0);
@@ -366,18 +413,20 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
       const d = directionRef.current;
 
       if (slides[from]) {
-        gsap.fromTo(
-          slides[from],
-          { visibility: "visible", zIndex: 0 },
-          { visibility: "visible", xPercent: -6 * d, duration: 0.8, ease: "power3.inOut", clearProps: "all" },
-        );
+        gsap.set(slides[from], { visibility: "visible", zIndex: 0, opacity: 1 });
+        gsap.to(slides[from], {
+          opacity: 0,
+          duration: 0.45,
+          ease: "power2.out",
+          onComplete: () => gsap.set(slides[from], { clearProps: "opacity,zIndex,visibility" }),
+        });
       }
+
       gsap.fromTo(
         slides[index],
-        { clipPath: d > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)", zIndex: 1 },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power3.inOut", clearProps: "all" },
+        { opacity: 0, zIndex: 1 },
+        { opacity: 1, duration: 0.65, ease: "power2.out", clearProps: "opacity,zIndex" },
       );
-      gsap.fromTo(slides[index].firstElementChild, { scale: 1.1 }, { scale: 1, duration: 1.1, ease: "power3.out", clearProps: "all" });
 
       q("[data-panels]").forEach((group, g) => {
         const parts = group.children[index]?.querySelectorAll("[data-part]");
@@ -394,13 +443,27 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
     return () => ctx.revert();
   }, [index]);
 
-  if (!total) return null;
-
   const many = total > 1;
   const near = (i) => seen.has(i) || [0, 1, total - 1].includes(Math.abs(i - index));
   const active = projects[index];
 
+  useEffect(() => {
+    if (!imageOpen) return;
+    const onEscape = (event) => {
+      if (event.key === "Escape") setImageOpen(false);
+    };
+    document.addEventListener("keydown", onEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onEscape);
+      document.body.style.overflow = "";
+    };
+  }, [imageOpen]);
+
+  if (!total) return null;
+
   return (
+    <>
     <section
       ref={rootRef}
       id={id}
@@ -440,83 +503,51 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
         <div className="min-w-0 [grid-area:visual]">
           <div data-enter-visual>
             <div
-              className="relative aspect-[666/634] w-full touch-pan-y [--c:30px] [--s:8px] @min-[1024px]:[--c:calc(42*var(--u))] @min-[1024px]:[--s:calc(8*var(--u))]"
+              className="group/project-image relative aspect-[8/5] w-full touch-pan-y overflow-hidden"
+              onClick={() => active.image && setImageOpen(true)}
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
               onPointerCancel={() => (swipeRef.current = null)}
             >
-              <div className={`size-full bg-[var(--color-border)] p-px ${FRAME}`}>
-                <div className={`relative size-full overflow-hidden bg-[var(--color-secondary)] ${FRAME}`}>
-                  {projects.map((project, i) => (
-                    <div key={project.id} data-slide className={`absolute inset-0 overflow-hidden ${i === index ? "" : "invisible"}`}>
-                      <div className="relative size-full">
-                        {project.image && near(i) ? (
-                          <Image
-                            src={project.image}
-                            alt={`${project.title}${project.titleAccent ?? ""}`}
-                            fill
-                            sizes="(min-width: 1024px) 40vw, (min-width: 640px) 600px, 92vw"
-                            className="object-cover select-none"
-                            draggable={false}
-                          />
-                        ) : (
-                          <div className="flex size-full flex-col items-center justify-center gap-3 [background-image:linear-gradient(150deg,var(--color-surface),var(--color-secondary)_70%)]">
-                            <span dir="auto" className="text-4xl font-extrabold text-[var(--color-muted)] opacity-50">
-                              {project.title}
-                              {project.titleAccent}
-                            </span>
-                            <span dir="rtl" className="text-xs text-[var(--color-muted)]">
-                              جای تصویر پروژه
-                            </span>
-                          </div>
-                        )}
+              {projects.map((project, i) => (
+                <div key={project.id} data-slide className={`absolute inset-0 ${i === index ? "" : "invisible"}`}>
+                  <div className="relative size-full">
+                    {project.image && near(i) ? (
+                      <Image
+                        src={project.image}
+                        alt={`${project.title}${project.titleAccent ?? ""}`}
+                        fill
+                        sizes="(min-width: 1024px) 40vw, (min-width: 640px) 600px, 92vw"
+                        className="cursor-zoom-in object-contain translate-y-5 scale-110 select-none transition-transform duration-700 ease-out group-hover/project-image:translate-y-6 group-hover/project-image:scale-100 @min-[1024px]:translate-y-[calc(28*var(--u))]"
+                        draggable={false}
+                      />
+                    ) : (
+                      <div className="flex size-full flex-col items-center justify-center gap-3">
+                        <span dir="auto" className="text-4xl font-extrabold text-[var(--color-muted)] opacity-50">
+                          {project.title}
+                          {project.titleAccent}
+                        </span>
+                        <span dir="rtl" className="text-xs text-[var(--color-muted)]">
+                          جای تصویر پروژه
+                        </span>
                       </div>
-                    </div>
-                  ))}
+                    )}
+                  </div>
                 </div>
-              </div>
-
-              {/* گوشه‌های نئونی */}
-              {["-top-px -left-px", "-right-px -bottom-px rotate-180"].map((position) => (
-                <svg
-                  key={position}
-                  viewBox="0 0 72 72"
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute z-10 size-[44px] overflow-visible fill-none @min-[1024px]:size-[calc(72*var(--u))] ${position}`}
-                >
-                  <g data-glow>
-                    <path d="M1.5 70V43L43 1.5H70" className="stroke-[var(--color-glow)] blur-[5px] [stroke-width:14]" />
-                    <path d="M1.5 70V43L43 1.5H70" className="stroke-[var(--color-glow)] blur-[2px] [stroke-width:8]" />
-                  </g>
-                  <path d="M1.5 70V43L43 1.5H70" className="stroke-[var(--color-primary)] [stroke-width:3.5]" />
-                </svg>
               ))}
 
               {/* شماره‌ی پروژه */}
               <div
-                aria-hidden="true"
-                className={`${BOX_CLASS} absolute! top-4 left-7 z-10 flex h-10 items-center gap-2 overflow-hidden px-4 text-sm font-semibold @min-[1024px]:top-[calc(22*var(--u))] @min-[1024px]:left-[calc(37*var(--u))] @min-[1024px]:h-[calc(51*var(--u))] @min-[1024px]:px-[calc(19*var(--u))] @min-[1024px]:text-[length:max(13px,calc(23*var(--u)))]`}
+                aria-label={`پروژه ${index + 1} از ${total}`}
+                className="absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-black/10 backdrop-blur-md @min-[1024px]:left-[calc(37*var(--u))] @min-[1024px]:top-[calc(22*var(--u))] @min-[1024px]:gap-[calc(10*var(--u))] @min-[1024px]:px-[calc(19*var(--u))] @min-[1024px]:py-[calc(12*var(--u))] @min-[1024px]:text-[length:max(12px,calc(19*var(--u)))]"
               >
+                <span className="text-[var(--color-primary)]">PROJECT</span>
                 <span className="overflow-hidden">
-                  <span data-count className="block text-[var(--color-primary)]">
-                    {pad(index + 1)}
-                  </span>
+                  <span data-count className="block tabular-nums">{pad(index + 1)}</span>
                 </span>
-                <span className="text-[var(--color-muted)]">/ {pad(total)}</span>
+                <span className="text-white/55 tabular-nums">/ {pad(total)}</span>
               </div>
 
-              {many && (
-                <div className="absolute bottom-4 left-4 z-10 flex gap-2 @min-[1024px]:bottom-[calc(18*var(--u))] @min-[1024px]:left-[calc(22*var(--u))] @min-[1024px]:gap-[calc(9*var(--u))]">
-                  {[true, false].map((back) => (
-                    <ArrowButton
-                      key={String(back)}
-                      back={back}
-                      onClick={back ? prev : next}
-                      className="size-10 [--n:8px] @min-[1024px]:size-[max(36px,calc(52*var(--u)))]"
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </div>
 
@@ -599,5 +630,36 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
         {`پروژه‌ی ${index + 1} از ${total}: ${active.title}${active.titleAccent ?? ""}`}
       </p>
     </section>
+
+    {imageOpen && active.image && (
+      <div
+        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+        onClick={() => setImageOpen(false)}
+        role="presentation"
+      >
+        <button
+          type="button"
+          aria-label="بستن تصویر"
+          onClick={() => setImageOpen(false)}
+          className="absolute right-5 top-5 z-10 flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-2xl text-white transition hover:bg-white/20"
+        >
+          ×
+        </button>
+        <div className="relative h-[88vh] w-[94vw]" onClick={(event) => event.stopPropagation()}>
+          <Image
+            src={active.image}
+            alt={`${active.title}${active.titleAccent ?? ""}`}
+            fill
+            sizes="94vw"
+            className="cursor-zoom-out object-contain"
+            priority
+          />
+        </div>
+        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs text-white/75 backdrop-blur-md">
+          {pad(index + 1)} / {pad(total)}
+        </span>
+      </div>
+    )}
+    </>
   );
 }
