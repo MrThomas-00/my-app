@@ -75,9 +75,34 @@ const defaultProjects = [
     tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "/projects",
   },
+
+    {
+    id: "",
+    category: "",
+    title: "",
+    titleAccent: "",
+    subtitle: "",
+    subtitleAccent: "",
+    description: "",
+    image: "/ProjectImg/GameAlarm.png",
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
+    link: "/projects",
+  },
+      {
+    id: "",
+    category: "",
+    title: "",
+    titleAccent: "",
+    subtitle: "",
+    subtitleAccent: "",
+    description: "",
+    image: "/ProjectImg/Neonsite.png",
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
+    link: "/projects",
+  },
 ];
 
-/* ---------- استایل‌های مشترک ---------- */
+
 
 // سطح شیشه‌ای مشترک (فلش‌ها، تگ‌ها، چیپ‌ها، شماره‌ی پروژه)؛ فقط از متغیرهای تم استفاده می‌کند
 const GLASS =

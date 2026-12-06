@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -9,12 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const AMPLITUDE = 36;
 
-// ───── دوربین روی عکس پروژه‌ها ─────
-const ZOOM = 1; // زوم دوربین غیرفعال؛ جلوگیری از بزرگ‌نمایی تمام‌صفحه
-const MOVE = 0.9; // زمان حرکت تا هر گوشه (ثانیه)
-const HOLD = 0.7; // مکث روی هر گوشه (ثانیه)
-const DWELL = 5000; // بدون موس: بعد از این‌قدر ماندن روی عکس اجرا شود (میلی‌ثانیه)
-// ترتیب گوشه‌ها: بالا چپ، بالا راست، پایین چپ، پایین راست  [x, y]
+// ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î ╪╣┌⌐╪│ ┘╛╪▒┘ê┌ÿ┘çΓÇî┘ç╪º ΓöÇΓöÇΓöÇΓöÇΓöÇ
+const ZOOM = 1; // ╪▓┘ê┘à ╪»┘ê╪▒╪¿█î┘å ╪║█î╪▒┘ü╪╣╪º┘ä╪¢ ╪¼┘ä┘ê┌»█î╪▒█î ╪º╪▓ ╪¿╪▓╪▒┌»ΓÇî┘å┘à╪º█î█î ╪¬┘à╪º┘àΓÇî╪╡┘ü╪¡┘ç
+const MOVE = 0.9; // ╪▓┘à╪º┘å ╪¡╪▒┌⌐╪¬ ╪¬╪º ┘ç╪▒ ┌»┘ê╪┤┘ç (╪½╪º┘å█î┘ç)
+const HOLD = 0.7; // ┘à┌⌐╪½ ╪▒┘ê█î ┘ç╪▒ ┌»┘ê╪┤┘ç (╪½╪º┘å█î┘ç)
+const DWELL = 5000; // ╪¿╪»┘ê┘å ┘à┘ê╪│: ╪¿╪╣╪» ╪º╪▓ ╪º█î┘åΓÇî┘é╪»╪▒ ┘à╪º┘å╪»┘å ╪▒┘ê█î ╪╣┌⌐╪│ ╪º╪¼╪▒╪º ╪┤┘ê╪» (┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç)
+// ╪¬╪▒╪¬█î╪¿ ┌»┘ê╪┤┘çΓÇî┘ç╪º: ╪¿╪º┘ä╪º ┌å┘╛╪î ╪¿╪º┘ä╪º ╪▒╪º╪│╪¬╪î ┘╛╪º█î█î┘å ┌å┘╛╪î ┘╛╪º█î█î┘å ╪▒╪º╪│╪¬  [x, y]
 const CORNERS = [
   [0, 0],
   [1, 0],
@@ -23,7 +23,7 @@ const CORNERS = [
 ];
 const FADE = 120;
 
-// شماره‌ی پروژه با رقم فارسی: ۰۱، ۰۲ ...
+// ╪┤┘à╪º╪▒┘çΓÇî█î ┘╛╪▒┘ê┌ÿ┘ç ╪¿╪º ╪▒┘é┘à ┘ü╪º╪▒╪│█î: █░█▒╪î █░█▓ ...
 const faNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 
 const useIsoLayoutEffect =
@@ -31,63 +31,68 @@ const useIsoLayoutEffect =
 
 const defaultProjects = [
   {
-    id: 1,
-    title: "فروشگاه آنلاین لوازم خانگی",
-    description:
-      "یه فروشگاه آنلاین با سبد خرید، فیلتر محصولات و فرایند پرداخت ساده.",
-    category: "وب‌سایت",
-    tags: ["React", "Tailwind", "Node.js"],
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-27-02.png",
+    id: "WebDesign",
+    category: "Web Design",
+    title: "Web",
+    titleAccent: "Design",
+    subtitle: "سایت استودیو دیجیتال",
+    subtitleAccent: "وب دیزاین",
+    description: "یک وب‌سایت مدرن و مینیمال برای معرفی استودیو طراحی ما با تمرکز بر تجربه کاربری و انیمیشن‌های روان",
+    image: "/ProjectImg/Tree.png",
+    tech: ["React", "Next.js", "Tailwind", "GSAP"],
     link: "/projects",
+    detailsLink: "/projects",
   },
-  {
-    id: 2,
-    title: "اپلیکیشن مدیریت وظایف",
-    description: "ابزاری برای اینکه تیم‌های کوچک کارهای روزانه‌شون رو راحت‌تر برنامه‌ریزی و پیگیری کنن.",
-    category: "اپلیکیشن",
-    tags: ["React Native", "Firebase"],
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-29-31.png",
+    {
+    id: "Voxera",
+    category: "وب اپلیکیشن",
+    title: "Voxera",
+    subtitle: "وبسایت",
+    subtitleAccent: "Voxera",
+    description: "وبسایتی برای سرور گیم با طراحی بستری برای تعامل کاربران و مدیریت سرور",
+    image: "/ProjectImg/Voxera.png",
+    tech: ["Vite", "PHP", "Tailwind", "MySQL"],
     link: "/projects",
+    detailsLink: "/projects",
   },
   {
-    id: 3,
-    title: "هویت بصری کافه‌رستوران",
-    description: "طراحی هویت بصری یک کافه‌رستوران؛ از لوگو و منو تا بسته‌بندی.",
-    category: "برندینگ",
-    tags: ["لوگو", "منو", "بسته‌بندی"],
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-32-50.png",
-    link: "",
-  },
-  {
-    id: 4,
-    title: "داشبورد تحلیل فروش",
-    description: "نمایش آمار فروش با نمودارهای روشن و گزارش‌هایی که راحت می‌شه خروجی گرفت.",
-    category: "وب‌سایت",
-    tags: ["React", "Recharts"],
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-37-34.png",
+    id: "telegram-bot",
+    category: "ربات تلگرام",
+    title: "Telegram",
+    titleAccent: "Bot",
+    subtitle: "سیستم هوشمند",
+    subtitleAccent: "بات‌های تلگرامی",
+    description: "مجموعه‌ای از بات‌های تلگرامی چندمنظوره با قابلیت‌هایی مثل آپلود و مدیریت فایل، جست‌وجوی موسیقی، مدیریت گروه و کانال، ابزارهای کاربردی و امکانات هوش مصنوعی؛ توسعه‌یافته با پایتون.",
+    image: "/ProjectImg/TelegramBot1.png",
+    tech: ["Python", "Telegram Bot API", "AI", "API"],
     link: "/projects",
+    detailsLink: "/projects",
   },
   {
-    id: 5,
-    title: "داشبورد تحلیل فروش",
-    description: "نمایش آمار فروش با نمودارهای روشن و گزارش‌هایی که راحت می‌شه خروجی گرفت.",
-    category: "وب‌سایت",
-    tags: ["React", "Recharts"],
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-39-18.png",
+    id: "lightNova.v2",
+    category: "UI Design",
+    title: "Galaxy",
+    titleAccent: "Design",
+    subtitle: "طراحی رابط کاربری",
+    subtitleAccent: "کاربری",
+    description: "سایتی مدرن با تم کهکشانی و انیمیشن‌های جذاب برای نمایش نمونه‌کارها و پروژه‌ها، با تمرکز بر تجربه کاربری و طراحی مینیمال.",
+    image: "/ProjectImg/light2.png",
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "/projects",
   },
 ];
 
 export default function Portfolio({
   projects = defaultProjects,
-  title = "کار",
-  title2 = "هامون",
-  subtitle = "چندتا از پروژه‌هایی که با دقت و علاقه ساختیم.",
-  snap = true, // اسنپ اسکرول: هر پروژه دقیق وسط صفحه می‌نشیند
+  title = "کارهامون",
+  title2 = "",
+  subtitle = "اینجا تعدادی از پروژه‌هایی که با دقت و علاقه ساختیم.",
+  snap = true, // ╪º╪│┘å┘╛ ╪º╪│┌⌐╪▒┘ê┘ä: ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ╪»┘é█î┘é ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘à█îΓÇî┘å╪┤█î┘å╪»
 }) {
   const rootRef = useRef(null);
   const listRef = useRef(null);
   const [geo, setGeo] = useState({ w: 0, h: 0, H: 0, jx: 0, extra: 0, nodes: [], d: "" });
+  const [previewImage, setPreviewImage] = useState(null);
 
   useIsoLayoutEffect(() => {
     const list = listRef.current;
@@ -102,7 +107,7 @@ export default function Portfolio({
       const extra = Math.max(0, Math.round(rr.bottom - lr.bottom));
       const H = h + extra;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
-      const cx = desktop ? w / 2 : w - 14; // موبایل: خط سمت راست (شروع خواندن)
+      const cx = desktop ? w / 2 : w - 14; // ┘à┘ê╪¿╪º█î┘ä: ╪«╪╖ ╪│┘à╪¬ ╪▒╪º╪│╪¬ (╪┤╪▒┘ê╪╣ ╪«┘ê╪º┘å╪»┘å)
       const jx = Math.round(lr.left - rr.left + cx);
 
       const nodes = Array.from(list.querySelectorAll("[data-item]")).map(
@@ -154,7 +159,7 @@ export default function Portfolio({
         return;
       }
 
-      // خط عمودی: با اسکرول تا لبه‌ی سکشن بعدی کشیده می‌شود
+      // ╪«╪╖ ╪╣┘à┘ê╪»█î: ╪¿╪º ╪º╪│┌⌐╪▒┘ê┘ä ╪¬╪º ┘ä╪¿┘çΓÇî█î ╪│┌⌐╪┤┘å ╪¿╪╣╪»█î ┌⌐╪┤█î╪»┘ç ┘à█îΓÇî╪┤┘ê╪»
       gsap.fromTo(
         "[data-mask-rect]",
         { attr: { y: -(geo.H + FADE) } },
@@ -170,10 +175,10 @@ export default function Portfolio({
         }
       );
 
-      // خط افقی پایین سکشن: یک تایم‌لاین واحد
-      //   ۱) خط از نقطه‌ی اتصال به چپ و راست پر می‌شود
-      //   ۲) بعد از کامل شدن خط، نور (به سمت بالا) روشن می‌شود
-      //   ۳) بعد جرقه‌های نور شروع به دویدن می‌کنند
+      // ╪«╪╖ ╪º┘ü┘é█î ┘╛╪º█î█î┘å ╪│┌⌐╪┤┘å: █î┌⌐ ╪¬╪º█î┘àΓÇî┘ä╪º█î┘å ┘ê╪º╪¡╪»
+      //   █▒) ╪«╪╖ ╪º╪▓ ┘å┘é╪╖┘çΓÇî█î ╪º╪¬╪╡╪º┘ä ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘╛╪▒ ┘à█îΓÇî╪┤┘ê╪»
+      //   █▓) ╪¿╪╣╪» ╪º╪▓ ┌⌐╪º┘à┘ä ╪┤╪»┘å ╪«╪╖╪î ┘å┘ê╪▒ (╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º) ╪▒┘ê╪┤┘å ┘à█îΓÇî╪┤┘ê╪»
+      //   █│) ╪¿╪╣╪» ╪¼╪▒┘é┘çΓÇî┘ç╪º█î ┘å┘ê╪▒ ╪┤╪▒┘ê╪╣ ╪¿┘ç ╪»┘ê█î╪»┘å ┘à█îΓÇî┌⌐┘å┘å╪»
       const root = rootRef.current;
       const junctionEl = root.querySelector("[data-junction]");
       const light = root.querySelector("[data-light]");
@@ -208,7 +213,7 @@ export default function Portfolio({
         .fromTo(light, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" });
 
       items.forEach((item, i) => {
-        // پروژه‌ای که وسط صفحه است برجسته می‌شود
+        // ┘╛╪▒┘ê┌ÿ┘çΓÇî╪º█î ┌⌐┘ç ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ╪º╪│╪¬ ╪¿╪▒╪¼╪│╪¬┘ç ┘à█îΓÇî╪┤┘ê╪»
         ScrollTrigger.create({
           trigger: item,
           start: "top center",
@@ -229,8 +234,8 @@ export default function Portfolio({
             paused: true,
             scrollTrigger: {
               trigger: item,
-              // کمی قبل از وسط صفحه فعال می‌شود تا وقتی اسنپ دقیق وسط می‌نشاندش،
-              // انیمیشن حتماً پخش شده باشد (نه یک پیکسل مونده به شروع)
+              // ┌⌐┘à█î ┘é╪¿┘ä ╪º╪▓ ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘ü╪╣╪º┘ä ┘à█îΓÇî╪┤┘ê╪» ╪¬╪º ┘ê┘é╪¬█î ╪º╪│┘å┘╛ ╪»┘é█î┘é ┘ê╪│╪╖ ┘à█îΓÇî┘å╪┤╪º┘å╪»╪┤╪î
+              // ╪º┘å█î┘à█î╪┤┘å ╪¡╪¬┘à╪º┘ï ┘╛╪«╪┤ ╪┤╪»┘ç ╪¿╪º╪┤╪» (┘å┘ç █î┌⌐ ┘╛█î┌⌐╪│┘ä ┘à┘ê┘å╪»┘ç ╪¿┘ç ╪┤╪▒┘ê╪╣)
               start: "center 58%",
               toggleActions: "play none none reverse",
             },
@@ -244,9 +249,9 @@ export default function Portfolio({
           );
       });
 
-      // ───── اسنپ اسکرول: هر پروژه دقیق وسط صفحه می‌نشیند ─────
+      // ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪º╪│┘å┘╛ ╪º╪│┌⌐╪▒┘ê┘ä: ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ╪»┘é█î┘é ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘à█îΓÇî┘å╪┤█î┘å╪» ΓöÇΓöÇΓöÇΓöÇΓöÇ
       if (snap && items.length) {
-        // موقعیت اسکرولی که در آن مرکز هر پروژه وسط ویوپورت است
+        // ┘à┘ê┘é╪╣█î╪¬ ╪º╪│┌⌐╪▒┘ê┘ä█î ┌⌐┘ç ╪»╪▒ ╪ó┘å ┘à╪▒┌⌐╪▓ ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ┘ê╪│╪╖ ┘ê█î┘ê┘╛┘ê╪▒╪¬ ╪º╪│╪¬
         const points = () => {
           const vh = window.innerHeight;
           const max = ScrollTrigger.maxScroll(window);
@@ -263,12 +268,12 @@ export default function Portfolio({
           start: () => points()[0] - window.innerHeight * 0.4,
           end: () => points()[items.length - 1] + window.innerHeight * 0.4,
           snap: {
-            inertia: false, // سرعت اسکرول در انتخاب نقطه دخالت نکند
-            delay: 0.12, // چند لحظه بعد از ایستادن اسکرول
+            inertia: false, // ╪│╪▒╪╣╪¬ ╪º╪│┌⌐╪▒┘ê┘ä ╪»╪▒ ╪º┘å╪¬╪«╪º╪¿ ┘å┘é╪╖┘ç ╪»╪«╪º┘ä╪¬ ┘å┌⌐┘å╪»
+            delay: 0.12, // ┌å┘å╪» ┘ä╪¡╪╕┘ç ╪¿╪╣╪» ╪º╪▓ ╪º█î╪│╪¬╪º╪»┘å ╪º╪│┌⌐╪▒┘ê┘ä
             duration: { min: 0.25, max: 0.7 },
             ease: "power2.inOut",
             snapTo: (progress, self) => {
-              // اگه پروژه‌ای در صفحه جا نمی‌شه، اسنپ نکن تا هیچ بخشی غیرقابل‌دیدن نشه
+              // ╪º┌»┘ç ┘╛╪▒┘ê┌ÿ┘çΓÇî╪º█î ╪»╪▒ ╪╡┘ü╪¡┘ç ╪¼╪º ┘å┘à█îΓÇî╪┤┘ç╪î ╪º╪│┘å┘╛ ┘å┌⌐┘å ╪¬╪º ┘ç█î┌å ╪¿╪«╪┤█î ╪║█î╪▒┘é╪º╪¿┘äΓÇî╪»█î╪»┘å ┘å╪┤┘ç
               const tooTall = items.some(
                 (li) => li.querySelector("[data-content]").offsetHeight > window.innerHeight * 0.92
               );
@@ -279,15 +284,15 @@ export default function Portfolio({
               const last = pts[pts.length - 1];
               const span = self.end - self.start;
               const cur = self.start + progress * span;
-              const dir = self.direction || 1; // 1 = رو به پایین، -1 = رو به بالا
+              const dir = self.direction || 1; // 1 = ╪▒┘ê ╪¿┘ç ┘╛╪º█î█î┘å╪î -1 = ╪▒┘ê ╪¿┘ç ╪¿╪º┘ä╪º
               const toProgress = (y) => (y - self.start) / span;
 
-              // بالای اولین پروژه: از بالا که میاد بنشین، به سمت بالا که میره آزاد
+              // ╪¿╪º┘ä╪º█î ╪º┘ê┘ä█î┘å ┘╛╪▒┘ê┌ÿ┘ç: ╪º╪▓ ╪¿╪º┘ä╪º ┌⌐┘ç ┘à█î╪º╪» ╪¿┘å╪┤█î┘å╪î ╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º ┌⌐┘ç ┘à█î╪▒┘ç ╪ó╪▓╪º╪»
               if (cur <= first) return dir > 0 ? toProgress(first) : progress;
-              // پایین آخرین پروژه: از پایین که برمی‌گرده بنشین، به سمت پایین آزاد
+              // ┘╛╪º█î█î┘å ╪ó╪«╪▒█î┘å ┘╛╪▒┘ê┌ÿ┘ç: ╪º╪▓ ┘╛╪º█î█î┘å ┌⌐┘ç ╪¿╪▒┘à█îΓÇî┌»╪▒╪»┘ç ╪¿┘å╪┤█î┘å╪î ╪¿┘ç ╪│┘à╪¬ ┘╛╪º█î█î┘å ╪ó╪▓╪º╪»
               if (cur >= last) return dir < 0 ? toProgress(last) : progress;
 
-              // بین دو پروژه: اگه بیشتر از ۲۵٪ فاصله رو در جهت اسکرول رفته، برو پروژه‌ی بعدی
+              // ╪¿█î┘å ╪»┘ê ┘╛╪▒┘ê┌ÿ┘ç: ╪º┌»┘ç ╪¿█î╪┤╪¬╪▒ ╪º╪▓ █▓█╡┘¬ ┘ü╪º╪╡┘ä┘ç ╪▒┘ê ╪»╪▒ ╪¼┘ç╪¬ ╪º╪│┌⌐╪▒┘ê┘ä ╪▒┘ü╪¬┘ç╪î ╪¿╪▒┘ê ┘╛╪▒┘ê┌ÿ┘çΓÇî█î ╪¿╪╣╪»█î
               let a = 0;
               while (a < pts.length - 2 && pts[a + 1] <= cur) a++;
               const t = (cur - pts[a]) / (pts[a + 1] - pts[a]);
@@ -313,18 +318,18 @@ export default function Portfolio({
     };
   }, [geo, snap]);
 
-  // ───── زوم دوربین روی گوشه‌های عکس ─────
+  // ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪▓┘ê┘à ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î ┌»┘ê╪┤┘çΓÇî┘ç╪º█î ╪╣┌⌐╪│ ΓöÇΓöÇΓöÇΓöÇΓöÇ
   useEffect(() => {
     const root = rootRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const shots = Array.from(root.querySelectorAll("[data-shot]"));
     const cameraOf = (shot) => shot.querySelector("[data-camera]");
-    let current = null; // عکسی که الان دوربین رویش است
+    let current = null; // ╪╣┌⌐╪│█î ┌⌐┘ç ╪º┘ä╪º┘å ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î╪┤ ╪º╪│╪¬
     let hovered = null;
     let dwellTimer;
 
-    // با مبدأ بالا-چپ، این جابه‌جایی دقیقاً گوشه‌ی موردنظر را در قاب نگه می‌دارد
+    // ╪¿╪º ┘à╪¿╪»╪ú ╪¿╪º┘ä╪º-┌å┘╛╪î ╪º█î┘å ╪¼╪º╪¿┘çΓÇî╪¼╪º█î█î ╪»┘é█î┘é╪º┘ï ┌»┘ê╪┤┘çΓÇî█î ┘à┘ê╪▒╪»┘å╪╕╪▒ ╪▒╪º ╪»╪▒ ┘é╪º╪¿ ┘å┌»┘ç ┘à█îΓÇî╪»╪º╪▒╪»
     const shift = (side) => -(ZOOM - 1) * 100 * side;
 
     const stop = () => {
@@ -358,14 +363,14 @@ export default function Portfolio({
       });
     };
 
-    // چه مقدار از عکس داخل صفحه است (۰ تا ۱)
+    // ┌å┘ç ┘à┘é╪»╪º╪▒ ╪º╪▓ ╪╣┌⌐╪│ ╪»╪º╪«┘ä ╪╡┘ü╪¡┘ç ╪º╪│╪¬ (█░ ╪¬╪º █▒)
     const visibility = (shot) => {
       const r = shot.getBoundingClientRect();
       const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
       return Math.max(0, seen) / Math.min(r.height, window.innerHeight);
     };
 
-    // عکسی که کاربر رویش ایستاده: تقریباً کامل دیده می‌شود و از همه به وسط صفحه نزدیک‌تر است
+    // ╪╣┌⌐╪│█î ┌⌐┘ç ┌⌐╪º╪▒╪¿╪▒ ╪▒┘ê█î╪┤ ╪º█î╪│╪¬╪º╪»┘ç: ╪¬┘é╪▒█î╪¿╪º┘ï ┌⌐╪º┘à┘ä ╪»█î╪»┘ç ┘à█îΓÇî╪┤┘ê╪» ┘ê ╪º╪▓ ┘ç┘à┘ç ╪¿┘ç ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘å╪▓╪»█î┌⌐ΓÇî╪¬╪▒ ╪º╪│╪¬
     const watched = () => {
       const distance = (shot) => {
         const r = shot.getBoundingClientRect();
@@ -382,7 +387,7 @@ export default function Portfolio({
       }, DWELL);
     };
 
-    // با هر اسکرول شمارش ۵ ثانیه از اول شروع می‌شود
+    // ╪¿╪º ┘ç╪▒ ╪º╪│┌⌐╪▒┘ê┘ä ╪┤┘à╪º╪▒╪┤ █╡ ╪½╪º┘å█î┘ç ╪º╪▓ ╪º┘ê┘ä ╪┤╪▒┘ê╪╣ ┘à█îΓÇî╪┤┘ê╪»
     const onScroll = () => {
       if (current && current !== hovered && visibility(current) < 0.5) stop();
       startDwell();
@@ -390,7 +395,7 @@ export default function Portfolio({
 
     const cleanups = shots.map((shot) => {
       let hoverTimer;
-      // مکث خیلی کوتاه تا عبور سریع موس هنگام اسکرول چیزی را اجرا نکند
+      // ┘à┌⌐╪½ ╪«█î┘ä█î ┌⌐┘ê╪¬╪º┘ç ╪¬╪º ╪╣╪¿┘ê╪▒ ╪│╪▒█î╪╣ ┘à┘ê╪│ ┘ç┘å┌»╪º┘à ╪º╪│┌⌐╪▒┘ê┘ä ┌å█î╪▓█î ╪▒╪º ╪º╪¼╪▒╪º ┘å┌⌐┘å╪»
       const enter = (e) => {
         if (e.pointerType !== "mouse") return;
         hovered = shot;
@@ -424,6 +429,7 @@ export default function Portfolio({
   }, [projects]);
 
   return (
+    <>
     <section
       ref={rootRef}
       id="portfolio"
@@ -531,7 +537,7 @@ export default function Portfolio({
 
           <ul className="relative z-10">
             {projects.map((project, i) => {
-              const { title, description, category, tags = [], image, link } = project;
+              const { title, titleAccent, description, category, tech = [], tags = tech, image, link } = project;
               const imageOnLeft = i % 2 === 0;
               const number = faNumber.format(i + 1);
 
@@ -544,7 +550,7 @@ export default function Portfolio({
                   className="size-full scale-[1.08] object-contain"
                 />
               ) : (
-                // جای خالی تا وقتی تصویر اضافه شود
+                // ╪¼╪º█î ╪«╪º┘ä█î ╪¬╪º ┘ê┘é╪¬█î ╪¬╪╡┘ê█î╪▒ ╪º╪╢╪º┘ü┘ç ╪┤┘ê╪»
                 <div className="relative flex size-full items-center justify-center [background-image:linear-gradient(150deg,var(--color-surface),var(--color-secondary)_70%)]">
                   <div className="absolute inset-0 [background-image:radial-gradient(var(--color-border)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(closest-side,black,transparent)]" />
                   <div dir="ltr" className="absolute inset-x-0 top-0 flex gap-1.5 border-b border-[var(--color-border)] px-7 py-3.5">
@@ -560,7 +566,7 @@ export default function Portfolio({
 
               const frame = (
                 <div className="size-full">
-                  {/* GSAP فقط همین لایه را زوم می‌کند */}
+                  {/* GSAP ┘ü┘é╪╖ ┘ç┘à█î┘å ┘ä╪º█î┘ç ╪▒╪º ╪▓┘ê┘à ┘à█îΓÇî┌⌐┘å╪» */}
                   <div data-camera className="size-full">
                     {media}
                   </div>
@@ -579,7 +585,14 @@ export default function Portfolio({
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-3xl leading-snug font-lalezar! md:text-4xl">{title}</h3>
+                      <h3 className="mt-5 text-3xl leading-snug font-lalezar! md:text-4xl">
+                        {title}
+                        {titleAccent && (
+                          <span className="mr-2 text-[var(--color-primary)]">
+                            {titleAccent}
+                          </span>
+                        )}
+                      </h3>
                       <p className="mt-3 max-w-md font-vazirmatn leading-8 text-[var(--color-muted)]">{description}</p>
 
                       {tags.length > 0 && (
@@ -621,9 +634,18 @@ export default function Portfolio({
                       )}
                     </div>
 
-                    <div data-shot className={`group/media relative order-1 aspect-[4/3] min-w-0 ${imageOnLeft ? "md:order-2" : "md:order-1"}`}>
+                    <div
+                      data-shot
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse" && image) setPreviewImage({ src: image, title });
+                      }}
+                      onPointerLeave={(event) => {
+                        if (event.pointerType === "mouse") setPreviewImage(null);
+                      }}
+                      className={`group/media relative order-1 aspect-[4/3] min-w-0 ${imageOnLeft ? "md:order-2" : "md:order-1"}`}
+                    >
                       {link ? (
-                        // لینک تکراری است، پس از ترتیب Tab و صفحه‌خوان حذف می‌شود
+                        // ┘ä█î┘å┌⌐ ╪¬┌⌐╪▒╪º╪▒█î ╪º╪│╪¬╪î ┘╛╪│ ╪º╪▓ ╪¬╪▒╪¬█î╪¿ Tab ┘ê ╪╡┘ü╪¡┘çΓÇî╪«┘ê╪º┘å ╪¡╪░┘ü ┘à█îΓÇî╪┤┘ê╪»
                         <Link href={link} tabIndex={-1} aria-hidden="true" className="block size-full">
                           {frame}
                         </Link>
@@ -641,28 +663,28 @@ export default function Portfolio({
         </div>
       </div>
 
-      {/* خط اتصال به سکشن بعدی: خط عمودی به اینجا می‌چسبد و از وسط به چپ و راست پر می‌شود */}
+      {/* ╪«╪╖ ╪º╪¬╪╡╪º┘ä ╪¿┘ç ╪│┌⌐╪┤┘å ╪¿╪╣╪»█î: ╪«╪╖ ╪╣┘à┘ê╪»█î ╪¿┘ç ╪º█î┘å╪¼╪º ┘à█îΓÇî┌å╪│╪¿╪» ┘ê ╪º╪▓ ┘ê╪│╪╖ ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘╛╪▒ ┘à█îΓÇî╪┤┘ê╪» */}
       <div
         aria-hidden="true"
         data-junction
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0"
         style={{ transform: "scaleX(0)", transformOrigin: `${geo.jx}px 50%` }}
       >
-        {/* خط اصلی (بدون نور؛ نور بعد از کامل شدن خط روشن می‌شود) */}
+        {/* ╪«╪╖ ╪º╪╡┘ä█î (╪¿╪»┘ê┘å ┘å┘ê╪▒╪¢ ┘å┘ê╪▒ ╪¿╪╣╪» ╪º╪▓ ┌⌐╪º┘à┘ä ╪┤╪»┘å ╪«╪╖ ╪▒┘ê╪┤┘å ┘à█îΓÇî╪┤┘ê╪») */}
         <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[linear-gradient(90deg,transparent,var(--color-primary)_8%,var(--color-primary)_92%,transparent)] opacity-70" />
 
-        {/* نور: فقط به سمت بالا */}
+        {/* ┘å┘ê╪▒: ┘ü┘é╪╖ ╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º */}
         <div data-light className="absolute inset-0 opacity-0">
-          {/* هاله‌ی نوری که از خط به بالا می‌رود */}
+          {/* ┘ç╪º┘ä┘çΓÇî█î ┘å┘ê╪▒█î ┌⌐┘ç ╪º╪▓ ╪«╪╖ ╪¿┘ç ╪¿╪º┘ä╪º ┘à█îΓÇî╪▒┘ê╪» */}
           <div className="absolute inset-x-0 bottom-0 h-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-primary)_28%,transparent),transparent)] [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
 
-          {/* درخشش خط (به سمت بالا) */}
+          {/* ╪»╪▒╪«╪┤╪┤ ╪«╪╖ (╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º) */}
           <div className="absolute inset-x-0 bottom-0 h-[2px] [box-shadow:0_-6px_20px_0_color-mix(in_srgb,var(--color-primary)_55%,transparent)]" />
 
-          {/* برق سفید باریک وسط خط */}
+          {/* ╪¿╪▒┘é ╪│┘ü█î╪» ╪¿╪º╪▒█î┌⌐ ┘ê╪│╪╖ ╪«╪╖ */}
           <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-text)_20%,var(--color-text)_80%,transparent)] opacity-70" />
 
-          {/* جرقه‌های نور که روی خط به چپ و راست می‌دوند */}
+          {/* ╪¼╪▒┘é┘çΓÇî┘ç╪º█î ┘å┘ê╪▒ ┌⌐┘ç ╪▒┘ê█î ╪«╪╖ ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘à█îΓÇî╪»┘ê┘å╪» */}
           <div
             data-glint-r
             className="absolute bottom-0 h-[3px] w-40 rounded-full bg-[linear-gradient(90deg,transparent,var(--color-primary)_60%,var(--color-text))] opacity-0 [box-shadow:0_-4px_14px_0_color-mix(in_srgb,var(--color-primary)_60%,transparent)]"
@@ -676,5 +698,19 @@ export default function Portfolio({
         </div>
       </div>
     </section>
+
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center p-6 transition-[opacity,backdrop-filter,background-color,visibility] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${previewImage ? "visible bg-black/55 opacity-100 backdrop-blur-xl" : "invisible bg-black/0 opacity-0 backdrop-blur-0"}`}
+    >
+      {previewImage?.src ? (
+        <img
+          src={previewImage.src}
+          alt={previewImage.title || ""}
+          className="max-h-[88vh] max-w-[92vw] scale-100 object-contain opacity-100 drop-shadow-[0_20px_70px_rgba(0,0,0,0.55)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        />
+      ) : null}
+    </div>
+    </>
   );
 }
