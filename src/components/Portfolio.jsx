@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const AMPLITUDE = 36;
 
 // ───── دوربین روی عکس پروژه‌ها ─────
-const ZOOM = 2; // مقدار زوم
+const ZOOM = 1; // زوم دوربین غیرفعال؛ جلوگیری از بزرگ‌نمایی تمام‌صفحه
 const MOVE = 0.9; // زمان حرکت تا هر گوشه (ثانیه)
 const HOLD = 0.7; // مکث روی هر گوشه (ثانیه)
 const DWELL = 5000; // بدون موس: بعد از این‌قدر ماندن روی عکس اجرا شود (میلی‌ثانیه)
@@ -22,10 +22,6 @@ const CORNERS = [
   [1, 1],
 ];
 const FADE = 120;
-
-// گوشه‌های بریده‌ی قاب تصویر (هماهنگ با سکشن About)
-const CUT =
-  "[clip-path:polygon(24px_0,100%_0,100%_calc(100%_-_24px),calc(100%_-_24px)_100%,0_100%,0_24px)]";
 
 // شماره‌ی پروژه با رقم فارسی: ۰۱، ۰۲ ...
 const faNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
@@ -545,7 +541,7 @@ export default function Portfolio({
                   alt={title}
                   loading="lazy"
                   decoding="async"
-                  className="size-full object-cover"
+                  className="size-full scale-[1.08] object-contain"
                 />
               ) : (
                 // جای خالی تا وقتی تصویر اضافه شود
@@ -563,12 +559,10 @@ export default function Portfolio({
               );
 
               const frame = (
-                <div className={`size-full bg-[var(--color-border)] p-px transition-colors duration-500 group-hover/media:bg-[var(--color-primary)] group-data-active/item:bg-[color-mix(in_srgb,var(--color-primary)_55%,var(--color-border))] ${CUT}`}>
-                  <div className={`size-full overflow-hidden bg-[var(--color-secondary)] ${CUT}`}>
-                    {/* GSAP فقط همین لایه را زوم می‌کند */}
-                    <div data-camera className="size-full">
-                      {media}
-                    </div>
+                <div className="size-full">
+                  {/* GSAP فقط همین لایه را زوم می‌کند */}
+                  <div data-camera className="size-full">
+                    {media}
                   </div>
                 </div>
               );
@@ -637,19 +631,7 @@ export default function Portfolio({
                         frame
                       )}
 
-                      {/* گوشه‌های رنگی قاب */}
-                      {["-top-px -left-px", "-right-px -bottom-px rotate-180"].map((position) => (
-                        <svg
-                          key={position}
-                          aria-hidden="true"
-                          viewBox="0 0 54 56"
-                          fill="none"
-                          strokeWidth="3"
-                          className={`pointer-events-none absolute h-14 w-[54px] overflow-visible stroke-[var(--color-primary)] opacity-50 transition-opacity duration-500 [filter:drop-shadow(0_0_5px_var(--color-primary))] group-hover/media:opacity-100 group-data-active/item:opacity-100 ${position}`}
-                        >
-                          <path d="M1.5 55V24L24 1.5H53" />
-                        </svg>
-                      ))}
+
                     </div>
                   </article>
                 </li>

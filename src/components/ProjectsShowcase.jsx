@@ -26,65 +26,62 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 
 const defaultProjects = [
   {
-    id: "siryx",
+    id: "WebDesign",
     category: "Web Design",
-    title: "SIR",
-    titleAccent: "YX",
+    title: "Web",
+    titleAccent: "Design",
     subtitle: "سایت استودیو دیجیتال",
-    subtitleAccent: "سیریکس",
-    description: "یک وب‌سایت مدرن و مینیمال برای معرفی استودیو طراحی ما با تمرکز بر تجربه کاربری و انیمیشن‌های روان.",
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-27-02.png",
+    subtitleAccent: "وب دیزاین",
+    description: "یک وب‌سایت مدرن و مینیمال برای معرفی استودیو طراحی ما با تمرکز بر تجربه کاربری و انیمیشن‌های روان",
+    image: "/ProjectImg/Tree.png",
     tech: ["React", "Next.js", "Tailwind", "GSAP"],
     link: "/projects",
     detailsLink: "/projects",
   },
-  {
-    id: "shop",
-    category: "وب‌سایت",
-    title: "فروشگاه",
-    subtitle: "فروشگاه آنلاین",
-    subtitleAccent: "لوازم خانگی",
-    description: "یه فروشگاه آنلاین با سبد خرید، فیلتر محصولات و فرایند پرداخت ساده.",
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-29-31.png",
-    tech: ["React", "Tailwind", "Node.js"],
+    {
+    id: "Voxera",
+    category: "وب اپلیکیشن",
+    title: "Voxera",
+    subtitle: "وبسایت",
+    subtitleAccent: "Voxera",
+    description: "وبسایتی برای سرور گیم با طراحی بستری برای تعامل کاربران و مدیریت سرور",
+    image: "/ProjectImg/Voxera.png",
+    tech: ["Vite", "PHP", "Tailwind", "MySQL"],
     link: "/projects",
     detailsLink: "/projects",
   },
   {
-    id: "tasks",
-    category: "اپلیکیشن",
-    title: "وظایف",
-    subtitle: "اپلیکیشن",
-    subtitleAccent: "مدیریت وظایف",
-    description: "ابزاری برای اینکه تیم‌های کوچک کارهای روزانه‌شون رو راحت‌تر برنامه‌ریزی و پیگیری کنن.",
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-32-50.png",
-    tech: ["React Native", "Firebase"],
+    id: "telegram-bot",
+    category: "ربات تلگرام",
+    title: "Telegram",
+    titleAccent: "Bot",
+    subtitle: "سیستم هوشمند",
+    subtitleAccent: "بات‌های تلگرامی",
+    description: "مجموعه‌ای از بات‌های تلگرامی چندمنظوره با قابلیت‌هایی مثل آپلود و مدیریت فایل، جست‌وجوی موسیقی، مدیریت گروه و کانال، ابزارهای کاربردی و امکانات هوش مصنوعی؛ توسعه‌یافته با پایتون.",
+    image: "/ProjectImg/TelegramBot1.png",
+    tech: ["Python", "Telegram Bot API", "AI", "API"],
     link: "/projects",
     detailsLink: "/projects",
   },
   {
-    id: "cafe",
-    category: "برندینگ",
-    title: "کافه",
-    subtitle: "هویت بصری",
-    subtitleAccent: "کافه‌رستوران",
-    description: "طراحی هویت بصری یک کافه‌رستوران؛ از لوگو و منو تا بسته‌بندی.",
-    image: "/ProjectImg/jiffymockup-browser-phone-3200x2000-2026-12-06-11-37-34.png",
-    tech: ["لوگو", "منو", "بسته‌بندی"],
+    id: "lightNova.v2",
+    category: "UI Design",
+    title: "Galaxy",
+    titleAccent: "Design",
+    subtitle: "طراحی رابط کاربری",
+    subtitleAccent: "کاربری",
+    description: "سایتی مدرن با تم کهکشانی و انیمیشن‌های جذاب برای نمایش نمونه‌کارها و پروژه‌ها، با تمرکز بر تجربه کاربری و طراحی مینیمال.",
+    image: "/ProjectImg/light2.png",
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "/projects",
   },
 ];
 
 /* ---------- استایل‌های مشترک ---------- */
 
-// جعبه‌ی گوشه‌بریده: ::before خط دور و ::after داخل آن. خود عنصر بریده نمی‌شود تا حلقه‌ی فوکوس دیده شود.
-const BOX_CLASS = [
-  "relative isolate",
-  "before:absolute before:inset-0 before:-z-10 before:bg-[var(--color-border)] before:transition-colors before:duration-300",
-  "after:absolute after:inset-px after:-z-10 after:bg-[var(--color-secondary)] after:transition-colors after:duration-300",
-  "before:[clip-path:polygon(var(--n,10px)_0,calc(100%_-_var(--n,10px))_0,100%_var(--n,10px),100%_calc(100%_-_var(--n,10px)),calc(100%_-_var(--n,10px))_100%,var(--n,10px)_100%,0_calc(100%_-_var(--n,10px)),0_var(--n,10px))]",
-  "after:[clip-path:polygon(var(--n,10px)_0,calc(100%_-_var(--n,10px))_0,100%_var(--n,10px),100%_calc(100%_-_var(--n,10px)),calc(100%_-_var(--n,10px))_100%,var(--n,10px)_100%,0_calc(100%_-_var(--n,10px)),0_var(--n,10px))]",
-].join(" ");
+// سطح شیشه‌ای مشترک (فلش‌ها، تگ‌ها، چیپ‌ها، شماره‌ی پروژه)؛ فقط از متغیرهای تم استفاده می‌کند
+const GLASS =
+  "border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_72%,transparent)] backdrop-blur-md transition duration-300";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]";
 
@@ -93,19 +90,25 @@ const external = (href) => (href.startsWith("http") ? { target: "_blank", rel: "
 
 function Chevron({ back }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[45%] fill-none stroke-current [stroke-width:2]">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`size-[42%] fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2] transition-transform duration-300 ${
+        back ? "group-hover/arrow:-translate-x-0.5" : "group-hover/arrow:translate-x-0.5"
+      }`}
+    >
       <path d={back ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
     </svg>
   );
 }
 
-function ArrowButton({ back, onClick, className }) {
+function ArrowButton({ back, onClick, className = "" }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={back ? "پروژه‌ی قبلی" : "پروژه‌ی بعدی"}
-      className={`${BOX_CLASS} ${FOCUS} flex cursor-pointer items-center justify-center text-[var(--color-primary)] transition-transform duration-300 hover:before:bg-[var(--color-primary)] hover:after:bg-[var(--color-surface)] active:scale-95 ${className}`}
+      className={`group/arrow ${GLASS} ${FOCUS} flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-[var(--color-text)] shadow-[0_10px_28px_-14px_var(--color-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] hover:shadow-[0_0_0_6px_var(--color-glow)] active:scale-90 ${className}`}
     >
       <Chevron back={back} />
     </button>
@@ -129,6 +132,10 @@ const TECH_LOGOS = {
   "MongoDB": "https://cdn.simpleicons.org/mongodb/47A248",
   "Express": "https://cdn.simpleicons.org/express/FFFFFF",
   "Python": "https://cdn.simpleicons.org/python/3776AB",
+  "Telegram Bot API": "https://cdn.simpleicons.org/telegram/26A5E4",
+  "Telegram": "https://cdn.simpleicons.org/telegram/26A5E4",
+  "AI": "https://cdn.simpleicons.org/openai/FFFFFF",
+  "API": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg",
   "Recharts": "https://cdn.simpleicons.org/recharts/FFFFFF",
   "Vite": "https://cdn.simpleicons.org/vite/646CFF",
   "Git": "https://cdn.simpleicons.org/git/F05032",
@@ -161,27 +168,43 @@ const TECH_LOGOS = {
   "Canva": "https://cdn.simpleicons.org/canva/00C4CC",
 };
 
+// لوگوهای سفید روی روشن و لوگوهای تیره روی تاریک دیده نمی‌شوند؛ رنگشان با تم برعکس می‌شود
+const LOGO_WHITE = new Set(["Next.js", "Express", "AI", "Recharts", "GitHub", "shadcn/ui", "Three.js", "Vercel"]);
+const LOGO_DARK = new Set(["Zustand", "Prisma"]);
+
 function TechChip({ item }) {
-  const { name, icon } = typeof item === "string" ? { name: item } : item;
+  const { name, icon, mono } = typeof item === "string" ? { name: item } : item;
+  const [failed, setFailed] = useState(false);
   const logo = icon || TECH_LOGOS[name];
+  // mono: true برای آیکن سفیدِ دلخواه؛ برای لوگوهای داخلی خودکار است
+  const tone =
+    mono || (!icon && LOGO_WHITE.has(name))
+      ? "[html[data-theme='light']_&]:invert"
+      : !icon && LOGO_DARK.has(name)
+        ? "[html[data-theme='dark']_&]:invert"
+        : "";
   return (
     <li
       dir="ltr"
-      className={`${BOX_CLASS} flex min-h-9 items-center gap-2 px-3 text-[12px] text-[var(--color-muted)] transition duration-300 hover:-translate-y-0.5 hover:text-[var(--color-text)] hover:before:bg-[var(--color-primary)] @min-[1024px]:min-h-[calc(55*var(--u))] @min-[1024px]:gap-[calc(12*var(--u))] @min-[1024px]:px-[calc(17*var(--u))] @min-[1024px]:text-[length:max(12px,calc(20*var(--u)))]`}
+      className={`${GLASS} flex min-h-9 shrink-0 items-center gap-2 rounded-full py-1 pr-3.5 pl-2 text-[12px] text-[var(--color-muted)] hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-text)] @min-[1024px]:min-h-[calc(52*var(--u))] @min-[1024px]:gap-[calc(9*var(--u))] @min-[1024px]:py-0 @min-[1024px]:pr-[calc(16*var(--u))] @min-[1024px]:pl-[calc(8*var(--u))] @min-[1024px]:text-[length:max(12px,calc(19*var(--u)))]`}
     >
       <span
         aria-hidden="true"
-        className="flex size-5 flex-none items-center justify-center text-[var(--color-primary)] @min-[1024px]:size-[max(16px,calc(30*var(--u)))] [&>svg]:size-full"
+        className="flex size-6 flex-none items-center justify-center rounded-full bg-[var(--color-bg)] text-[var(--color-primary)] @min-[1024px]:size-[max(24px,calc(36*var(--u)))] [&>svg]:size-3/5"
       >
-        {typeof logo === "string" ? (
+        {typeof logo === "string" && !failed ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} alt="" loading="lazy" className="size-full object-contain" />
+          <img
+            src={logo}
+            alt=""
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className={`size-3/5 object-contain ${tone}`}
+          />
+        ) : logo && typeof logo !== "string" ? (
+          logo
         ) : (
-          logo ?? (
-            <span className="flex size-full items-center justify-center rounded-full border border-current text-[0.7em] font-bold">
-              {name.slice(0, 1)}
-            </span>
-          )
+          <span className="text-[0.62em] leading-none font-bold">{name.slice(0, 1)}</span>
         )}
       </span>
       {name}
@@ -199,7 +222,7 @@ function Details({ project, active }) {
       {category && (
         <div data-part className="flex justify-end @min-[1024px]:justify-start">
           <p
-            className={`${BOX_CLASS} inline-flex min-h-9 items-center gap-2.5 px-3.5 text-[13px] @min-[1024px]:min-h-[calc(53*var(--u))] @min-[1024px]:gap-[calc(17*var(--u))] @min-[1024px]:px-[calc(18*var(--u))] @min-[1024px]:text-[length:max(13px,calc(21*var(--u)))]`}
+            className={`${GLASS} inline-flex min-h-9 items-center gap-2.5 rounded-full px-4 text-[13px] @min-[1024px]:min-h-[calc(53*var(--u))] @min-[1024px]:gap-[calc(14*var(--u))] @min-[1024px]:px-[calc(24*var(--u))] @min-[1024px]:text-[length:max(13px,calc(21*var(--u)))]`}
           >
             <span
               aria-hidden="true"
@@ -244,8 +267,8 @@ function Details({ project, active }) {
       {tech.length > 0 && (
         <ul
           data-part
-          dir="ltr"
-          className="mt-6 flex flex-wrap justify-end gap-2.5 @min-[1024px]:justify-start @min-[1024px]:mt-[calc(36*var(--u))] @min-[1024px]:gap-[calc(27*var(--u))]"
+          dir="rtl"
+          className="mt-6 flex w-full min-w-0 flex-nowrap justify-start gap-2.5 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden @min-[1024px]:mt-[calc(36*var(--u))] @min-[1024px]:flex-wrap @min-[1024px]:justify-end @min-[1024px]:gap-[calc(12*var(--u))] @min-[1024px]:overflow-visible @min-[1024px]:px-0"
         >
           {tech.map((item) => (
             <TechChip key={typeof item === "string" ? item : item.name} item={item} />
@@ -492,15 +515,15 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
       </div>
 
       {/* اندازه‌های دسکتاپ از مرجع ۱۶۷۲ پیکسلی؛ --u یعنی یک پیکسل مرجع */}
-      <div className="mx-auto grid max-w-[580px] grid-cols-1 gap-y-6 px-4 pt-20 pb-10 [grid-template-areas:'visual'_'info'] @min-[1024px]:max-w-[1500px] @min-[1024px]:grid-cols-[calc(74*var(--u))_calc(66*var(--u))_calc(666*var(--u))_calc(62*var(--u))_calc(631*var(--u))_calc(66*var(--u))_calc(74*var(--u))] @min-[1024px]:items-start @min-[1024px]:justify-center @min-[1024px]:gap-y-0 @min-[1024px]:px-0 @min-[1024px]:pt-[calc(120*var(--u))] @min-[1024px]:pb-[calc(76*var(--u))] @min-[1024px]:pr-[calc(40*var(--u))] @min-[1024px]:pl-[calc(41*var(--u))] @min-[1024px]:[--u:calc(min(100cqw,1672px)/1944)] @min-[1024px]:[grid-template-areas:'prev_._visual_._info_._next']">
+      <div className="mx-auto grid max-w-[580px] grid-cols-1 gap-y-6 px-4 pt-20 pb-10 [grid-template-areas:'visual'_'info'] @min-[1024px]:max-w-[1500px] @min-[1024px]:grid-cols-[calc(72*var(--u))_calc(24*var(--u))_calc(870*var(--u))_calc(44*var(--u))_calc(560*var(--u))_calc(24*var(--u))_calc(72*var(--u))] @min-[1024px]:items-start @min-[1024px]:justify-center @min-[1024px]:gap-y-0 @min-[1024px]:px-0 @min-[1024px]:pt-[calc(120*var(--u))] @min-[1024px]:pb-[calc(76*var(--u))] @min-[1024px]:pr-[calc(40*var(--u))] @min-[1024px]:pl-[calc(41*var(--u))] @min-[1024px]:[--u:calc(min(100cqw,1672px)/1944)] @min-[1024px]:[grid-template-areas:'prev_._visual_._info_._next']">
         {many && (
-          <div data-side-arrow className="hidden [grid-area:prev] @min-[1024px]:mt-[calc(263*var(--u))] @min-[1024px]:block">
-            <ArrowButton back onClick={prev} className="h-[calc(81*var(--u))] w-[calc(74*var(--u))] [--n:calc(14*var(--u))]" />
+          <div data-side-arrow className="hidden [grid-area:prev] @min-[1024px]:mt-[calc(310*var(--u))] @min-[1024px]:block">
+            <ArrowButton back onClick={prev} className="@min-[1024px]:size-[calc(72*var(--u))]" />
           </div>
         )}
 
         {/* ---------- تصویر ---------- */}
-        <div className="min-w-0 [grid-area:visual]">
+        <div className="min-w-0 [grid-area:visual] @min-[1024px]:mt-[calc(64*var(--u))]">
           <div data-enter-visual>
             <div
               className="group/project-image relative aspect-[8/5] w-full touch-pan-y overflow-hidden"
@@ -509,6 +532,14 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
               onPointerUp={onPointerUp}
               onPointerCancel={() => (swipeRef.current = null)}
             >
+              {/* صحنه‌ی نرم پشت ماکاپ: نور از متغیرهای تم */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div
+                  data-glow
+                  className="absolute top-[54%] left-1/2 h-[86%] w-[92%] -translate-x-1/2 -translate-y-1/2 [background-image:radial-gradient(closest-side,var(--color-glow),transparent),radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_34%,transparent),transparent)] [background-position:center,center] [background-repeat:no-repeat] [background-size:100%_100%,74%_80%]"
+                />
+              </div>
+
               {projects.map((project, i) => (
                 <div key={project.id} data-slide className={`absolute inset-0 ${i === index ? "" : "invisible"}`}>
                   <div className="relative size-full">
@@ -517,8 +548,8 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
                         src={project.image}
                         alt={`${project.title}${project.titleAccent ?? ""}`}
                         fill
-                        sizes="(min-width: 1024px) 40vw, (min-width: 640px) 600px, 92vw"
-                        className="cursor-zoom-in object-contain translate-y-5 scale-110 select-none transition-transform duration-700 ease-out group-hover/project-image:translate-y-6 group-hover/project-image:scale-100 @min-[1024px]:translate-y-[calc(28*var(--u))]"
+                        sizes="(min-width: 1024px) 50vw, (min-width: 640px) 600px, 92vw"
+                        className="scale-[1.16] cursor-zoom-in object-contain select-none transition-transform duration-700 ease-out group-hover/project-image:scale-[1.2] @min-[1024px]:translate-y-[calc(14*var(--u))]"
                         draggable={false}
                       />
                     ) : (
@@ -539,23 +570,24 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
               {/* شماره‌ی پروژه */}
               <div
                 aria-label={`پروژه ${index + 1} از ${total}`}
-                className="absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-black/10 backdrop-blur-md @min-[1024px]:left-[calc(37*var(--u))] @min-[1024px]:top-[calc(22*var(--u))] @min-[1024px]:gap-[calc(10*var(--u))] @min-[1024px]:px-[calc(19*var(--u))] @min-[1024px]:py-[calc(12*var(--u))] @min-[1024px]:text-[length:max(12px,calc(19*var(--u)))]"
+                className={`${GLASS} absolute top-2 left-2 z-10 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-[0_8px_24px_-14px_var(--color-primary)] @min-[1024px]:top-[calc(6*var(--u))] @min-[1024px]:left-[calc(10*var(--u))] @min-[1024px]:gap-[calc(10*var(--u))] @min-[1024px]:px-[calc(20*var(--u))] @min-[1024px]:py-[calc(9*var(--u))] @min-[1024px]:text-[length:max(12px,calc(19*var(--u)))]`}
               >
                 <span className="text-[var(--color-primary)]">PROJECT</span>
                 <span className="overflow-hidden">
                   <span data-count className="block tabular-nums">{pad(index + 1)}</span>
                 </span>
-                <span className="text-white/55 tabular-nums">/ {pad(total)}</span>
+                <span className="text-[var(--color-muted)] tabular-nums">/ {pad(total)}</span>
               </div>
 
             </div>
           </div>
 
-          {/* ---------- Progress Indicator ---------- */}
+          {/* ---------- Progress Indicator (روی موبایل فلش‌ها دو طرفش هستند) ---------- */}
           {many && (
-            <div className="mt-5 flex items-center @min-[1024px]:mt-[calc(66*var(--u))]">
+            <div className="mt-4 flex items-center justify-between gap-3 @min-[1024px]:mt-[calc(52*var(--u))] @min-[1024px]:justify-start">
+              <ArrowButton back onClick={prev} className="@min-[1024px]:hidden" />
               {total <= 12 ? (
-                <div className="flex w-full gap-1.5 @min-[1024px]:gap-[calc(11*var(--u))]">
+                <div className="flex items-center gap-1 @min-[1024px]:gap-[calc(6*var(--u))]">
                   {projects.map((project, i) => (
                     <button
                       key={project.id}
@@ -563,13 +595,13 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
                       onClick={() => go(i)}
                       aria-label={`پروژه‌ی ${i + 1} از ${total}`}
                       aria-current={i === index ? "true" : undefined}
-                      className={`group/dot ${FOCUS} max-w-[52px] min-w-0 flex-1 cursor-pointer py-2 @min-[1024px]:max-w-[calc(52*var(--u))]`}
+                      className={`group/dot ${FOCUS} cursor-pointer rounded-full px-1 py-3`}
                     >
                       <span
-                        className={`block h-1.5 rounded-full transition-colors duration-500 ${
+                        className={`block h-2 rounded-full transition-all duration-500 ease-out ${
                           i === index
-                            ? "bg-[var(--color-primary)] shadow-[0_0_10px_var(--color-glow),0_0_18px_var(--color-glow)]"
-                            : "bg-[var(--color-border)] group-hover/dot:bg-[var(--color-muted)]"
+                            ? "w-9 bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-glow),0_0_22px_var(--color-glow)] @min-[1024px]:w-[calc(52*var(--u))]"
+                            : "w-2 bg-[var(--color-border)] group-hover/dot:bg-[var(--color-muted)]"
                         }`}
                       />
                     </button>
@@ -582,14 +614,15 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
                   aria-valuemin={1}
                   aria-valuemax={total}
                   aria-valuenow={index + 1}
-                  className="my-2 h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-[var(--color-border)]"
+                  className="my-2 h-2 w-full max-w-sm overflow-hidden rounded-full bg-[var(--color-border)]"
                 >
                   <div
-                    className="h-full origin-left bg-[var(--color-primary)] transition-transform duration-500"
+                    className="h-full origin-left rounded-full bg-[var(--color-primary)] transition-transform duration-500"
                     style={{ transform: `scaleX(${(index + 1) / total})` }}
                   />
                 </div>
               )}
+              <ArrowButton onClick={next} className="@min-[1024px]:hidden" />
             </div>
           )}
         </div>
@@ -620,8 +653,8 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
         </div>
 
         {many && (
-          <div data-side-arrow className="hidden [grid-area:next] @min-[1024px]:mt-[calc(265*var(--u))] @min-[1024px]:block">
-            <ArrowButton onClick={next} className="h-[calc(81*var(--u))] w-[calc(74*var(--u))] [--n:calc(14*var(--u))]" />
+          <div data-side-arrow className="hidden [grid-area:next] @min-[1024px]:mt-[calc(310*var(--u))] @min-[1024px]:block">
+            <ArrowButton onClick={next} className="@min-[1024px]:size-[calc(72*var(--u))]" />
           </div>
         )}
       </div>
