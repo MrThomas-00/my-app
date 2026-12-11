@@ -283,7 +283,7 @@ function Details({ project, active }) {
           data-part
           dir="rtl"
           lang="fa"
-          className={`mt-4 ml-auto max-w-[34em] text-[14px] leading-7 text-[var(--color-muted)] @min-[1024px]:mt-[calc(36*var(--u))] @min-[1024px]:ml-0 @min-[1024px]:max-w-[calc(565*var(--u))] @min-[1024px]:text-[length:max(14px,calc(25*var(--u)))] @min-[1024px]:leading-[1.68]`}
+          className={`mt-4 text-center ml-auto max-w-[34em] text-[14px] leading-7 text-[var(--color-muted)] @min-[1024px]:mt-[calc(36*var(--u))] @min-[1024px]:ml-0 @min-[1024px]:max-w-[calc(565*var(--u))] @min-[1024px]:text-[length:max(14px,calc(25*var(--u)))] @min-[1024px]:leading-[1.68]`}
         >
           {description}
         </p>
