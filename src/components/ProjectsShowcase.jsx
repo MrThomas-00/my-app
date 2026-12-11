@@ -83,7 +83,7 @@ const defaultProjects = [
     titleAccent: "Alarm",
     subtitle: "برای معرفیه ",
     subtitleAccent: "مجموعه",
-    description: "ساتی که برای راه اندازی سرور یا کسب کار جهت معرفی و توسعه کار شما, یک سایت شیک مینیمال با رنگ بندی خاص.",
+    description: "ساتی که برای راه اندازی سرور یا کسب کار جهت معرفی و توسعه کار شماست, یک سایت شیک مینیمال با رنگ بندی خاص.",
     image: "/ProjectImg/GameAlarm.png",
     tech: ["HTML", "Tailwind CSS", "JavaScript", "PHP" , "React"],
     link: "/projects",
