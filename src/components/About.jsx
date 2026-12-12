@@ -1,543 +1,331 @@
-﻿"use client";
+"use client";
 
+/**
+ * SIRYX — About page (single file)
+ * Next.js (App Router) + Tailwind CSS
+ *
+ * deps:  npm i react-icons lucide-react
+ * images (put in /public/images): studio.jpg, sam.jpg, siavash.jpg
+ * use:   app/about/page.jsx  →  export { default } from "@/about";
+ */
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Vazirmatn, Space_Grotesk } from "next/font/google";
+import {ArrowLeft, Check, Code, MessageSquare, Moon, PenTool, Send, Sun,} from "lucide-react";
+import {
+  SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss,
+  SiGreensock, SiNodedotjs, SiFigma, SiGithub, SiTelegram, SiDiscord,
+} from "react-icons/si";
 
-gsap.registerPlugin(ScrollTrigger);
+const vazir = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazir", display: "swap" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
-const useIsoLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+/* ───────────── Brand tokens (the only source of color) ───────────── */
+const THEMES = {
+  dark: {
+    "--pr": "#7C5CFF", "--prs": "color-mix(in srgb,#7C5CFF,#000 22%)",
+    "--lav": "color-mix(in srgb,#7C5CFF,#fff 42%)",
+    "--bg": "#0B0D14", "--sec": "#121624", "--sf": "#1A2030", "--bd": "#2A3145",
+    "--tx": "#F5F6FC", "--mu": "#969CB0", "--gl": "rgba(124,92,255,.18)",
+    "--dots": "rgba(173,255,47,.14)", "--dm": "#2A3145", "--onp": "#FFFFFF",
+  },
+  light: {
+    "--pr": "#6547D8", "--prs": "#6547D8", "--lav": "#6547D8",
+    "--bg": "#F5F4FA", "--sec": "#EBE9F4", "--sf": "#FFFFFF", "--bd": "#DCD8EA",
+    "--tx": "#171525", "--mu": "#716D82", "--gl": "rgba(101,71,216,.12)",
+    "--dots": "rgba(101,71,216,.30)", "--dm": "rgba(101,71,216,.30)", "--onp": "#FFFFFF",
+  },
+};
 
-/* Exact 4×2 set from the reference */
-const SKILLS = [
-  { name: "React", icon: "react" },
-  { name: "Tailwind", icon: "tailwind" },
-  { name: "GSAP", icon: "gsap" },
-  { name: "UI/UX", icon: "uiux" },
-  { name: "JavaScript", icon: "js" },
-  { name: "TypeScript", icon: "ts" },
-  { name: "Node.js", icon: "node" },
-  { name: "Figma", icon: "figma" },
+/* ───────────── Shared class strings ───────────── */
+const card =
+  "border border-[var(--bd)] rounded-[20px] backdrop-blur-xl bg-[color-mix(in_srgb,var(--sf)_82%,transparent)]";
+const btn =
+  "inline-flex items-center gap-2.5 min-h-12 rounded-full px-7 py-3 font-bold text-[var(--onp)] bg-[var(--prs)] hover:bg-[var(--pr)] transition shadow-[0_8px_28px_var(--gl)]";
+const sec = "pt-24 max-md:pt-16";
+
+/* ───────────── Data ───────────── */
+const NAV = [
+  { href: "/", label: "خانه" },
+  { href: "/work", label: "کارهامون" },
+  { href: "/services", label: "خدمات" },
+  { href: "/about", label: "درباره ما", active: true },
+  { href: "#contact", label: "تماس با ما" },
+];
+
+const TECHS = [
+  { name: "React", hint: "رابط کاربری", Icon: SiReact },
+  { name: "Next.js", hint: "فریم‌ورک وب", Icon: SiNextdotjs },
+  { name: "JavaScript", hint: "زبان برنامه‌نویسی", Icon: SiJavascript },
+  { name: "TypeScript", hint: "کد ایمن و مقیاس‌پذیر", Icon: SiTypescript },
+  { name: "Tailwind CSS", hint: "استایل‌دهی", Icon: SiTailwindcss },
+  { name: "GSAP", hint: "انیمیشن", Icon: SiGreensock },
+  { name: "Node.js", hint: "بک‌اند", Icon: SiNodedotjs },
+  { name: "Figma", hint: "طراحی", Icon: SiFigma },
+  { name: "UI/UX Design", hint: "تجربه کاربری", Icon: PenTool },
 ];
 
 const TEAM = [
   {
-    name: "سام",
-    role: "Frontend Developer",
-    bio: "عاشق ساخت رابط‌های دقیق و تجربه‌های تعاملی؛ از جزئیات انیمیشن تا حس نهایی محصول.",
-    image: "/images/team/sam.jpg",
-    socials: {
-      github: "https://github.com",
-      telegram: "https://t.me/unkn0wn_name",
-      discord: "#",
-    },
+    name: "سام", role: "Frontend Developer", photo: "/images/sam.jpg",
+    bio: "توسعه‌دهنده‌ی فرانت‌اند؛ علاقه‌مند به طراحی رابط کاربری و انیمیشن.",
+    links: { github: "#", telegram: "#", discord: "#" },
   },
   {
-    name: "سیاوش",
-    role: "Fullstack Developer",
-    bio: "از منطق بک‌اند تا جزئیات فرانت؛ محصول رو طوری می‌سازه که هم سریع باشه هم مقیاس‌پذیر.",
-    image: "/images/team/siavash.jpg",
-    socials: {
-      github: "https://github.com",
-      telegram: "https://t.me/unkn0wn_name",
-      discord: "#",
-    },
+    name: "سیاوش", role: "Fullstack Developer", photo: "/images/siavash.jpg",
+    bio: "توسعه‌دهنده‌ی فول‌استک؛ علاقه‌مند به کدنویسی و ساخت محصولات پایدار.",
+    links: { github: "#", telegram: "#", discord: "#" },
   },
 ];
 
 const STEPS = [
-  { icon: "consult", label: "مشاوره و بررسی ایده" },
-  { icon: "design", label: "طراحی و برنامه‌ریزی" },
-  { icon: "dev", label: "توسعه و پیاده‌سازی" },
-  { icon: "deliver", label: "تحویل و پشتیبانی" },
+  { label: "مشاوره و بررسی ایده", Icon: MessageSquare },
+  { label: "طراحی و برنامه‌ریزی", Icon: PenTool },
+  { label: "توسعه و پیاده‌سازی", Icon: Code },
+  { label: "تحویل و پشتیبانی", Icon: Check },
 ];
 
-function SkillIcon({ type }) {
-  const c = { viewBox: "0 0 24 24", className: "size-[18px]", fill: "none", "aria-hidden": true };
-
-  switch (type) {
-    case "react":
-      return (
-        <svg {...c}>
-          <circle cx="12" cy="12" r="2" fill="currentColor" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="4" stroke="currentColor" strokeWidth="1.35" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="4" stroke="currentColor" strokeWidth="1.35" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="4" stroke="currentColor" strokeWidth="1.35" transform="rotate(120 12 12)" />
-        </svg>
-      );
-    case "tailwind":
-      return (
-        <svg {...c} fill="currentColor">
-          <path d="M12 6c-2.7 0-4.4 1.3-5 4 1-1.3 2.1-1.8 3.4-1.5.8.2 1.3.7 1.9 1.3.9 1 2 2.2 4.3 2.2 2.7 0 4.4-1.3 5-4-1 1.3-2.1 1.8-3.4 1.5-.8-.2-1.3-.7-1.9-1.3C15.4 7.2 14.3 6 12 6Zm-5 6c-2.7 0-4.4 1.3-5 4 1-1.3 2.1-1.8 3.4-1.5.8.2 1.3.7 1.9 1.3.9 1 2 2.2 4.3 2.2 2.7 0 4.4-1.3 5-4-1 1.3-2.1 1.8-3.4 1.5-.8-.2-1.3-.7-1.9-1.3C10.4 13.2 9.3 12 7 12Z" />
-        </svg>
-      );
-    case "gsap":
-      return (
-        <svg {...c}>
-          <path d="M4.5 17c2.8-6.2 5.4-9.2 7.5-9.2S16.7 10.8 19.5 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="12" cy="7.8" r="1.8" fill="currentColor" />
-        </svg>
-      );
-    case "js":
-      return (
-        <svg {...c} fill="currentColor">
-          <path d="M4 3h16v18H4V3Zm9.1 13.1c0 1.7-1 2.8-2.8 2.8-1.4 0-2.4-.7-2.9-1.7l1.4-.9c.3.6.7.9 1.3.9.7 0 1.1-.3 1.1-1.1V11h1.9v5.1Zm4.9 2.8c-1.7 0-2.9-.9-3.4-2l1.4-.9c.3.7.8 1.1 1.7 1.1.7 0 1.2-.3 1.2-.9 0-.6-.5-.9-1.5-1.3-1.7-.6-2.9-1.4-2.9-3.2 0-1.6 1.2-2.8 3-2.8 1.3 0 2.3.5 3 1.7l-1.4.9c-.3-.6-.7-.9-1.4-.9-.6 0-1 .3-1 .8 0 .6.4.9 1.5 1.3 1.8.6 2.9 1.5 2.9 3.3 0 1.8-1.4 2.9-3.1 2.9Z" />
-        </svg>
-      );
-    case "ts":
-      return (
-        <svg {...c} fill="currentColor">
-          <path d="M3 3h18v18H3V3Zm9.2 5.1H7.6v1.6h2v7.3h2v-7.3h2.2V8.1Zm5 4c-.3-.2-.7-.3-1.3-.3-.6 0-1 .3-1 .7 0 .4.3.6 1.1.9 1.4.4 2.1 1.1 2.1 2.3 0 1.4-1.1 2.4-3 2.4-1.2 0-2.2-.4-2.9-.9l.9-1.3c.5.4 1.1.7 1.9.7.7 0 1.1-.3 1.1-.7 0-.4-.3-.6-1.1-.9-1.4-.5-2.2-1.1-2.2-2.4 0-1.4 1.1-2.3 2.8-2.3 1.1 0 2 .3 2.6.8l-.9 1.3Z" />
-        </svg>
-      );
-    case "node":
-      return (
-        <svg {...c} fill="currentColor">
-          <path d="M12 2.1 4.4 6.4v11.2L12 21.9l7.6-4.3V6.4L12 2.1Zm0 2.2 5.1 2.9v7.8L12 17.9l-5.1-2.9V7.2L12 4.3Z" />
-        </svg>
-      );
-    case "figma":
-      return (
-        <svg {...c} fill="currentColor">
-          <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5ZM12 9H8.5A3.5 3.5 0 0 0 5 12.5 3.5 3.5 0 0 0 8.5 16H12V9ZM12 16H8.5A3.5 3.5 0 1 0 12 19.5V16ZM12 2h3.5A3.5 3.5 0 0 1 19 5.5 3.5 3.5 0 0 1 15.5 9H12V2ZM15.5 9A3.5 3.5 0 1 1 12 12.5V9h3.5Z" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...c}>
-          <rect x="3.5" y="4.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M8 18.5v1.5h8v-1.5M9.5 10h5M9.5 13h3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      );
-  }
-}
-
-function StepIcon({ type }) {
-  const p = {
-    viewBox: "0 0 48 48",
-    className: "size-11",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.45,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-  };
-
-  if (type === "consult") {
-    return (
-      <svg {...p}>
-        <path d="M14 30c-3.2-1.6-5-4.2-5-7.4C9 16.4 14 12 20.5 12S32 16.4 32 22.6c0 3.2-1.8 5.8-5 7.4v3.2l-4.2-2.2H20.5" />
-        <path d="M18 22.5h7M18 26h4" />
-      </svg>
-    );
-  }
-  if (type === "design") {
-    return (
-      <svg {...p}>
-        <path d="M12 34 30.5 15.5a4 4 0 0 1 5.6 5.6L17.6 39.6H12V34Z" />
-        <path d="m28.5 17.5 5.6 5.6M16 38h8" />
-      </svg>
-    );
-  }
-  if (type === "dev") {
-    return (
-      <svg {...p}>
-        <path d="m16 16-8 8 8 8M32 16l8 8-8 8M27 12l-6 24" />
-      </svg>
-    );
-  }
+/* ───────────── Small helpers (same file) ───────────── */
+function Logo({ size = 40, tagline = false }) {
   return (
-    <svg {...p}>
-      <path d="M24 10v20M24 30l-7-5M24 30l7-5" />
-      <path d="M14 36h20" />
-      <circle cx="24" cy="10" r="2.2" fill="currentColor" stroke="none" />
-    </svg>
+    <span dir="ltr" className="flex items-center gap-3">
+      <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+        <path d="M10 4h26l-7 10H3z" fill="var(--lav)" />
+        <path d="M8 15h24l-6 10H2z" fill="var(--pr)" />
+        <path d="M4 36h26l7-10H11z" fill="var(--prs)" />
+      </svg>
+      <span className="font-[family-name:var(--font-grotesk)]">
+        <span className="block text-2xl font-bold leading-none tracking-[0.14em]">SIRYX</span>
+        {tagline && <span className="mt-1 block text-sm text-[var(--mu)]">Build Better Together</span>}
+      </span>
+    </span>
   );
 }
 
-function SocialIcon({ type }) {
-  const p = {
-    viewBox: "0 0 24 24",
-    className: "size-3.5",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.55,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-  };
-  if (type === "github") {
-    return (
-      <svg {...p}>
-        <path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.3 6.5-1.5 6.5-7A5.4 5.4 0 0 0 18 4.8 5 5 0 0 0 17.9 1S16.7.7 14 2.5a9.6 9.6 0 0 0-4 0C7.3.7 6.1 1 6.1 1A5 5 0 0 0 6 4.8 5.4 5.4 0 0 0 4.5 8.9c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-1 2.6V21" />
-      </svg>
-    );
-  }
-  if (type === "telegram") {
-    return (
-      <svg {...p}>
-        <path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z" />
-        <path d="m10.1 13.9 5-5" />
-      </svg>
-    );
-  }
+function Header({ eyebrow, before, accent, after, text, bar = true, h1 = false, className = "" }) {
+  const Tag = h1 ? "h1" : "h2";
   return (
-    <svg {...p}>
-      <circle cx="9" cy="12" r="3.8" />
-      <circle cx="16" cy="9" r="2.8" />
-      <circle cx="16.5" cy="16" r="2.3" />
-    </svg>
+    <div className={className}>
+      <span className="inline-flex items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--sec)] px-3.5 py-1 text-sm">
+        <i className="size-[7px] rounded-full bg-[var(--pr)]" />
+        {eyebrow}
+      </span>
+      <Tag
+        className={`mb-2.5 mt-4 font-extrabold leading-tight ${
+          h1 ? "text-[clamp(2.5rem,6vw,4rem)]" : "text-[clamp(2.1rem,4.4vw,3rem)]"
+        }`}
+      >
+        {before} <span className="text-[var(--lav)]">{accent}</span> {after}
+      </Tag>
+      <p className="text-[var(--mu)]">{text}</p>
+      {bar && <div className="mt-[18px] h-[3px] w-14 rounded-full bg-[var(--pr)]" />}
+    </div>
   );
 }
 
-function ArrowConnector() {
-  return (
-    <svg
-      viewBox="0 0 48 12"
-      className="mx-1 hidden h-3 w-10 shrink-0 text-[var(--color-primary)] sm:block md:w-12 lg:mx-2 lg:w-14"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M1 6h40M36 1.5 43.5 6 36 10.5"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.75"
-      />
-    </svg>
-  );
-}
-
+/* ───────────── Page ───────────── */
 export default function About() {
-  const rootRef = useRef(null);
+  const [theme, setTheme] = useState("dark");
 
-  useIsoLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.from(el, {
-          autoAlpha: 0,
-          y: 28,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        });
-      });
-
-      gsap.utils.toArray("[data-stagger]").forEach((group) => {
-        gsap.from(group.querySelectorAll("[data-item]"), {
-          autoAlpha: 0,
-          y: 18,
-          duration: 0.65,
-          ease: "power3.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: group, start: "top 90%", once: true },
-        });
-      });
-    }, root);
-
-    return () => ctx.revert();
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("siryx-theme") === "light") setTheme("light");
+    } catch {}
   }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("siryx-theme", next); } catch {}
+  };
 
   return (
     <div
-      ref={rootRef}
       dir="rtl"
-      className="relative isolate overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
+      lang="fa"
+      className={`${vazir.variable} ${grotesk.variable} relative min-h-screen overflow-hidden bg-[var(--bg)] font-[family-name:var(--font-vazir)] leading-[1.8] text-[var(--tx)] antialiased`}
+      style={{
+        ...THEMES[theme],
+        backgroundImage: "radial-gradient(var(--dm) 1px, transparent 1.6px)",
+        backgroundSize: "30px 30px",
+      }}
     >
-      {/* Dotted grid — full page atmosphere like the reference */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.55] [background-image:radial-gradient(circle,var(--color-dots-muted)_1px,transparent_1px)] [background-size:26px_26px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-glow),transparent_55%)]"
-      />
+      {/* ambient glows */}
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-[620px] rounded-full bg-[radial-gradient(circle,var(--gl),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute -left-44 top-[1500px] size-[560px] rounded-full bg-[radial-gradient(circle,var(--gl),transparent_70%)] max-md:hidden" />
 
-      {/* ═══════════ HERO ═══════════ */}
-      <section className="relative px-4 pb-16 pt-28 sm:px-6 sm:pt-32 md:px-8 lg:px-10 lg:pb-24 xl:px-12">
-        <div
-          data-reveal
-          className="relative mx-auto grid max-w-[1240px] overflow-hidden border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_65%,transparent)] shadow-[0_0_80px_-28px_var(--color-glow),0_40px_80px_-48px_rgba(0,0,0,0.75)] backdrop-blur-md lg:grid-cols-[1.05fr_0.95fr]"
-          style={{
-            borderRadius: "28px 18px 36px 18px",
-          }}
-        >
-          {/* Image LEFT (visual) — second in RTL DOM */}
-          <figure className="relative min-h-[260px] max-lg:order-first lg:min-h-[480px] xl:min-h-[520px]">
-            <img
-              src="/images/about-hero-workspace.jpg"
-              alt="فضای کار SIRYX"
-              className="absolute inset-0 size-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(90deg,transparent_40%,color-mix(in_srgb,var(--color-surface)_55%,transparent)_100%),radial-gradient(ellipse_at_25%_80%,color-mix(in_srgb,var(--color-primary)_30%,transparent),transparent_55%)]"
-            />
-          </figure>
+      <div className="relative mx-auto mt-20 max-w-[1240px] px-5 md:px-8">
 
-          {/* Copy RIGHT (visual) — first in RTL DOM */}
-          <div className="relative flex flex-col justify-center gap-5 px-6 py-8 sm:gap-6 sm:px-10 sm:py-12 lg:px-12 lg:py-14 xl:px-14">
-            <div className="inline-flex w-fit items-center gap-2 text-[13px] text-[var(--color-muted)]">
-              <span className="size-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)]" />
-              درباره ما
-            </div>
-
-            <h1 className="font-lalezar text-[2.35rem] leading-[1.25] sm:text-5xl lg:text-[3.35rem]">
-              <span className="text-[var(--color-primary)]">ما</span> کی هستیم؟
-            </h1>
-
-            <div className="max-w-[34rem] space-y-4 text-[13.5px] leading-8 text-[var(--color-muted)] sm:text-[14.5px] sm:leading-9">
-              <p>
-                ما یه تیم کوچیک ولی پرانرژی‌ایم که عاشق ساختن تجربه‌های دیجیتال متفاوتیم. از ایده تا
-                اجرا، کنار هم طراحی و توسعه می‌کنیم تا چیزی بسازیم که هم قشنگ باشه هم کاربردی.
+        <main>
+          {/* ═════════ HERO ═════════ */}
+          <section className="flex flex-wrap items-center gap-12 pt-7">
+            <div className="min-w-0 flex-1 basis-[420px]">
+              <Header
+                h1
+                bar={false}
+                eyebrow="درباره ما"
+                accent="ما"
+                after="کی هستیم؟"
+                text="ما یک استودیوی دیجیتال خلاق و مستقل به نام SIRYX هستیم؛ تیمی دونفره که با عشق به تکنولوژی، طراحی و دنیای وب، تجربه‌های دیجیتال مدرن، سریع و زیبا می‌سازد."
+              />
+              <p className="mb-8 mt-4 text-[var(--mu)]">
+                رویکرد ما ساده است: طراحی دقیق، توسعه‌ی تمیز و توجه به جزئیات. هدف ما فقط ساخت یک
+                وب‌سایت نیست؛ می‌خواهیم ایده‌ی شما را به یک تجربه‌ی واقعی تبدیل کنیم.
               </p>
-              <p>
-                تو SIRYX تمرکز ما روی جزئیاته؛ انیمیشن، حس برند، سرعت و تجربه‌ای که مخاطب رو درگیر
-                کنه. هر پروژه رو مثل یه اثر شخصی می‌بینیم، نه فقط یه سفارش.
-              </p>
-            </div>
-
-            <div className="pt-1">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-medium text-[var(--color-on-primary)] shadow-[0_0_28px_var(--color-glow)] transition-[filter,transform] duration-300 hover:brightness-110 active:scale-[0.98]"
-              >
-                بیشتر بدون
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M19 12H5M11 6l-6 6 6 6" />
-                </svg>
+              <Link href="#skills" className={btn}>
+                بیشتر بدونید <ArrowLeft className="size-5" />
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ═══════════ SKILLS — cards LEFT, text RIGHT ═══════════ */}
-      <section className="relative px-4 py-16 sm:px-6 md:px-8 lg:px-10 lg:py-24 xl:px-12">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14 xl:gap-16">
-          {/* Text RIGHT */}
-          <div data-reveal className="lg:max-w-[22rem] lg:justify-self-start">
-            <h2 className="font-lalezar text-4xl leading-tight sm:text-[2.75rem]">آنچه بلدیم</h2>
-            <p className="mt-4 text-[13.5px] leading-8 text-[var(--color-muted)] sm:text-[14.5px] sm:leading-9">
-              با ابزارهایی کار می‌کنیم که برامون آشنا و قابل‌اعتمادن؛ از طراحی رابط تا توسعه مدرن وب.
-            </p>
-          </div>
+            {/* swap /public/images/studio.jpg with your cinematic workspace photo */}
+            <div className="relative min-h-[420px] min-w-0 flex-[1.25] basis-[460px] overflow-hidden rounded-[26px] border border-[var(--bd)] bg-[var(--sec)] shadow-[0_30px_80px_var(--gl)]">
+              <Image
+                src="/images/studio.jpg"
+                alt="فضای کار استودیو SIRYX"
+                fill
+                priority
+                sizes="(min-width: 1024px) 700px, 100vw"
+                className="object-cover"
+              />
+              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,transparent_40%,var(--gl))]" />
+            </div>
+          </section>
 
-          {/* Cards LEFT — exact 4×2, LTR order like the reference */}
-          <div
-            data-stagger
-            dir="ltr"
-            className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"
-          >
-            {SKILLS.map((skill) => (
-              <article
-                key={skill.name}
-                data-item
-                className="flex items-center gap-2.5 rounded-xl border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_55%,transparent)] px-3 py-3 backdrop-blur-md transition-[border-color,background] duration-300 hover:border-[color-mix(in_srgb,var(--color-primary)_40%,var(--color-border))] hover:bg-[color-mix(in_srgb,var(--color-surface)_80%,transparent)] sm:px-3.5 sm:py-3.5"
-              >
-                <span className="grid size-8 shrink-0 place-items-center text-[var(--color-primary)]">
-                  <SkillIcon type={skill.icon} />
-                </span>
-                <span className="truncate text-[12.5px] text-[var(--color-text)] sm:text-[13px]">
-                  {skill.name}
-                </span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ TEAM — title LEFT, cards RIGHT ═══════════ */}
-      <section className="relative px-4 py-16 sm:px-6 md:px-8 lg:px-10 lg:py-24 xl:px-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[8%] top-1/2 size-[28rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--color-glow),transparent_70%)] blur-2xl"
-        />
-
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
-          {/* Cards RIGHT (first in RTL) */}
-          <div data-stagger className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            {TEAM.map((m) => (
-              <article
-                key={m.name}
-                data-item
-                className="group relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)]"
-              >
-                {/* Neon top-left corner accent */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-px -top-px z-20 h-20 w-20"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 70%, transparent) 0%, transparent 55%)",
-                    maskImage: "linear-gradient(135deg, #000 0%, transparent 70%)",
-                    WebkitMaskImage: "linear-gradient(135deg, #000 0%, transparent 70%)",
-                    boxShadow: "0 0 28px -2px var(--color-glow)",
-                  }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-0 z-20 h-[2px] w-24 bg-gradient-to-r from-[var(--color-primary)] to-transparent"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-0 z-20 h-24 w-[2px] bg-gradient-to-b from-[var(--color-primary)] to-transparent"
-                />
-
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <img
-                    src={m.image}
-                    alt={m.name}
-                    className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[color-mix(in_srgb,var(--color-bg)_50%,transparent)_45%] to-transparent" />
-                </div>
-
-                <div className="relative -mt-36 space-y-2.5 px-5 pb-5 pt-2">
-                  <div>
-                    <h3 className="font-lalezar text-[1.65rem] leading-none">{m.name}</h3>
-                    <p dir="ltr" className="mt-1.5 text-left text-[12px] text-[var(--color-primary)]">
-                      {m.role}
-                    </p>
+          {/* ═════════ SKILLS ═════════ */}
+          <section id="skills" className={`flex flex-wrap items-center gap-12 ${sec}`}>
+            <Header
+              className="min-w-0 flex-1 basis-[320px]"
+              eyebrow="مهارت‌های ما"
+              before="آنچه"
+              accent="بلدمون"
+              text="ما در زمینه‌های مختلف فعالیت می‌کنیم و همیشه در حال یادگیری و پیشرفت هستیم."
+            />
+            <ul className="grid min-w-0 flex-[2] basis-[560px] grid-cols-3 gap-4 max-md:grid-cols-2">
+              {TECHS.map(({ name, hint, Icon }) => (
+                <li key={name} className={`${card} flex items-center gap-3.5 p-[18px] transition hover:border-[var(--pr)]`}>
+                  <span className="grid size-12 flex-none place-items-center rounded-[14px] border border-[var(--bd)] bg-[var(--gl)] text-[var(--lav)]">
+                    <Icon className="size-6" />
+                  </span>
+                  <div className="min-w-0">
+                    <div dir="ltr" className="text-right font-[family-name:var(--font-grotesk)] font-semibold">{name}</div>
+                    <div className="text-[13px] text-[var(--mu)]">{hint}</div>
                   </div>
-                  <p className="text-[12px] leading-6 text-[var(--color-muted)]">{m.bio}</p>
-                  <div className="flex items-center gap-2 pt-1">
-                    {[
-                      { type: "github", href: m.socials.github, label: "GitHub" },
-                      { type: "telegram", href: m.socials.telegram, label: "Telegram" },
-                      { type: "discord", href: m.socials.discord, label: "Discord" },
-                    ].map((s) => (
-                      <a
-                        key={s.type}
-                        href={s.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={s.label}
-                        className="grid size-8 place-items-center rounded-full border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_70%,transparent)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-                      >
-                        <SocialIcon type={s.type} />
-                      </a>
-                    ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* ═════════ TEAM ═════════ */}
+          <section className={`flex flex-wrap items-center gap-8 ${sec}`}>
+            <Header
+              className="min-w-0 flex-1 basis-[240px]"
+              eyebrow="اعضای تیم"
+              before="تیم"
+              accent="ما"
+              text="دو نفر، یک هدف مشترک: ساختن تجربه‌های بهتر در دنیای وب."
+            />
+            <div className="flex min-w-0 flex-[3] basis-[640px] flex-wrap gap-6">
+              {TEAM.map((m) => (
+                <article
+                  key={m.name}
+                  className={`${card} flex min-h-[260px] min-w-0 flex-1 basis-[360px] overflow-hidden max-md:flex-col-reverse`}
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-6">
+                    <h3 className="text-2xl font-bold">{m.name}</h3>
+                    <div dir="ltr" className="text-right font-semibold text-[var(--lav)]">{m.role}</div>
+                    <p className="text-[15px] text-[var(--mu)]">{m.bio}</p>
+                    <div className="mt-auto flex gap-2 pt-3.5">
+                      {[
+                        { k: "github", label: "GitHub", Icon: SiGithub },
+                        { k: "telegram", label: "Telegram", Icon: SiTelegram },
+                        { k: "discord", label: "Discord", Icon: SiDiscord },
+                      ].map(({ k, label, Icon }) => (
+                        <a
+                          key={k}
+                          href={m.links[k] || "#"}
+                          aria-label={label}
+                          className="grid size-10 place-items-center rounded-full border border-[var(--bd)] text-[var(--mu)] transition hover:border-[var(--pr)] hover:text-[var(--lav)]"
+                        >
+                          <Icon className="size-[18px]" />
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
 
-          {/* Title LEFT (second in RTL) */}
-          <div data-reveal className="lg:max-w-[16rem]">
-            <h2 className="font-lalezar text-4xl leading-tight sm:text-[2.75rem]">تیم ما</h2>
-            <p className="mt-4 text-[13.5px] leading-8 text-[var(--color-muted)] sm:text-[14.5px] sm:leading-9">
-              دو نفر با یه هدف مشترک: ساختن تجربه‌های دیجیتال تمیز، دقیق و به‌یادماندنی.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ WORKFLOW — icons+arrows LEFT, text RIGHT ═══════════ */}
-      <section className="relative px-4 py-16 sm:px-6 md:px-8 lg:px-10 lg:py-24 xl:px-12">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
-          {/* Text RIGHT */}
-          <div data-reveal className="lg:max-w-[22rem]">
-            <h2 className="font-lalezar text-4xl leading-tight sm:text-[2.75rem]">از ایده تا اجرا</h2>
-            <p className="mt-4 text-[13.5px] leading-8 text-[var(--color-muted)] sm:text-[14.5px] sm:leading-9">
-              مسیر کارمون ساده‌ست: گوش می‌دیم، طراحی می‌کنیم، می‌سازیم و بعد از تحویل هم کنار شما
-              می‌مونیم.
-            </p>
-          </div>
-
-          {/* Timeline LEFT — line icons + arrows like reference */}
-          <div data-stagger dir="ltr">
-            <ol className="flex flex-wrap items-start justify-center gap-y-8 sm:flex-nowrap sm:items-center sm:justify-between sm:gap-0">
-              {STEPS.map((step, i) => (
-                <li key={step.label} data-item className="flex items-center">
-                  <div className="flex w-[6.5rem] flex-col items-center gap-3 text-center sm:w-[7rem]">
-                    <span className="text-[var(--color-primary)] drop-shadow-[0_0_14px_var(--color-glow)]">
-                      <StepIcon type={step.icon} />
-                    </span>
-                    <span dir="rtl" className="text-[11.5px] leading-5 text-[var(--color-muted)] sm:text-[12px]">
-                      {step.label}
-                    </span>
+                  <div className="relative min-h-[240px] w-[46%] flex-none bg-[linear-gradient(200deg,var(--gl),transparent_70%)] max-md:w-full">
+                    <Image
+                      src={m.photo}
+                      alt={`پرتره‌ی ${m.name}`}
+                      fill
+                      sizes="(min-width: 768px) 250px, 100vw"
+                      className="object-cover object-top"
+                    />
                   </div>
-                  {i < STEPS.length - 1 && <ArrowConnector />}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* ═════════ WORKFLOW ═════════ */}
+          <section className={sec}>
+            <Header
+              className="mb-12 max-w-[560px]"
+              bar={false}
+              eyebrow="روند کار ما"
+              before="از ایده تا"
+              accent="اجرا"
+              text="ما در هر پروژه، با برنامه و دقت عمل می‌کنیم."
+            />
+            <ol className="relative flex gap-4 max-md:flex-col max-md:gap-7">
+              <div
+                aria-hidden
+                className="absolute inset-x-[12.5%] top-[38px] border-t-2 border-dashed border-[var(--bd)] max-md:hidden"
+              />
+              {STEPS.map(({ label, Icon }, i) => (
+                <li key={label} className="relative flex flex-1 flex-col items-center gap-3 text-center">
+                  <div className="relative z-10 grid size-[76px] place-items-center rounded-full border border-[var(--bd)] bg-[var(--sf)] text-[var(--lav)] shadow-[0_0_0_8px_var(--bg)]">
+                    <Icon className="size-[30px]" strokeWidth={1.7} />
+                  </div>
+                  <span className="font-[family-name:var(--font-grotesk)] text-xs text-[var(--mu)]">0{i + 1}</span>
+                  <b className="font-bold">{label}</b>
                 </li>
               ))}
             </ol>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* ═══════════ CTA BANNER ═══════════ */}
-      <section className="relative px-4 pb-20 pt-6 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div
-          data-reveal
-          className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-8 overflow-hidden border border-[var(--color-border)] px-6 py-12 text-center sm:px-10 sm:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:py-12 lg:text-start"
-          style={{ borderRadius: "22px" }}
-        >
-          <img
-            src="/images/about-cta-mountains.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-bg)_82%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_45%,transparent)_50%,color-mix(in_srgb,var(--color-bg)_75%,transparent)_100%),radial-gradient(ellipse_at_60%_40%,color-mix(in_srgb,var(--color-primary)_18%,transparent),transparent_60%)]"
-          />
+          {/* ═════════ CTA ═════════ */}
+          <section id="contact" className={`${sec} pb-[72px]`}>
+            <div
+              className={`${card} relative flex flex-wrap items-center justify-between gap-7 overflow-hidden rounded-[30px] bg-[radial-gradient(circle_at_15%_100%,var(--gl),transparent_55%),var(--sf)] px-12 py-11 max-md:flex-col max-md:px-6 max-md:text-center`}
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 1200 160"
+                preserveAspectRatio="none"
+                className="absolute inset-x-0 bottom-0 h-[120px] w-full opacity-[0.18]"
+                fill="var(--pr)"
+              >
+                <path d="M0 160V90l150-60 130 70 170-90 160 100 140-50 180 80 130-60 140 40V160z" />
+              </svg>
 
-          {/* Logo LEFT — in LTR visual; with RTL flex, put button first / logo last for visual LTR order... */}
-          {/* Reference LTR visual: logo left | text center | button right */}
-          {/* With dir=rtl flex-row: first item = right. So order: button, text, logo */}
-          <Link
-            href="/contact"
-            className="relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-medium text-[var(--color-on-primary)] shadow-[0_0_30px_var(--color-glow)] transition-[filter] duration-300 hover:brightness-110 max-lg:order-3"
-          >
-            بزن بریم
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
-              <path
-                d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+              <div className="relative min-w-0 flex-1 basis-[360px]">
+                <h2 className="mb-2 text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-normal">
+                  برای همکاری یا پروژه‌ی جدید با ما در ارتباط باشید
+                </h2>
+                <p className="text-[var(--mu)]">ما همیشه به ایده‌های جدید علاقه‌مندیم.</p>
+              </div>
 
-          <p className="relative z-10 max-w-md font-lalezar text-[1.55rem] leading-relaxed sm:text-[1.85rem] lg:max-w-lg max-lg:order-2">
-            برای همکاری یا پروژه جدید با ما در ارتباط باشید
-          </p>
+              <div className="relative"><Logo size={44} tagline /></div>
 
-          <div className="relative z-10 flex shrink-0 flex-col items-center gap-1.5 lg:items-start max-lg:order-1">
-            <span dir="ltr" className="flex items-center gap-2 font-michroma text-xl tracking-[0.16em] sm:text-2xl">
-              SIRYX
-              <span className="size-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_10px_var(--color-primary)]" />
-            </span>
-            <span dir="ltr" className="text-[11px] tracking-[0.12em] text-[var(--color-muted)]">
-              Build Better Together
-            </span>
-          </div>
-        </div>
-      </section>
+              <Link href="/contact" className={`${btn} relative text-lg`}>
+                تماس با ما <Send className="size-5" />
+              </Link>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
