@@ -6,31 +6,31 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * لودر سینمایی SIRYX (دارک و لایت)
- *  ۱) پرتو بنفش از لبه‌ی چپ می‌آد و تا وسط صفحه کشیده می‌شه
- *  ۲) نشان S و بعد حروف SIRYX ظاهر می‌شن (روی دریاچه‌ی مه‌آلود با تپه‌های دو طرف)
- *  ۳) وقتی صفحه آماده شد، نور به سمت راست پخش می‌شه و سایت نمایان می‌شه
- *
- * تم: از روی <html data-theme="light"> یا <html class="light"> تشخیص داده می‌شه (پیش‌فرض دارک).
- *
- * پراپ‌ها: name (پیش‌فرض "SIRYX")، minDuration (پیش‌فرض 2400)، oncePerSession (پیش‌فرض false)
- * رویدادهای window: "siryx:reveal" و "siryx:loaded"
- * فونت اسم: کلاس font-michroma
- */
+   
+                                   
+                                                            
+                                                                                  
+                                                                        
+  
+                                                                                                
+  
+                                                                                              
+                                                    
+                               
+   
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-// رنگ‌های خودِ نشان S (در هر دو تم یکی هستن)
+                                             
 const VIOLET = "#7C5CFF";
 const LAV = "#B9A6FF";
 const LAV_SOFT = "#E6DEFF";
 
-// پرتو اصلی از لبه‌ی چپ تا نزدیک افق (مختصات روی بوم ۱۶۷۲×۹۴۱)
+                                                               
 const BEAM = "M-40 262C190 282 390 392 640 524";
 
-// منحنی‌های کم‌رنگ هوا: [مسیر، شفافیت]
+                                       
 const CURVES = [
   ["M150 -10C190 90 250 190 270 330", 0.18],
   ["M470 40C510 110 560 170 590 230", 0.09],
@@ -39,7 +39,7 @@ const CURVES = [
   ["M1380 -10C1330 120 1280 220 1230 300", 0.07],
 ];
 
-// شکل S (ریبون تاشده) روی بوم ۹۰۰×۶۷۵
+                                      
 const S_A =
   "M345 0L900 0 740 152C722 168 706 170 688 170L385 170C348 170 322 180 305 196L145 322C100 305 68 262 70 215C72 160 150 70 235 28C275 8 310 0 345 0Z";
 const S_B = "M305 196L705 325 640 460 145 322Z";
@@ -49,7 +49,7 @@ const S_D =
   "M640 460L770 520C774 534 768 546 758 553C720 575 650 540 600 512C620 500 632 482 640 460Z";
 const S_ALL = `${S_A} ${S_B} ${S_C}`;
 
-// ───── ستاره‌های ریز آسمان (ثابت) ─────
+                                         
 const STARS = Array.from({ length: 38 }, (_, i) => {
   const a = Math.sin((i + 1) * 127.1) * 43758.5453;
   const b = Math.sin((i + 1) * 311.7) * 12543.31;
@@ -61,7 +61,7 @@ const STARS = Array.from({ length: 38 }, (_, i) => {
   ];
 });
 
-// ───── تپه‌ها و صخره‌ها: ساخته‌شده با نویز (همیشه یکسان، پس سرور و کلاینت یکی‌ان) ─────
+                                                                                         
 function mulberry(seed) {
   let a = seed >>> 0;
   return () => {
@@ -74,7 +74,7 @@ function mulberry(seed) {
 
 const smooth = (t) => t * t * (3 - 2 * t);
 
-// نویز یک‌بعدی چندلایه (خروجی تقریباً بین ۰ و ۱)
+                                                 
 function makeNoise(seed, octaves) {
   const rnd = mulberry(seed);
   const tables = Array.from({ length: octaves }, () => Array.from({ length: 64 }, rnd));
@@ -100,7 +100,7 @@ function makeNoise(seed, octaves) {
 
 const pt = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
 
-// عبور منحنی نرم از نقطه‌ها (k کوچک‌تر = زاویه‌دارتر و سنگی‌تر)
+                                                                
 function seg(pts, k) {
   let d = "";
   for (let i = 0; i < pts.length - 1; i++) {
@@ -115,7 +115,7 @@ function seg(pts, k) {
   return d;
 }
 
-// یک تپه: از لبه‌ی صفحه (from) تا نوک روی افق (to)
+                                                   
 function hill({ seed, from, to, base, peak, shore = 8, k = 1 / 6, octaves = 4, scale = 4, step = 14 }) {
   const dir = Math.sign(to - from);
   const len = Math.abs(to - from);
@@ -129,7 +129,7 @@ function hill({ seed, from, to, base, peak, shore = 8, k = 1 / 6, octaves = 4, s
     const h = peak * Math.pow(1 - t, 1.35) * (0.45 + n(t * scale));
     top.push([from + dir * len * t, base - Math.min(h, peak * 1.25)]);
   }
-  const bottom = []; // خط ساحل ناصاف
+  const bottom = [];                 
   for (let i = count; i >= 0; i--) {
     const t = i / count;
     bottom.push([from + dir * len * t, base + shore * (0.4 + m(t * 7))]);
@@ -150,7 +150,7 @@ const HILLS = {
 
 const layer = "pointer-events-none absolute inset-0 h-full w-full";
 
-// ───── رنگ‌های دو تم (برای عوض کردن ظاهر، فقط این‌ها رو تغییر بده) ─────
+                                                                          
 const THEME_CSS = `
   .siryx-ld {
     --ld-scene-bg: radial-gradient(120% 90% at 50% 40%, #0a0618 0%, #04020a 70%);
@@ -251,7 +251,7 @@ export default function Loader({
     const root = rootRef.current;
     if (!root) return;
 
-    // قفل اسکرول (iOS هم)
+                          
     const html = document.documentElement;
     const body = document.body;
     const prev = {
@@ -304,7 +304,7 @@ export default function Loader({
       window.dispatchEvent(new Event("siryx:loaded"));
     };
 
-    // ───── حرکت‌های آرام بعد از ورود ─────
+                                            
     const startIdle = () => {
       if (killed) return;
       idle.push(
@@ -316,7 +316,7 @@ export default function Loader({
       );
     };
 
-    // ───── ورود ─────
+                       
     const intro = () => {
       introTl = gsap.timeline({
         onComplete: () => {
@@ -329,11 +329,11 @@ export default function Loader({
         .to(haze, { opacity: 1, duration: 1.6, ease: "power2.out" }, 0)
         .to(water, { opacity: 1, duration: 1.8, ease: "power2.out" }, 0.2)
         .to(mists, { opacity: 1, duration: 2.2, ease: "power1.out", stagger: 0.2 }, 0.6)
-        // پرتو از چپ می‌آد
+                           
         .fromTo(cone, { xPercent: -12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.8, ease: "power2.out" }, 0.3)
         .to(beamPaths, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut", stagger: 0.05 }, 0.3)
         .to(curvePaths, { strokeDashoffset: 0, duration: 2, ease: "power2.out", stagger: 0.12 }, 0.6)
-        // نشان S: وقتی پرتو بهش می‌رسه روشن می‌شه و نور روش می‌لغزه
+                                                                    
         .fromTo(
           sWrap,
           { opacity: 0, scale: 0.94, filter: "blur(14px)" },
@@ -342,7 +342,7 @@ export default function Loader({
         )
         .to(sGlow, { opacity: 1, duration: 1.4, ease: "power2.out" }, 1.1)
         .fromTo(shine, { attr: { x: -350 } }, { attr: { x: 1150 }, duration: 1.4, ease: "power2.inOut" }, 1.5)
-        // اسم: حرف‌به‌حرف
+                          
         .fromTo(
           letters,
           { opacity: 0, y: 10, filter: "blur(8px)" },
@@ -351,14 +351,14 @@ export default function Loader({
         );
     };
 
-    // ───── خروج: نور به سمت راست پخش می‌شه و سایت نمایان می‌شه ─────
+                                                                      
     const exit = () => {
       if (killed) return;
       idle.forEach((t) => t.kill());
 
       const vw = root.clientWidth || window.innerWidth;
       const bw = Math.max(vw * 0.42, 280);
-      const core = bw * 0.8; // جایی از نوار که لبه‌ی روشن اونجاست
+      const core = bw * 0.8;                                      
       const edge = { x: 0 };
 
       gsap.set(band, { width: bw });
@@ -376,7 +376,7 @@ export default function Loader({
         .to(edge, { x: vw + core, duration: 1.7, ease: "power2.inOut", onUpdate: place }, 0.3);
     };
 
-    // کاهش حرکت: صحنه‌ی نهایی ثابت، بعد محو
+                                            
     const showFinal = () => {
       gsap.set([haze, water, mists, cone, sWrap, sGlow, letters], { opacity: 1 });
       gsap.set([...beamPaths, ...curvePaths], { strokeDashoffset: 0 });
@@ -398,7 +398,7 @@ export default function Loader({
         minTimer = window.setTimeout(res, reduce ? 500 : minDuration);
       });
 
-      // هم صفحه لود شده باشه، هم حداقل زمان، هم انیمیشن ورود کامل شده باشه
+                                                                           
       await Promise.all([loaded, minTime, reduce ? Promise.resolve() : introDone]);
       if (killed) return;
 
@@ -430,17 +430,17 @@ export default function Loader({
     >
       <style>{THEME_CSS}</style>
 
-      {/* ───── صحنه: با نور از چپ به راست کنار می‌رود ───── */}
+                                                                
       <div
         data-scene
         className="absolute inset-0 overflow-hidden"
         aria-hidden="true"
         style={{ background: "var(--ld-scene-bg)" }}
       >
-        {/* مه‌ی بنفش آسمان */}
+                               
         <div data-haze className="absolute inset-0" style={{ opacity: 0, background: "var(--ld-haze)" }} />
 
-        {/* ستاره‌ها (در لایت مود پنهان) */}
+                                            
         <svg
           viewBox="0 0 1672 941"
           preserveAspectRatio="xMidYMid slice"
@@ -461,7 +461,7 @@ export default function Loader({
           ))}
         </svg>
 
-        {/* دریاچه: افق، بازتاب و موج‌های ریز */}
+                                                 
         <div data-water className="absolute inset-x-0 bottom-0" style={{ top: "73.9%", opacity: 0 }}>
           <div className="absolute inset-0" style={{ background: "var(--ld-water-body)" }} />
           <div className="absolute inset-x-0 top-0 h-px" style={{ background: "var(--ld-horizon)" }} />
@@ -474,7 +474,7 @@ export default function Loader({
               maskImage: "linear-gradient(to bottom, #000, transparent 85%)",
             }}
           />
-          {/* بازتاب نور روی آب */}
+                                   
           <div
             data-reflect
             className="absolute inset-y-0 left-1/2 -ml-[8vw] w-[16vw] will-change-transform"
@@ -495,13 +495,13 @@ export default function Loader({
           />
         </div>
 
-        {/* تپه‌های دور (محو و هوایی) */}
+                                         
         <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" className={layer}>
           <path d={HILLS.farL.fill} style={{ fill: "var(--ld-far)" }} />
           <path d={HILLS.farR.fill} style={{ fill: "var(--ld-far)" }} />
         </svg>
 
-        {/* مه بین لایه‌های تپه */}
+                                   
         <div
           data-mist
           className="absolute will-change-transform"
@@ -529,7 +529,7 @@ export default function Loader({
           }}
         />
 
-        {/* تپه‌های میانی و صخره‌های نزدیک + بازتابشون روی آب */}
+                                                                 
         <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" className={layer}>
           <defs>
             <linearGradient id="siryx-ld-near" x1="0" y1="0" x2="0" y2="1">
@@ -545,7 +545,7 @@ export default function Loader({
             </mask>
           </defs>
 
-          {/* بازتاب (وارونه حول خط ساحل، محو‌شونده به سمت پایین) */}
+                                                                     
           <g mask="url(#siryx-ld-rmask)" style={{ opacity: "var(--ld-hill-refl)" }}>
             <g transform="translate(0 1500) scale(1 -1)">
               <path d={HILLS.midL.fill} style={{ fill: "var(--ld-mid)" }} />
@@ -560,7 +560,7 @@ export default function Loader({
           <path d={HILLS.nearL.fill} fill="url(#siryx-ld-near)" />
           <path d={HILLS.nearR.fill} fill="url(#siryx-ld-near)" />
 
-          {/* لبه‌ی نورِ آسمان روی خط افق تپه‌ها */}
+                                                    
           <g fill="none" strokeLinejoin="round">
             <path d={HILLS.midL.ridge} strokeWidth="1" strokeOpacity="0.6" style={{ stroke: "var(--ld-rim)" }} />
             <path d={HILLS.midR.ridge} strokeWidth="1" strokeOpacity="0.6" style={{ stroke: "var(--ld-rim)" }} />
@@ -569,7 +569,7 @@ export default function Loader({
           </g>
         </svg>
 
-        {/* هاله‌ی نرم پرتو */}
+                               
         <svg data-cone viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className={layer} style={{ opacity: 0, filter: "blur(22px)" }}>
           <defs>
             <linearGradient id="siryx-ld-cone" x1="0" y1="0" x2="1" y2="0">
@@ -580,7 +580,7 @@ export default function Loader({
           <path d="M-20 170C230 235 430 385 650 528C420 445 210 365 -20 345Z" fill="url(#siryx-ld-cone)" />
         </svg>
 
-        {/* پرتو اصلی و منحنی‌های کم‌رنگ */}
+                                            
         <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className={layer} fill="none">
           <defs>
             <linearGradient id="siryx-ld-beam" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="640" y2="524">
@@ -624,16 +624,16 @@ export default function Loader({
           ))}
         </svg>
 
-        {/* تاریکی/سایه‌ی لبه‌ها */}
+                                    
         <div className="absolute inset-0" style={{ background: "var(--ld-vignette)" }} />
 
-        {/* ───── نشان S و اسم ───── */}
+                                        
         <div
           className="absolute inset-x-0 flex flex-col items-center"
           style={{ top: "36%", "--s": "max(11vw, min(30vw, 18vh))" }}
         >
           <div data-sw className="relative" style={{ width: "var(--s)", aspectRatio: "900 / 675", opacity: 0 }}>
-            {/* درخشش بنفش پشت S */}
+                                    
             <div className="absolute inset-0" style={{ opacity: "var(--ld-sglow-k)" }}>
               <svg
                 data-sglow
@@ -645,7 +645,7 @@ export default function Loader({
               </svg>
             </div>
 
-            {/* خودِ S */}
+                          
             <svg
               viewBox="0 0 900 675"
               className="relative h-full w-full overflow-visible"
@@ -730,7 +730,7 @@ export default function Loader({
         </div>
       </div>
 
-      {/* لبه‌ی روشن نور که موقع نمایان شدن سایت از چپ به راست می‌ره */}
+                                                                        
       <div
         data-band
         className="pointer-events-none absolute inset-y-0 left-0 will-change-transform"

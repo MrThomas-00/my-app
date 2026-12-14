@@ -79,7 +79,7 @@ export default function RevealSection() {
       dir="rtl"
       className="relative h-screen min-h-[620px] w-full overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
     >
-      {/* Background */}
+                        
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -89,11 +89,11 @@ export default function RevealSection() {
         <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle,var(--color-dots)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70" />
       </div>
 
-      {/* Main Content */}
+                          
       <div className="absolute inset-0 z-[1] flex items-center justify-center px-[7%] py-10">
         <div className="grid w-full max-w-[1120px] grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-[7%]">
 
-          {/* Text */}
+                      
           <div className="reveal-copy opacity-0" >
             <div className="mb-6 flex items-center gap-4 justify-end-safe" dir="ltr">
               <span className="font-vazirmatn text-xs tracking-wide text-[var(--color-primary)]">
@@ -113,7 +113,7 @@ export default function RevealSection() {
               </span>
             </h2>
 
-            {/* Neon Line */}
+                             
             <span className="reveal-line mb-7 block h-px w-40 bg-linear-to-l from-[var(--color-primary)] via-[var(--color-primary)]/40 to-transparent shadow-[0_0_14px_var(--color-primary)]" />
 
             <p className="mb-7 max-w-[420px] font-vazirmatn text-[12px] leading-[2.3] text-[var(--color-muted)] md:text-[13px]">
@@ -122,7 +122,7 @@ export default function RevealSection() {
               همه‌چیز رو با دقت جلو می‌بریم.
             </p>
 
-            {/* About Button */}
+                                
             <Link
               href="/about"
               className="group inline-flex items-center gap-3 rounded-full border border-[var(--color-primary)] bg-[var(--color-bg)]/50 px-6 py-2.5 text-xs text-[var(--color-text)] shadow-[0_0_24px_var(--color-glow),inset_0_0_18px_var(--color-glow)] backdrop-blur transition-all duration-300 hover:gap-5 hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)]"
@@ -146,7 +146,7 @@ export default function RevealSection() {
             </Link>
           </div>
 
-          {/* Image */}
+                       
           <div className="reveal-visual w-full max-w-[460px] justify-self-start opacity-0">
             <div className="relative">
               <div className="reveal-outline absolute -left-3 top-3 h-full w-full rounded-2xl border border-[var(--color-primary)]/70 opacity-0 shadow-[0_0_30px_var(--color-glow)] md:-left-5 md:top-5" />
@@ -165,7 +165,7 @@ export default function RevealSection() {
               </div>
             </div>
 
-            {/* Persian Image Caption */}
+                                         
             <div
               dir="rtl"
               className="mt-9 flex items-center gap-3 pr-1 md:mt-10 md:gap-4"
@@ -182,7 +182,7 @@ export default function RevealSection() {
         </div>
       </div>
 
-      {/* Top Shutter */}
+                         
       <div className="shutter-top absolute left-0 top-0 z-[5] flex h-[50.5%] w-full items-end bg-[var(--color-bg)] bg-[radial-gradient(ellipse_50%_90%_at_50%_100%,var(--color-glow),transparent)] px-[7%] pb-6 shadow-[0_1px_40px_var(--color-glow)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r after:from-transparent after:via-[var(--color-primary)] after:to-transparent after:opacity-70">
         <div className="flex w-full items-center justify-between font-michroma text-[10px] tracking-[0.3em] text-[var(--color-primary)]">
           <span></span>
@@ -194,7 +194,7 @@ export default function RevealSection() {
         </div>
       </div>
 
-      {/* Bottom Shutter */}
+                            
       <div className="shutter-bottom absolute bottom-0 left-0 z-[5] flex h-[50.5%] w-full items-start bg-[var(--color-bg)] bg-[radial-gradient(ellipse_50%_90%_at_50%_0%,var(--color-glow),transparent)] px-[7%] pt-6 shadow-[0_-1px_40px_var(--color-glow)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-[var(--color-primary)] before:to-transparent before:opacity-70">
         <div className="flex w-full items-center justify-between font-michroma text-[10px] tracking-[0.3em] text-[var(--color-primary)]">
           <span>SIRYX / DIGITAL EXPERIENCE</span>

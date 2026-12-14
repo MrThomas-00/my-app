@@ -9,12 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const AMPLITUDE = 36;
 
-// ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î ╪╣┌⌐╪│ ┘╛╪▒┘ê┌ÿ┘çΓÇî┘ç╪º ΓöÇΓöÇΓöÇΓöÇΓöÇ
-const ZOOM = 1; // ╪▓┘ê┘à ╪»┘ê╪▒╪¿█î┘å ╪║█î╪▒┘ü╪╣╪º┘ä╪¢ ╪¼┘ä┘ê┌»█î╪▒█î ╪º╪▓ ╪¿╪▓╪▒┌»ΓÇî┘å┘à╪º█î█î ╪¬┘à╪º┘àΓÇî╪╡┘ü╪¡┘ç
-const MOVE = 0.9; // ╪▓┘à╪º┘å ╪¡╪▒┌⌐╪¬ ╪¬╪º ┘ç╪▒ ┌»┘ê╪┤┘ç (╪½╪º┘å█î┘ç)
-const HOLD = 0.7; // ┘à┌⌐╪½ ╪▒┘ê█î ┘ç╪▒ ┌»┘ê╪┤┘ç (╪½╪º┘å█î┘ç)
-const DWELL = 5000; // ╪¿╪»┘ê┘å ┘à┘ê╪│: ╪¿╪╣╪» ╪º╪▓ ╪º█î┘åΓÇî┘é╪»╪▒ ┘à╪º┘å╪»┘å ╪▒┘ê█î ╪╣┌⌐╪│ ╪º╪¼╪▒╪º ╪┤┘ê╪» (┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç)
-// ╪¬╪▒╪¬█î╪¿ ┌»┘ê╪┤┘çΓÇî┘ç╪º: ╪¿╪º┘ä╪º ┌å┘╛╪î ╪¿╪º┘ä╪º ╪▒╪º╪│╪¬╪î ┘╛╪º█î█î┘å ┌å┘╛╪î ┘╛╪º█î█î┘å ╪▒╪º╪│╪¬  [x, y]
+                                                                               
+const ZOOM = 1;                                                                                                      
+const MOVE = 0.9;                                                     
+const HOLD = 0.7;                                            
+const DWELL = 5000;                                                                                                                 
+                                                                                                                
 const CORNERS = [
   [0, 0],
   [1, 0],
@@ -23,7 +23,7 @@ const CORNERS = [
 ];
 const FADE = 120;
 
-// ╪┤┘à╪º╪▒┘çΓÇî█î ┘╛╪▒┘ê┌ÿ┘ç ╪¿╪º ╪▒┘é┘à ┘ü╪º╪▒╪│█î: █░█▒╪î █░█▓ ...
+                                                                     
 const faNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 
 const useIsoLayoutEffect =
@@ -87,7 +87,7 @@ export default function Portfolio({
   title = "کارهامون",
   title2 = "",
   subtitle = "اینجا تعدادی از پروژه‌هایی که با دقت و علاقه ساختیم.",
-  snap = true, // ╪º╪│┘å┘╛ ╪º╪│┌⌐╪▒┘ê┘ä: ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ╪»┘é█î┘é ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘à█îΓÇî┘å╪┤█î┘å╪»
+  snap = true,                                                                                     
 }) {
   const rootRef = useRef(null);
   const listRef = useRef(null);
@@ -107,7 +107,7 @@ export default function Portfolio({
       const extra = Math.max(0, Math.round(rr.bottom - lr.bottom));
       const H = h + extra;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
-      const cx = desktop ? w / 2 : w - 14; // ┘à┘ê╪¿╪º█î┘ä: ╪«╪╖ ╪│┘à╪¬ ╪▒╪º╪│╪¬ (╪┤╪▒┘ê╪╣ ╪«┘ê╪º┘å╪»┘å)
+      const cx = desktop ? w / 2 : w - 14;                                                              
       const jx = Math.round(lr.left - rr.left + cx);
 
       const nodes = Array.from(list.querySelectorAll("[data-item]")).map(
@@ -159,7 +159,7 @@ export default function Portfolio({
         return;
       }
 
-      // ╪«╪╖ ╪╣┘à┘ê╪»█î: ╪¿╪º ╪º╪│┌⌐╪▒┘ê┘ä ╪¬╪º ┘ä╪¿┘çΓÇî█î ╪│┌⌐╪┤┘å ╪¿╪╣╪»█î ┌⌐╪┤█î╪»┘ç ┘à█îΓÇî╪┤┘ê╪»
+                                                                                                       
       gsap.fromTo(
         "[data-mask-rect]",
         { attr: { y: -(geo.H + FADE) } },
@@ -175,10 +175,10 @@ export default function Portfolio({
         }
       );
 
-      // ╪«╪╖ ╪º┘ü┘é█î ┘╛╪º█î█î┘å ╪│┌⌐╪┤┘å: █î┌⌐ ╪¬╪º█î┘àΓÇî┘ä╪º█î┘å ┘ê╪º╪¡╪»
-      //   █▒) ╪«╪╖ ╪º╪▓ ┘å┘é╪╖┘çΓÇî█î ╪º╪¬╪╡╪º┘ä ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘╛╪▒ ┘à█îΓÇî╪┤┘ê╪»
-      //   █▓) ╪¿╪╣╪» ╪º╪▓ ┌⌐╪º┘à┘ä ╪┤╪»┘å ╪«╪╖╪î ┘å┘ê╪▒ (╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º) ╪▒┘ê╪┤┘å ┘à█îΓÇî╪┤┘ê╪»
-      //   █│) ╪¿╪╣╪» ╪¼╪▒┘é┘çΓÇî┘ç╪º█î ┘å┘ê╪▒ ╪┤╪▒┘ê╪╣ ╪¿┘ç ╪»┘ê█î╪»┘å ┘à█îΓÇî┌⌐┘å┘å╪»
+                                                                             
+                                                                                          
+                                                                                                      
+                                                                                       
       const root = rootRef.current;
       const junctionEl = root.querySelector("[data-junction]");
       const light = root.querySelector("[data-light]");
@@ -213,7 +213,7 @@ export default function Portfolio({
         .fromTo(light, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" });
 
       items.forEach((item, i) => {
-        // ┘╛╪▒┘ê┌ÿ┘çΓÇî╪º█î ┌⌐┘ç ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ╪º╪│╪¬ ╪¿╪▒╪¼╪│╪¬┘ç ┘à█îΓÇî╪┤┘ê╪»
+                                                                                   
         ScrollTrigger.create({
           trigger: item,
           start: "top center",
@@ -234,8 +234,8 @@ export default function Portfolio({
             paused: true,
             scrollTrigger: {
               trigger: item,
-              // ┌⌐┘à█î ┘é╪¿┘ä ╪º╪▓ ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘ü╪╣╪º┘ä ┘à█îΓÇî╪┤┘ê╪» ╪¬╪º ┘ê┘é╪¬█î ╪º╪│┘å┘╛ ╪»┘é█î┘é ┘ê╪│╪╖ ┘à█îΓÇî┘å╪┤╪º┘å╪»╪┤╪î
-              // ╪º┘å█î┘à█î╪┤┘å ╪¡╪¬┘à╪º┘ï ┘╛╪«╪┤ ╪┤╪»┘ç ╪¿╪º╪┤╪» (┘å┘ç █î┌⌐ ┘╛█î┌⌐╪│┘ä ┘à┘ê┘å╪»┘ç ╪¿┘ç ╪┤╪▒┘ê╪╣)
+                                                                                                                                       
+                                                                                                                 
               start: "center 58%",
               toggleActions: "play none none reverse",
             },
@@ -249,9 +249,9 @@ export default function Portfolio({
           );
       });
 
-      // ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪º╪│┘å┘╛ ╪º╪│┌⌐╪▒┘ê┘ä: ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ╪»┘é█î┘é ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘à█îΓÇî┘å╪┤█î┘å╪» ΓöÇΓöÇΓöÇΓöÇΓöÇ
+                                                                                                                          
       if (snap && items.length) {
-        // ┘à┘ê┘é╪╣█î╪¬ ╪º╪│┌⌐╪▒┘ê┘ä█î ┌⌐┘ç ╪»╪▒ ╪ó┘å ┘à╪▒┌⌐╪▓ ┘ç╪▒ ┘╛╪▒┘ê┌ÿ┘ç ┘ê╪│╪╖ ┘ê█î┘ê┘╛┘ê╪▒╪¬ ╪º╪│╪¬
+                                                                                                           
         const points = () => {
           const vh = window.innerHeight;
           const max = ScrollTrigger.maxScroll(window);
@@ -268,12 +268,12 @@ export default function Portfolio({
           start: () => points()[0] - window.innerHeight * 0.4,
           end: () => points()[items.length - 1] + window.innerHeight * 0.4,
           snap: {
-            inertia: false, // ╪│╪▒╪╣╪¬ ╪º╪│┌⌐╪▒┘ê┘ä ╪»╪▒ ╪º┘å╪¬╪«╪º╪¿ ┘å┘é╪╖┘ç ╪»╪«╪º┘ä╪¬ ┘å┌⌐┘å╪»
-            delay: 0.12, // ┌å┘å╪» ┘ä╪¡╪╕┘ç ╪¿╪╣╪» ╪º╪▓ ╪º█î╪│╪¬╪º╪»┘å ╪º╪│┌⌐╪▒┘ê┘ä
+            inertia: false,                                                                        
+            delay: 0.12,                                                           
             duration: { min: 0.25, max: 0.7 },
             ease: "power2.inOut",
             snapTo: (progress, self) => {
-              // ╪º┌»┘ç ┘╛╪▒┘ê┌ÿ┘çΓÇî╪º█î ╪»╪▒ ╪╡┘ü╪¡┘ç ╪¼╪º ┘å┘à█îΓÇî╪┤┘ç╪î ╪º╪│┘å┘╛ ┘å┌⌐┘å ╪¬╪º ┘ç█î┌å ╪¿╪«╪┤█î ╪║█î╪▒┘é╪º╪¿┘äΓÇî╪»█î╪»┘å ┘å╪┤┘ç
+                                                                                                                                                  
               const tooTall = items.some(
                 (li) => li.querySelector("[data-content]").offsetHeight > window.innerHeight * 0.92
               );
@@ -284,15 +284,15 @@ export default function Portfolio({
               const last = pts[pts.length - 1];
               const span = self.end - self.start;
               const cur = self.start + progress * span;
-              const dir = self.direction || 1; // 1 = ╪▒┘ê ╪¿┘ç ┘╛╪º█î█î┘å╪î -1 = ╪▒┘ê ╪¿┘ç ╪¿╪º┘ä╪º
+              const dir = self.direction || 1;                                                      
               const toProgress = (y) => (y - self.start) / span;
 
-              // ╪¿╪º┘ä╪º█î ╪º┘ê┘ä█î┘å ┘╛╪▒┘ê┌ÿ┘ç: ╪º╪▓ ╪¿╪º┘ä╪º ┌⌐┘ç ┘à█î╪º╪» ╪¿┘å╪┤█î┘å╪î ╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º ┌⌐┘ç ┘à█î╪▒┘ç ╪ó╪▓╪º╪»
+                                                                                                                                       
               if (cur <= first) return dir > 0 ? toProgress(first) : progress;
-              // ┘╛╪º█î█î┘å ╪ó╪«╪▒█î┘å ┘╛╪▒┘ê┌ÿ┘ç: ╪º╪▓ ┘╛╪º█î█î┘å ┌⌐┘ç ╪¿╪▒┘à█îΓÇî┌»╪▒╪»┘ç ╪¿┘å╪┤█î┘å╪î ╪¿┘ç ╪│┘à╪¬ ┘╛╪º█î█î┘å ╪ó╪▓╪º╪»
+                                                                                                                                        
               if (cur >= last) return dir < 0 ? toProgress(last) : progress;
 
-              // ╪¿█î┘å ╪»┘ê ┘╛╪▒┘ê┌ÿ┘ç: ╪º┌»┘ç ╪¿█î╪┤╪¬╪▒ ╪º╪▓ █▓█╡┘¬ ┘ü╪º╪╡┘ä┘ç ╪▒┘ê ╪»╪▒ ╪¼┘ç╪¬ ╪º╪│┌⌐╪▒┘ê┘ä ╪▒┘ü╪¬┘ç╪î ╪¿╪▒┘ê ┘╛╪▒┘ê┌ÿ┘çΓÇî█î ╪¿╪╣╪»█î
+                                                                                                                                                          
               let a = 0;
               while (a < pts.length - 2 && pts[a + 1] <= cur) a++;
               const t = (cur - pts[a]) / (pts[a + 1] - pts[a]);
@@ -318,18 +318,18 @@ export default function Portfolio({
     };
   }, [geo, snap]);
 
-  // ΓöÇΓöÇΓöÇΓöÇΓöÇ ╪▓┘ê┘à ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î ┌»┘ê╪┤┘çΓÇî┘ç╪º█î ╪╣┌⌐╪│ ΓöÇΓöÇΓöÇΓöÇΓöÇ
+                                                                                        
   useEffect(() => {
     const root = rootRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const shots = Array.from(root.querySelectorAll("[data-shot]"));
     const cameraOf = (shot) => shot.querySelector("[data-camera]");
-    let current = null; // ╪╣┌⌐╪│█î ┌⌐┘ç ╪º┘ä╪º┘å ╪»┘ê╪▒╪¿█î┘å ╪▒┘ê█î╪┤ ╪º╪│╪¬
+    let current = null;                                                       
     let hovered = null;
     let dwellTimer;
 
-    // ╪¿╪º ┘à╪¿╪»╪ú ╪¿╪º┘ä╪º-┌å┘╛╪î ╪º█î┘å ╪¼╪º╪¿┘çΓÇî╪¼╪º█î█î ╪»┘é█î┘é╪º┘ï ┌»┘ê╪┤┘çΓÇî█î ┘à┘ê╪▒╪»┘å╪╕╪▒ ╪▒╪º ╪»╪▒ ┘é╪º╪¿ ┘å┌»┘ç ┘à█îΓÇî╪»╪º╪▒╪»
+                                                                                                                                                 
     const shift = (side) => -(ZOOM - 1) * 100 * side;
 
     const stop = () => {
@@ -363,14 +363,14 @@ export default function Portfolio({
       });
     };
 
-    // ┌å┘ç ┘à┘é╪»╪º╪▒ ╪º╪▓ ╪╣┌⌐╪│ ╪»╪º╪«┘ä ╪╡┘ü╪¡┘ç ╪º╪│╪¬ (█░ ╪¬╪º █▒)
+                                                                        
     const visibility = (shot) => {
       const r = shot.getBoundingClientRect();
       const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
       return Math.max(0, seen) / Math.min(r.height, window.innerHeight);
     };
 
-    // ╪╣┌⌐╪│█î ┌⌐┘ç ┌⌐╪º╪▒╪¿╪▒ ╪▒┘ê█î╪┤ ╪º█î╪│╪¬╪º╪»┘ç: ╪¬┘é╪▒█î╪¿╪º┘ï ┌⌐╪º┘à┘ä ╪»█î╪»┘ç ┘à█îΓÇî╪┤┘ê╪» ┘ê ╪º╪▓ ┘ç┘à┘ç ╪¿┘ç ┘ê╪│╪╖ ╪╡┘ü╪¡┘ç ┘å╪▓╪»█î┌⌐ΓÇî╪¬╪▒ ╪º╪│╪¬
+                                                                                                                                                                    
     const watched = () => {
       const distance = (shot) => {
         const r = shot.getBoundingClientRect();
@@ -387,7 +387,7 @@ export default function Portfolio({
       }, DWELL);
     };
 
-    // ╪¿╪º ┘ç╪▒ ╪º╪│┌⌐╪▒┘ê┘ä ╪┤┘à╪º╪▒╪┤ █╡ ╪½╪º┘å█î┘ç ╪º╪▓ ╪º┘ê┘ä ╪┤╪▒┘ê╪╣ ┘à█îΓÇî╪┤┘ê╪»
+                                                                                         
     const onScroll = () => {
       if (current && current !== hovered && visibility(current) < 0.5) stop();
       startDwell();
@@ -395,7 +395,7 @@ export default function Portfolio({
 
     const cleanups = shots.map((shot) => {
       let hoverTimer;
-      // ┘à┌⌐╪½ ╪«█î┘ä█î ┌⌐┘ê╪¬╪º┘ç ╪¬╪º ╪╣╪¿┘ê╪▒ ╪│╪▒█î╪╣ ┘à┘ê╪│ ┘ç┘å┌»╪º┘à ╪º╪│┌⌐╪▒┘ê┘ä ┌å█î╪▓█î ╪▒╪º ╪º╪¼╪▒╪º ┘å┌⌐┘å╪»
+                                                                                                                         
       const enter = (e) => {
         if (e.pointerType !== "mouse") return;
         hovered = shot;
@@ -437,7 +437,7 @@ export default function Portfolio({
       className="relative isolate overflow-hidden  px-4 py-24 text-[var(--color-text)] sm:px-6 lg:px-8"
     >
 
-      {/* Dot Grid Background */}
+                                 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-90 [background-image:radial-gradient(circle,var(--color-dots-muted,var(--color-border))_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70"
@@ -550,7 +550,7 @@ export default function Portfolio({
                   className="size-full scale-[1.08] object-contain"
                 />
               ) : (
-                // ╪¼╪º█î ╪«╪º┘ä█î ╪¬╪º ┘ê┘é╪¬█î ╪¬╪╡┘ê█î╪▒ ╪º╪╢╪º┘ü┘ç ╪┤┘ê╪»
+                                                                             
                 <div className="relative flex size-full items-center justify-center [background-image:linear-gradient(150deg,var(--color-surface),var(--color-secondary)_70%)]">
                   <div className="absolute inset-0 [background-image:radial-gradient(var(--color-border)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(closest-side,black,transparent)]" />
                   <div dir="ltr" className="absolute inset-x-0 top-0 flex gap-1.5 border-b border-[var(--color-border)] px-7 py-3.5">
@@ -566,7 +566,7 @@ export default function Portfolio({
 
               const frame = (
                 <div className="size-full">
-                  {/* GSAP ┘ü┘é╪╖ ┘ç┘à█î┘å ┘ä╪º█î┘ç ╪▒╪º ╪▓┘ê┘à ┘à█îΓÇî┌⌐┘å╪» */}
+                                                                                 
                   <div data-camera className="size-full">
                     {media}
                   </div>
@@ -645,7 +645,7 @@ export default function Portfolio({
                       className={`group/media relative order-1 aspect-[4/3] min-w-0 ${imageOnLeft ? "md:order-2" : "md:order-1"}`}
                     >
                       {link ? (
-                        // ┘ä█î┘å┌⌐ ╪¬┌⌐╪▒╪º╪▒█î ╪º╪│╪¬╪î ┘╛╪│ ╪º╪▓ ╪¬╪▒╪¬█î╪¿ Tab ┘ê ╪╡┘ü╪¡┘çΓÇî╪«┘ê╪º┘å ╪¡╪░┘ü ┘à█îΓÇî╪┤┘ê╪»
+                                                                                                                              
                         <Link href={link} tabIndex={-1} aria-hidden="true" className="block size-full">
                           {frame}
                         </Link>
@@ -663,28 +663,28 @@ export default function Portfolio({
         </div>
       </div>
 
-      {/* ╪«╪╖ ╪º╪¬╪╡╪º┘ä ╪¿┘ç ╪│┌⌐╪┤┘å ╪¿╪╣╪»█î: ╪«╪╖ ╪╣┘à┘ê╪»█î ╪¿┘ç ╪º█î┘å╪¼╪º ┘à█îΓÇî┌å╪│╪¿╪» ┘ê ╪º╪▓ ┘ê╪│╪╖ ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘╛╪▒ ┘à█îΓÇî╪┤┘ê╪» */}
+                                                                                                                                                             
       <div
         aria-hidden="true"
         data-junction
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0"
         style={{ transform: "scaleX(0)", transformOrigin: `${geo.jx}px 50%` }}
       >
-        {/* ╪«╪╖ ╪º╪╡┘ä█î (╪¿╪»┘ê┘å ┘å┘ê╪▒╪¢ ┘å┘ê╪▒ ╪¿╪╣╪» ╪º╪▓ ┌⌐╪º┘à┘ä ╪┤╪»┘å ╪«╪╖ ╪▒┘ê╪┤┘å ┘à█îΓÇî╪┤┘ê╪») */}
+                                                                                                                
         <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[linear-gradient(90deg,transparent,var(--color-primary)_8%,var(--color-primary)_92%,transparent)] opacity-70" />
 
-        {/* ┘å┘ê╪▒: ┘ü┘é╪╖ ╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º */}
+                                                   
         <div data-light className="absolute inset-0 opacity-0">
-          {/* ┘ç╪º┘ä┘çΓÇî█î ┘å┘ê╪▒█î ┌⌐┘ç ╪º╪▓ ╪«╪╖ ╪¿┘ç ╪¿╪º┘ä╪º ┘à█îΓÇî╪▒┘ê╪» */}
+                                                                                   
           <div className="absolute inset-x-0 bottom-0 h-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-primary)_28%,transparent),transparent)] [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
 
-          {/* ╪»╪▒╪«╪┤╪┤ ╪«╪╖ (╪¿┘ç ╪│┘à╪¬ ╪¿╪º┘ä╪º) */}
+                                                        
           <div className="absolute inset-x-0 bottom-0 h-[2px] [box-shadow:0_-6px_20px_0_color-mix(in_srgb,var(--color-primary)_55%,transparent)]" />
 
-          {/* ╪¿╪▒┘é ╪│┘ü█î╪» ╪¿╪º╪▒█î┌⌐ ┘ê╪│╪╖ ╪«╪╖ */}
+                                                        
           <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-text)_20%,var(--color-text)_80%,transparent)] opacity-70" />
 
-          {/* ╪¼╪▒┘é┘çΓÇî┘ç╪º█î ┘å┘ê╪▒ ┌⌐┘ç ╪▒┘ê█î ╪«╪╖ ╪¿┘ç ┌å┘╛ ┘ê ╪▒╪º╪│╪¬ ┘à█îΓÇî╪»┘ê┘å╪» */}
+                                                                                                 
           <div
             data-glint-r
             className="absolute bottom-0 h-[3px] w-40 rounded-full bg-[linear-gradient(90deg,transparent,var(--color-primary)_60%,var(--color-text))] opacity-0 [box-shadow:0_-4px_14px_0_color-mix(in_srgb,var(--color-primary)_60%,transparent)]"

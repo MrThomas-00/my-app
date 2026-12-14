@@ -27,8 +27,8 @@ const DEFAULT_CONTENT = {
   secondaryCta: { text: "مشاهده کارهامون", href: "/portfolio" },
 };
 
-// Mobile first. 700px: tablet. 1100px: proportions measured from the 1802px reference.
-// These are container widths, and --u is one pixel of the reference.
+                                                                                       
+                                                                     
 const GRID =
   "mx-auto grid max-w-[560px] gap-x-3.5 gap-y-10 px-5 pt-12 pb-14 @min-[700px]:max-w-none @min-[700px]:items-start @min-[700px]:gap-x-6 @min-[700px]:px-7 @min-[700px]:py-[72px] @min-[1100px]:max-w-[1802px] @min-[1100px]:gap-x-0 @min-[1100px]:px-0 @min-[1100px]:pt-[calc(98*var(--u))] @min-[1100px]:pb-[calc(95*var(--u))] @min-[1100px]:[--u:calc(min(100cqw,1802px)/1802)]";
 
@@ -40,7 +40,7 @@ const GRID_SIDE = {
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-(--color-primary)";
 
-// ::before is the accent plate peeking out, ::after is the face.
+                                                                 
 const PRIMARY = [
   "group/cta relative isolate flex min-h-14 min-w-60 items-center justify-between gap-8 ps-[30px] pe-[34px] text-[15px] font-bold text-(--color-bg) transition-colors duration-300 hover:text-(--color-on-primary) [html[data-theme='light']_&]:text-(--color-text)",
   "before:absolute before:inset-0 before:-z-10 before:translate-x-1 before:translate-y-0.5 before:bg-(--color-primary) before:transition before:duration-300 hover:before:translate-x-[7px] hover:before:translate-y-1 motion-reduce:before:transition-none",
@@ -58,13 +58,13 @@ const SECONDARY = [
   FOCUS,
 ].join(" ");
 
-/**
- * image:     your <img> or next/image element. A placeholder shows when omitted.
- * imageSide: "right" follows the brief, "left" matches the reference picture.
- * dir:       "ltr" or "rtl" (text only; the image position follows imageSide).
- * lang:      language of the text.
- * content:   same shape as DEFAULT_CONTENT.
- */
+   
+                                                                                 
+                                                                              
+                                                                               
+                                   
+                                            
+   
 export default function AboutSection({
   image,
   dir = "rtl",
@@ -89,12 +89,12 @@ export default function AboutSection({
           gsap.timeline({
             delay,
             defaults: { ease: "power3.out", duration: 0.8 },
-            // Reachable even when the section is first or last on the page.
+                                                                            
             scrollTrigger: { trigger, start: "top bottom-=80", once: true },
           });
         const rise = { autoAlpha: 0, y: 18, clearProps: "transform,opacity,visibility" };
 
-        // Image: wipe upward while the picture settles.
+                                                        
         timeline(q("figure")[0])
           .fromTo(
             q("[data-reveal]"),
@@ -106,7 +106,7 @@ export default function AboutSection({
           .from(q("[data-label]"), rise, 0.4)
           .from(q("[data-circuit]"), { autoAlpha: 0, duration: 1.6, clearProps: "opacity,visibility" }, 0.3);
 
-        // Each block has its own trigger, so stacked mobile content animates when seen.
+                                                                                        
         timeline(q("[data-heading]")[0], 0.15).from(q("[data-heading] > *"), { ...rise, stagger: 0.1 });
         timeline(q("[data-rows]")[0], 0.35).from(q("[data-row]"), { ...rise, stagger: 0.1 });
         timeline(q("[data-ctas]")[0], 0.55).from(q("[data-ctas] > *"), { ...rise, stagger: 0.1 });
@@ -119,7 +119,7 @@ export default function AboutSection({
 
   const { label, eyebrow, title, tagline, rows, primaryCta, secondaryCta } = content;
   const isRtl = dir === "rtl";
-  // The S sits on the side opposite the image.
+                                               
   const circuitSide = imageSide === "right" ? "left" : "right";
 
   return (
@@ -177,7 +177,7 @@ export default function AboutSection({
             data-ctas
             className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-6 @min-[700px]:gap-x-6 @min-[1100px]:mt-[calc(48*var(--u))] @min-[1100px]:gap-x-[calc(68*var(--u))] @min-[1100px]:gap-y-5"
           >
-            {/* GSAP animates these wrappers, CSS handles hover on the links. */}
+                                                                                 
             <div>
               <a href={primaryCta.href} className={PRIMARY}>
                 <span>{primaryCta.text}</span>

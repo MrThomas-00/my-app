@@ -1,9 +1,10 @@
 export const metadata = {
   title: "وبلاگ",
 };
-
+import Contact from "@/components/banner";
 export default function BlogPage() {
   return (
+    <>
     <main
       dir="rtl"
       className="flex min-h-[70vh] items-center justify-center px-6 py-28 text-center text-[var(--color-text)]"
@@ -20,6 +21,9 @@ export default function BlogPage() {
           باهاتون به اشتراک می‌ذاریم.
         </p>
       </section>
+
     </main>
+      <Contact href="mailto:contact@siryx.ir" />
+      </>
   );
 }

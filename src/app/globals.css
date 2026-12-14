@@ -107,7 +107,7 @@ body::after {
   background: transparent;
 }
 
-/* فایرفاکس */
+              
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
@@ -115,7 +115,7 @@ body::after {
   }
 }
 
-/* TV Static Background */
+                          
 .tv-static {
   position: relative;
   isolation: isolate;

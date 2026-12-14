@@ -54,11 +54,11 @@ export function InfoRow({ icon, label, value, stacked = false }) {
   );
 }
 
-// Cut top-left and bottom-right corners.
+                                         
 const CUT =
   "[clip-path:polygon(var(--cut)_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%,0_var(--cut))]";
 
-/** Rectangular image frame. Pass your own <img> or next/image as children. */
+                                                                              
 export function ImageFrame({ children, placeholder }) {
   return (
     <figure className="group/figure relative aspect-[464/649] w-full min-w-0 self-start [grid-area:image]">
@@ -67,7 +67,7 @@ export function ImageFrame({ children, placeholder }) {
           className={`size-full bg-(--color-border) p-px [--cut:22px] @min-[1100px]:[--cut:calc(24*var(--u))] ${CUT}`}
         >
           <div className={`relative size-full overflow-hidden bg-(--color-secondary) ${CUT}`}>
-            {/* "relative" is required for next/image with fill */}
+                                                                   
             <div
               data-media
               className="relative size-full [&_:is(img,video)]:block [&_:is(img,video)]:size-full [&_:is(img,video)]:object-cover [&_:is(img,video)]:transition-transform [&_:is(img,video)]:duration-[900ms] [&_:is(img,video)]:ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover/figure:[&_:is(img,video)]:scale-[1.035]"
@@ -111,7 +111,7 @@ export function VerticalLabel({ main, accent, lang, dir }) {
       className="flex min-h-0 flex-col items-center gap-6 pt-2 pb-6 [grid-area:label] @min-[700px]:h-[calc((100cqw_-_148px)/2.2*649/464)] @min-[1100px]:h-[calc(649*var(--u))] @min-[1100px]:gap-[calc(34*var(--u))] @min-[1100px]:pt-[calc(12*var(--u))] @min-[1100px]:pb-[calc(26*var(--u))]"
     >
       <span className="relative w-px flex-1 [background-image:linear-gradient(transparent,var(--color-primary))] after:absolute after:-bottom-[3px] after:-left-[3px] after:size-[7px] after:rounded-full after:bg-(--color-primary) after:shadow-[0_0_8px_var(--color-primary)]" />
-      {/* Right-to-left text already runs bottom to top, so it needs no flip. */}
+                                                                                 
       <span
         className={`text-[32px] leading-none font-extrabold whitespace-nowrap [writing-mode:vertical-rl] @min-[1100px]:text-[length:calc(62*var(--u))] ${dir === "rtl" ? "" : "rotate-180"}`}
       >
@@ -123,7 +123,7 @@ export function VerticalLabel({ main, accent, lang, dir }) {
   );
 }
 
-/** Decorative circuit-style "S" outline (desktop only). */
+                                                           
 export function CircuitS({ side }) {
   return (
     <svg

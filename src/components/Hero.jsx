@@ -313,7 +313,7 @@ export default function Hero() {
     if (window.__siryxLoaded) play();
     else {
       window.addEventListener("siryx:loaded", onLoaded, { once: true });
-      // Avoid a permanently invisible hero if the loader event is missed.
+                                                                          
       fallbackTimer = window.setTimeout(play, 9500);
     }
 

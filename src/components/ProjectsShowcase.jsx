@@ -1,20 +1,21 @@
+
 "use client";
 
-/**
- * ProjectsShowcase
- *
- * استفاده:
- *   import ProjectsShowcase from "@/components/ProjectsShowcase";
- *   <ProjectsShowcase projects={projects} />
- *
- * ساختار هر پروژه (به‌جز id و title بقیه اختیاری‌اند):
- *   {
- *     id, category, title, titleAccent, subtitle, subtitleAccent, description,
- *     image: "/projects/siryx.jpg",            // فایل داخل public (نسبت پیشنهادی ۱۶۰۰×۱۵۲۰)
- *     tech: ["React", { name: "GSAP", icon: "/icons/gsap.svg" }],
- *     link, detailsLink
- *   }
- */
+   
+                   
+  
+           
+                                                                  
+                                             
+  
+                                                       
+      
+                                                                               
+                                                                                             
+                                                                  
+                        
+      
+   
 
 import Image from "next/image";
 import Link from "next/link";
@@ -104,7 +105,7 @@ const defaultProjects = [
 
 
 
-// سطح شیشه‌ای مشترک (فلش‌ها، تگ‌ها، چیپ‌ها، شماره‌ی پروژه)؛ فقط از متغیرهای تم استفاده می‌کند
+                                                                                              
 const GLASS =
   "border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_72%,transparent)] backdrop-blur-md transition duration-300";
 
@@ -193,7 +194,7 @@ const TECH_LOGOS = {
   "Canva": "https://cdn.simpleicons.org/canva/00C4CC",
 };
 
-// لوگوهای سفید روی روشن و لوگوهای تیره روی تاریک دیده نمی‌شوند؛ رنگشان با تم برعکس می‌شود
+                                                                                          
 const LOGO_WHITE = new Set(["Next.js", "Express", "AI", "Recharts", "GitHub", "shadcn/ui", "Three.js", "Vercel"]);
 const LOGO_DARK = new Set(["Zustand", "Prisma"]);
 
@@ -201,7 +202,7 @@ function TechChip({ item }) {
   const { name, icon, mono } = typeof item === "string" ? { name: item } : item;
   const [failed, setFailed] = useState(false);
   const logo = icon || TECH_LOGOS[name];
-  // mono: true برای آیکن سفیدِ دلخواه؛ برای لوگوهای داخلی خودکار است
+                                                                     
   const tone =
     mono || (!icon && LOGO_WHITE.has(name))
       ? "[html[data-theme='light']_&]:invert"
@@ -218,7 +219,7 @@ function TechChip({ item }) {
         className="flex size-6 flex-none items-center justify-center rounded-full bg-[var(--color-bg)] text-[var(--color-primary)] @min-[1024px]:size-[max(24px,calc(36*var(--u)))] [&>svg]:size-3/5"
       >
         {typeof logo === "string" && !failed ? (
-          // eslint-disable-next-line @next/next/no-img-element
+                                                               
           <img
             src={logo}
             alt=""
@@ -237,12 +238,12 @@ function TechChip({ item }) {
   );
 }
 
-/* ---------- محتوای متنی یک پروژه ---------- */
+                                                
 
 function Details({ project, active }) {
   const { category, title, titleAccent, subtitle, subtitleAccent, description, tech = [], link, detailsLink } = project;
   return (
-    // موبایل و تبلت راست‌چین؛ دسکتاپ مثل مرجع هم‌تراز با لبه‌ی چپ ستون
+                                                                       
     <div data-panel className={`min-w-0 text-right [grid-area:1/1] @min-[1024px]:text-left ${active ? "" : "invisible"}`}>
       {category && (
         <div data-part className="flex justify-end @min-[1024px]:justify-start">
@@ -351,7 +352,7 @@ function Actions({ project, active }) {
   );
 }
 
-/* ---------- کامپوننت اصلی ---------- */
+                                         
 
 export default function ProjectsShowcase({ projects = defaultProjects, id = "projects", label = "پروژه‌های SIRYX" }) {
   const total = projects.length;
@@ -359,7 +360,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
   const [current, setCurrent] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
   const [imageOpen, setImageOpen] = useState(false);
-  const index = Math.min(current, Math.max(total - 1, 0)); // اگه آرایه کوتاه‌تر شد
+  const index = Math.min(current, Math.max(total - 1, 0));                         
   const rootRef = useRef(null);
   const shownRef = useRef(0);
   const directionRef = useRef(1);
@@ -369,7 +370,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
     const target = (next + total) % total;
     if (target === index) return;
     directionRef.current = direction ?? (target > index ? 1 : -1);
-    // اگه فوکوس روی لینک پروژه‌ی فعلیه، قبل از پنهان‌شدنش به سکشن برمی‌گرده
+                                                                            
     if (document.activeElement?.closest("[data-panel]")) rootRef.current.focus({ preventScroll: true });
     setSeen((old) => new Set(old).add(index).add(target));
     setCurrent(target);
@@ -398,7 +399,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
     else prev();
   };
 
-  // ---------- ورود با اسکرول + تنفس ملایم نور گوشه‌ها ----------
+                                                                  
   useIsoLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -447,14 +448,14 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
     return () => media.revert();
   }, [hasProjects]);
 
-  // ---------- جابه‌جایی بین پروژه‌ها ----------
+                                                 
   useIsoLayoutEffect(() => {
     const from = shownRef.current;
     if (from === index) return;
     shownRef.current = index;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // کلیک‌های پشت‌سرهم: revert در cleanup همه‌چیز را به حالت تمیز برمی‌گرداند
+                                                                               
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(rootRef);
       const slides = q("[data-slide]");
@@ -522,7 +523,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
       aria-roledescription="carousel"
       className="@container relative isolate overflow-hidden bg-[var(--color-bg)] font-vazirmatn text-[var(--color-text)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] focus-visible:ring-inset"
     >
-      {/* ---------- پس‌زمینه ---------- */}
+                                            
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 [background-image:radial-gradient(34%_48%_at_0%_0%,var(--color-glow),transparent_70%),radial-gradient(40%_52%_at_100%_100%,var(--color-glow),transparent_70%)]" />
         <div className="absolute inset-0 [background-image:radial-gradient(var(--color-dots-muted)_1px,transparent_1.5px)] [background-size:24px_24px] [mask-image:linear-gradient(115deg,black,transparent_28%,transparent_72%,black)]" />
@@ -539,7 +540,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
         </svg>
       </div>
 
-      {/* اندازه‌های دسکتاپ از مرجع ۱۶۷۲ پیکسلی؛ --u یعنی یک پیکسل مرجع */}
+                                                                           
       <div className="mx-auto grid max-w-[580px] grid-cols-1 gap-y-6 px-4 pt-20 pb-10 [grid-template-areas:'visual'_'info'] @min-[1024px]:max-w-[1500px] @min-[1024px]:grid-cols-[calc(72*var(--u))_calc(24*var(--u))_calc(870*var(--u))_calc(44*var(--u))_calc(560*var(--u))_calc(24*var(--u))_calc(72*var(--u))] @min-[1024px]:items-start @min-[1024px]:justify-center @min-[1024px]:gap-y-0 @min-[1024px]:px-0 @min-[1024px]:pt-[calc(120*var(--u))] @min-[1024px]:pb-[calc(76*var(--u))] @min-[1024px]:pr-[calc(40*var(--u))] @min-[1024px]:pl-[calc(41*var(--u))] @min-[1024px]:[--u:calc(min(100cqw,1672px)/1944)] @min-[1024px]:[grid-template-areas:'prev_._visual_._info_._next']">
         {many && (
           <div data-side-arrow className="hidden [grid-area:prev] @min-[1024px]:mt-[calc(310*var(--u))] @min-[1024px]:block">
@@ -547,7 +548,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
           </div>
         )}
 
-        {/* ---------- تصویر ---------- */}
+                                           
         <div className="min-w-0 [grid-area:visual] @min-[1024px]:mt-[calc(64*var(--u))]">
           <div data-enter-visual>
             <div
@@ -557,7 +558,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
               onPointerUp={onPointerUp}
               onPointerCancel={() => (swipeRef.current = null)}
             >
-              {/* صحنه‌ی نرم پشت ماکاپ: نور از متغیرهای تم */}
+                                                              
               <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                 <div
                   data-glow
@@ -592,7 +593,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
                 </div>
               ))}
 
-              {/* شماره‌ی پروژه */}
+                                   
               <div
                 aria-label={`پروژه ${index + 1} از ${total}`}
                 className={`${GLASS} absolute top-2 left-2 z-10 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-[0_8px_24px_-14px_var(--color-primary)] @min-[1024px]:top-[calc(6*var(--u))] @min-[1024px]:left-[calc(10*var(--u))] @min-[1024px]:gap-[calc(10*var(--u))] @min-[1024px]:px-[calc(20*var(--u))] @min-[1024px]:py-[calc(9*var(--u))] @min-[1024px]:text-[length:max(12px,calc(19*var(--u)))]`}
@@ -607,7 +608,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
             </div>
           </div>
 
-          {/* ---------- Progress Indicator (روی موبایل فلش‌ها دو طرفش هستند) ---------- */}
+                                                                                            
           {many && (
             <div className="mt-4 flex items-center justify-between gap-3 @min-[1024px]:mt-[calc(52*var(--u))] @min-[1024px]:justify-start">
               <ArrowButton back onClick={prev} className="@min-[1024px]:hidden" />
@@ -633,7 +634,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
                   ))}
                 </div>
               ) : (
-                // تعداد زیاد: یک نوار پیوسته
+                                             
                 <div
                   role="progressbar"
                   aria-valuemin={1}
@@ -652,7 +653,7 @@ export default function ProjectsShowcase({ projects = defaultProjects, id = "pro
           )}
         </div>
 
-        {/* ---------- اطلاعات ---------- */}
+                                             
         <div data-enter-info className="min-w-0 [grid-area:info] @min-[1024px]:pt-[calc(17*var(--u))]">
           <div data-panels className="grid">
             {projects.map((project, i) => (
