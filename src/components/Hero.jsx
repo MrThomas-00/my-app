@@ -310,17 +310,20 @@ export default function Hero() {
       play();
     };
 
-    if (window.__siryxLoaded) play();
-    else {
-      window.addEventListener("siryx:loaded", onLoaded, { once: true });
-                                                                          
-      fallbackTimer = window.setTimeout(play, 9500);
+    if (
+      window.__siryxLoaded ||
+      document.documentElement.getAttribute("data-loader") === "done"
+    ) {
+      play();
+    } else {
+      window.addEventListener("siryx:loader-complete", onLoaded, { once: true });
+      fallbackTimer = window.setTimeout(play, 13000);
     }
 
     return () => {
       cancelled = true;
       window.clearTimeout(fallbackTimer);
-      window.removeEventListener("siryx:loaded", onLoaded);
+      window.removeEventListener("siryx:loader-complete", onLoaded);
       ctx?.revert();
     };
   }, []);

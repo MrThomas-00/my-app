@@ -135,13 +135,13 @@ export default function Footer({
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex w-full flex-row items-stretch gap-2 sm:w-auto sm:items-center sm:gap-3">
                 <Link
                   href={telegramBot}
-                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--color-primary)] bg-[var(--color-bg)]/50 px-5 py-3 text-xs font-vazirmatn text-[var(--color-text)] shadow-[0_0_24px_var(--color-glow),inset_0_0_18px_var(--color-glow)] backdrop-blur transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] sm:min-h-13 sm:w-auto sm:px-6 sm:text-sm md:min-h-14 md:px-7">
+                  className="group inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--color-primary)] px-3 py-3 text-xs font-vazirmatn font-bold text-[var(--color-on-primary)] shadow-[0_8px_24px_-12px_var(--color-primary)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_var(--color-primary)] sm:min-h-13 sm:flex-none sm:rounded-full sm:px-6 sm:text-sm md:min-h-14 md:px-7">
                   <svg
                     viewBox="0 0 24 24"
-                    className="size-4 shrink-0 text-[var(--color-primary)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-on-primary)] sm:size-[18px]"
+                    className="size-4 shrink-0 text-[var(--color-on-primary)] transition-transform duration-300 group-hover:translate-x-1 sm:size-[18px]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
@@ -157,7 +157,7 @@ export default function Footer({
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--color-primary)] bg-[var(--color-bg)]/50 px-5 py-3 text-xs font-vazirmatn text-[var(--color-text)] shadow-[0_0_24px_var(--color-glow),inset_0_0_18px_var(--color-glow)] backdrop-blur transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] sm:min-h-13 sm:w-auto sm:px-6 sm:text-sm md:min-h-14 md:px-7"
+                  className="inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] px-3 py-3 text-xs font-vazirmatn font-semibold text-[var(--color-text)] transition-all duration-300 hover:border-[var(--color-primary)] hover:bg-[color-mix(in_srgb,var(--color-primary)_9%,var(--color-secondary))] sm:min-h-13 sm:flex-none sm:rounded-full sm:px-6 sm:text-sm md:min-h-14 md:px-7"
                 >
                   <span dir="ltr">{copied ? "Copied ✓" : "کپی ایمیل"}</span>
                 </button>

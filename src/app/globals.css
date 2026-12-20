@@ -60,6 +60,12 @@
   --font-vazirmatn: var(--font-vazirmatn-var);
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);

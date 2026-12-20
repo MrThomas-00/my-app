@@ -882,15 +882,20 @@ function StackChart({ skills }) {
   const visible = useInView(rootRef);
 
   const segments = useMemo(() => {
-    let start = 0;
-    return GROUPS.map((group) => ({ ...group, tools: skills.filter((skill) => skill.group === group.id) }))
-      .filter((group) => group.tools.length)
-      .map((group, index) => {
-        const length = (group.tools.length / skills.length) * DONUT_C;
-        const segment = { ...group, start, length: Math.max(0, length - DONUT_GAP), shade: SHADES[index % SHADES.length] };
-        start += length;
-        return segment;
+    const groups = GROUPS.map((group) => ({ ...group, tools: skills.filter((skill) => skill.group === group.id) }))
+      .filter((group) => group.tools.length);
+
+    return groups.reduce((result, group, index) => {
+      const rawLength = (group.tools.length / skills.length) * DONUT_C;
+      result.segments.push({
+        ...group,
+        start: result.start,
+        length: Math.max(0, rawLength - DONUT_GAP),
+        shade: SHADES[index % SHADES.length],
       });
+      result.start += rawLength;
+      return result;
+    }, { segments: [], start: 0 }).segments;
   }, [skills]);
 
   useEffect(() => {
@@ -1196,7 +1201,6 @@ function Workflow({ steps }) {
     const duration = prefersReducedMotion() ? 0 : 0.8;
     const tweens = [
       gsap.to(fillH.current, { scaleX: progress, duration, ease: "power3.inOut" }),
-      gsap.to(fillV.current, { scaleY: progress, duration, ease: "power3.inOut" }),
     ];
     return () => tweens.forEach((tween) => tween.kill());
   }, [active, last]);
@@ -1227,22 +1231,13 @@ function Workflow({ steps }) {
         </div>
 
         <div ref={rootRef} data-reveal className={`${PANEL} relative rounded-[28px] p-5 sm:p-8`}>
-          <ol className="relative grid gap-9 md:grid-cols-4 md:gap-4">
-                                                          
-            <span aria-hidden="true" className="absolute top-9 right-[12.5%] left-[12.5%] hidden border-t border-dashed border-[var(--color-border)] md:block" />
+          <ol className="relative grid grid-cols-4 gap-1 sm:gap-3 md:gap-4">
+            <span aria-hidden="true" className="absolute top-6 right-[12.5%] left-[12.5%] border-t border-dashed border-[var(--color-border)] md:top-9" />
             <span
               aria-hidden="true"
               ref={fillH}
-              className="absolute top-9 right-[12.5%] left-[12.5%] hidden h-0.5 origin-right rounded-full bg-[var(--color-primary)] md:block"
+              className="absolute top-6 right-[12.5%] left-[12.5%] h-0.5 origin-right rounded-full bg-[var(--color-primary)] md:top-9"
               style={{ transform: "scaleX(0)" }}
-            />
-                                                    
-            <span aria-hidden="true" className="absolute top-9 right-9 bottom-9 border-r border-dashed border-[var(--color-border)] md:hidden" />
-            <span
-              aria-hidden="true"
-              ref={fillV}
-              className="absolute top-9 right-[35px] bottom-9 w-0.5 origin-top rounded-full bg-[var(--color-primary)] md:hidden"
-              style={{ transform: "scaleY(0)" }}
             />
 
             {steps.map(({ title, icon }, index) => {
@@ -1256,10 +1251,10 @@ function Workflow({ steps }) {
                     onPointerEnter={() => pick(index)}
                     onFocus={() => pick(index)}
                     aria-current={on ? "step" : undefined}
-                    className={`group ${FOCUS} flex w-full cursor-pointer items-center gap-5 rounded-2xl text-start md:flex-col md:gap-4 md:text-center`}
+                    className={`group ${FOCUS} flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl px-0.5 text-center md:gap-4`}
                   >
                     <span
-                      className={`relative flex size-[72px] flex-none items-center justify-center rounded-full border transition-all duration-500 ${
+                      className={`relative flex size-12 flex-none items-center justify-center rounded-full border transition-all duration-500 md:size-[72px] ${
                         on
                           ? "scale-105 border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-[0_0_0_8px_var(--color-glow)]"
                           : done
@@ -1270,7 +1265,7 @@ function Workflow({ steps }) {
                       {on && (
                         <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[var(--color-primary)] opacity-30 motion-safe:animate-ping" />
                       )}
-                      <Icon name={icon} className="relative size-8" />
+                      <Icon name={icon} className="relative size-5 md:size-8" />
                       <span
                         aria-hidden="true"
                         className={`absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-500 ${
@@ -1283,7 +1278,7 @@ function Workflow({ steps }) {
                       </span>
                     </span>
                     <span
-                      className={`text-[15px] leading-7 font-semibold transition-colors duration-300 md:max-w-[10rem] ${
+                      className={`w-full text-[10px] leading-5 font-semibold transition-colors duration-300 sm:text-xs md:max-w-[10rem] md:text-[15px] md:leading-7 ${
                         on ? "text-[var(--color-text)]" : "text-[var(--color-muted)]"
                       }`}
                     >

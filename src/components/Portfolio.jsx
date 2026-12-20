@@ -76,7 +76,7 @@ const defaultProjects = [
     subtitle: "طراحی رابط کاربری",
     subtitleAccent: "کاربری",
     description: "سایتی مدرن با تم کهکشانی و انیمیشن‌های جذاب برای نمایش نمونه‌کارها و پروژه‌ها، با تمرکز بر تجربه کاربری و طراحی مینیمال.",
-    image: "/ProjectImg/light2.png",
+    image: "/ProjectImg/Light2.png",
     tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "/projects",
   },
@@ -146,7 +146,11 @@ export default function Portfolio({
   useIsoLayoutEffect(() => {
     if (!geo.h) return;
 
-    const ctx = gsap.context(() => {
+    let ctx = null;
+    const initializeScrollAnimations = () => {
+      if (ctx || !rootRef.current) return;
+
+      ctx = gsap.context(() => {
       const items = gsap.utils.toArray("[data-item]");
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -310,10 +314,22 @@ export default function Portfolio({
           },
         });
       }
-    }, rootRef);
+      }, rootRef);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh(true));
+    };
+
+    const onLoaderComplete = () => initializeScrollAnimations();
+
+    if (document.documentElement.getAttribute("data-loader") === "done") {
+      initializeScrollAnimations();
+    } else {
+      window.addEventListener("siryx:loader-complete", onLoaderComplete, { once: true });
+    }
 
     return () => {
-      ctx.revert();
+      window.removeEventListener("siryx:loader-complete", onLoaderComplete);
+      ctx?.revert();
       rootRef.current?.querySelectorAll("[data-item]").forEach((li) => li.removeAttribute("data-active"));
     };
   }, [geo, snap]);
@@ -440,7 +456,7 @@ export default function Portfolio({
                                  
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-90 [background-image:radial-gradient(circle,var(--color-dots-muted,var(--color-border))_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-70"
+        className="pointer-events-none absolute inset-0 z-0 opacity-35 [background-image:radial-gradient(circle,var(--color-dots-muted,var(--color-border))_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)] [html[data-theme='light']_&]:opacity-30"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">

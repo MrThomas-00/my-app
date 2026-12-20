@@ -17,67 +17,95 @@ export default function RevealSection() {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=150%",
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-        },
+    let ctx;
+    let refreshFrame = 0;
+    let refreshTimer = 0;
+    let initialized = false;
+
+    const initializeReveal = () => {
+      if (initialized || !sectionRef.current) return;
+      initialized = true;
+
+      ctx = gsap.context(() => {
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "+=150%",
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+          },
+        });
+
+        timeline
+          .to(".shutter-top", {
+            yPercent: -102,
+            ease: "none",
+          }, 0)
+          .to(".shutter-bottom", {
+            yPercent: 102,
+            ease: "none",
+          }, 0)
+          .fromTo(
+            ".reveal-copy",
+            { opacity: 0, y: 45 },
+            { opacity: 1, y: 0, ease: "none" },
+            0.28
+          )
+          .fromTo(
+            ".reveal-visual",
+            { opacity: 0, y: 45 },
+            { opacity: 1, y: 0, ease: "none" },
+            0.38
+          )
+          .fromTo(
+            ".reveal-image",
+            { scale: 1.16 },
+            { scale: 1, ease: "none" },
+            0.25
+          )
+          .fromTo(
+            ".reveal-line",
+            { scaleX: 0, transformOrigin: "100% 50%" },
+            { scaleX: 1, transformOrigin: "100% 50%", ease: "none" },
+            0.45
+          )
+          .fromTo(
+            ".reveal-outline",
+            { opacity: 0, x: -25, y: 25 },
+            { opacity: 1, x: 0, y: 0, ease: "none" },
+            0.5
+          );
+      }, sectionRef);
+
+      refreshFrame = requestAnimationFrame(() => {
+        ScrollTrigger.refresh(true);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(true), 120);
       });
+    };
 
-      timeline
-        .to(".shutter-top", {
-          yPercent: -102,
-          ease: "none",
-        }, 0)
-        .to(".shutter-bottom", {
-          yPercent: 102,
-          ease: "none",
-        }, 0)
-        .fromTo(
-          ".reveal-copy",
-          { opacity: 0, y: 45 },
-          { opacity: 1, y: 0, ease: "none" },
-          0.28
-        )
-        .fromTo(
-          ".reveal-visual",
-          { opacity: 0, y: 45 },
-          { opacity: 1, y: 0, ease: "none" },
-          0.38
-        )
-        .fromTo(
-          ".reveal-image",
-          { scale: 1.16 },
-          { scale: 1, ease: "none" },
-          0.25
-        )
-        .fromTo(
-          ".reveal-line",
-          { scaleX: 0, transformOrigin: "100% 50%" },
-          { scaleX: 1, transformOrigin: "100% 50%", ease: "none" },
-          0.45
-        )
-        .fromTo(
-          ".reveal-outline",
-          { opacity: 0, x: -25, y: 25 },
-          { opacity: 1, x: 0, y: 0, ease: "none" },
-          0.5
-        );
-    }, sectionRef);
+    const onLoaderComplete = () => initializeReveal();
 
-    return () => ctx.revert();
+    if (document.documentElement.getAttribute("data-loader") === "done") {
+      initializeReveal();
+    } else {
+      window.addEventListener("siryx:loader-complete", onLoaderComplete, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("siryx:loader-complete", onLoaderComplete);
+      cancelAnimationFrame(refreshFrame);
+      window.clearTimeout(refreshTimer);
+      ctx?.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       dir="rtl"
-      className="relative h-screen min-h-[620px] w-full overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
+      className="relative box-border h-screen min-h-[620px] w-full max-w-full min-w-0 overflow-x-clip overflow-y-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
     >
                         
       <div
@@ -91,7 +119,7 @@ export default function RevealSection() {
 
                           
       <div className="absolute inset-0 z-[1] flex items-center justify-center px-[7%] py-10">
-        <div className="grid w-full max-w-[1120px] grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-[7%]">
+        <div className="grid w-full max-w-[1120px] min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-[7%]">
 
                       
           <div className="reveal-copy opacity-0" >
@@ -149,7 +177,7 @@ export default function RevealSection() {
                        
           <div className="reveal-visual w-full max-w-[460px] justify-self-start opacity-0">
             <div className="relative">
-              <div className="reveal-outline absolute -left-3 top-3 h-full w-full rounded-2xl border border-[var(--color-primary)]/70 opacity-0 shadow-[0_0_30px_var(--color-glow)] md:-left-5 md:top-5" />
+              <div className="reveal-outline absolute left-0 top-3 h-full w-full rounded-2xl border border-[var(--color-primary)]/70 opacity-0 shadow-[0_0_30px_var(--color-glow)] md:top-5" />
 
               <div className="relative z-[2] h-[190px] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] md:h-[360px]">
                 <video
