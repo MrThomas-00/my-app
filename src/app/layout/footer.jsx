@@ -98,7 +98,7 @@ export default function Footer({
       >
         <g
           fill="none"
-          stroke="#7C5CFF"
+          stroke="var(--color-primary)"
           strokeWidth="1.2"
           strokeLinejoin="round"
         >
@@ -202,12 +202,39 @@ export default function Footer({
           <p dir="ltr" className="absolute inset-x-0 bottom-5 text-center font-mono text-[9px] tracking-[0.35em] text-[var(--color-primary)] opacity-80">DIGITAL STUDIO</p>
         </div>
 
-<div className="relative border-t border-[var(--color-border)] px-12 py-6">
-  <div className="flex flex-col items-center justify-center gap-1 text-[clamp(8px,2.5vw,11px)] leading-5 text-[var(--color-muted)] md:flex-row md:gap-8">
-    <p className="whitespace-nowrap text-center">
-      ساخته‌شده با <span className="text-[var(--color-primary)]">❤️</span> توسط تیم<span dir="ltr" className="font-mono">{makers}</span>
+<div className="relative border-t border-[var(--color-border)] px-4 py-6 sm:px-8">
+  <div className="flex flex-col items-center justify-center gap-2.5 text-center sm:flex-row sm:gap-8">
+    <p className="flex items-center justify-center gap-2 font-vazirmatn text-[11px] font-medium leading-6 tracking-[0.01em] text-[var(--color-muted)] sm:text-xs">
+      <span>ساخته‌شده با</span>
+      <svg
+        viewBox="0 0 32 32"
+        className="footer-heart h-[19px] w-[19px] shrink-0 text-[var(--color-primary)]"
+        role="img"
+        aria-label="عشق"
+      >
+        <defs>
+          <linearGradient id="footer-heart-gradient" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stopColor="var(--color-primary)" />
+            <stop offset="1" stopColor="color-mix(in srgb, var(--color-primary) 68%, #B94B2C)" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M16 27.2 5.2 17.1C-1.1 10.8 7.8 1.8 14.1 8.1L16 10l1.9-1.9c6.3-6.3 15.2 2.7 8.9 9L16 27.2Z"
+          fill="url(#footer-heart-gradient)"
+        />
+        <path
+          d="M8.1 10.8c.5-2.1 2.8-3.2 4.7-2.5"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          opacity=".72"
+        />
+      </svg>
+      <span>و دقت، توسط تیم</span>
+      <span dir="ltr" className="font-michroma text-[10px] font-semibold tracking-[0.2em] text-[var(--color-primary)]">{makers}</span>
     </p>
-    <p className="whitespace-nowrap text-center">
+    <p className="whitespace-nowrap font-vazirmatn text-[10px] font-medium leading-6 text-[var(--color-muted)] sm:text-[11px]">
       © {year || "۱۴۰۵"} SIRYX تمامی حقوق محفوظ است.
     </p>
   </div>

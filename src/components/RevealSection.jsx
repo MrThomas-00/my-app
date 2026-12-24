@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const SILVER =
   "text-[var(--color-text)]";
 
-const LIME_GLOW =
+const ACCENT_GLOW =
   "text-[var(--color-primary)] [text-shadow:0_0_22px_color-mix(in_srgb,var(--color-primary)_28%,transparent)] [html[data-theme='dark']_&]:[text-shadow:0_0_30px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]";
 export default function RevealSection() {
   const sectionRef = useRef(null);
@@ -107,7 +107,6 @@ export default function RevealSection() {
       dir="rtl"
       className="relative box-border h-screen min-h-[620px] w-full max-w-full min-w-0 overflow-x-clip overflow-y-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
     >
-                        
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -136,7 +135,7 @@ export default function RevealSection() {
                 ما فقط وب‌سایت نمی‌سازیم
               </span>
 
-              <span className={"block " + LIME_GLOW}>
+              <span className={"block " + ACCENT_GLOW}>
                 تجربه‌های خوب می‌سازیم
               </span>
             </h2>

@@ -1,6 +1,6 @@
-import localFont from "next/font/local";
+﻿import localFont from "next/font/local";
 import { Geist, Geist_Mono, Lalezar, Michroma, Vazirmatn } from "next/font/google";
-import Loader from "@/components/Loader"
+import SiryxLoader from "@/components/SiryxLoader"
 import "./globals.css";
 import Header from "@/app/layout/header";
 import Footer from "@/app/layout/footer";
@@ -43,7 +43,7 @@ export const metadata = {
     template: "%s | Siryx",
   },
   description:
-    "SIRYX یک استودیوی خلاق در زمینه طراحی و توسعه وب است؛ با تمرکز بر ساخت وب‌سایت‌های مدرن، تجربه کاربری جذاب و راهکارهای دیجیتال حرفه‌ای برای رشد کسب‌وکارها.",
+    "SIRYX ÛŒÚ© Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ø®Ù„Ø§Ù‚ Ø¯Ø± Ø²Ù…ÛŒÙ†Ù‡ Ø·Ø±Ø§Ø­ÛŒ Ùˆ ØªÙˆØ³Ø¹Ù‡ ÙˆØ¨ Ø§Ø³ØªØ› Ø¨Ø§ ØªÙ…Ø±Ú©Ø² Ø¨Ø± Ø³Ø§Ø®Øª ÙˆØ¨â€ŒØ³Ø§ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ù…Ø¯Ø±Ù†ØŒ ØªØ¬Ø±Ø¨Ù‡ Ú©Ø§Ø±Ø¨Ø±ÛŒ Ø¬Ø°Ø§Ø¨ Ùˆ Ø±Ø§Ù‡Ú©Ø§Ø±Ù‡Ø§ÛŒ Ø¯ÛŒØ¬ÛŒØªØ§Ù„ Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ø¨Ø±Ø§ÛŒ Ø±Ø´Ø¯ Ú©Ø³Ø¨â€ŒÙˆÚ©Ø§Ø±Ù‡Ø§.",
 };
 
 export default function RootLayout({ children }) {
@@ -55,7 +55,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col ">
         <SmoothScroll>
-        <Loader />
+        <SiryxLoader />
           <Header />
           {children}
           <Footer />
@@ -64,3 +64,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

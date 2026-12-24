@@ -14,10 +14,10 @@ export default function NotFound() {
     <main
       data-no-loader
       dir="rtl"
-      className="tv-static relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-6 text-center text-[#B9A6FF] [html[data-theme=light]_&]:text-[#6547D8]"
+      className="tv-static relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-6 text-center text-[var(--color-primary)]"
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/[0.09] blur-[120px]" />
+        <div className="absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_9%,transparent),transparent_68%)] blur-[120px]" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center">

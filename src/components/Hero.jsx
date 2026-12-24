@@ -2,8 +2,9 @@
 "use client";
 
 import Link from 'next/link'
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import LavaLink from "./LavaLink";
+import ParticleRays from "./ParticleRays";
 import gsap from "gsap";
 
 const LINES = [
@@ -22,8 +23,8 @@ const SUBTITLE = "از یه ایده شروع می‌کنیم و با طراحی
 
 const OVERLAY = [
 
-  "linear-gradient(to bottom, rgba(9,11,16,0.75) 0%, transparent 20%) ",
-  "radial-gradient(ellipse 58% 48% at 50% 48%, rgba(9,11,16,0.82) 0%, rgba(9,11,16,0.5) 55%, transparent 100%)",
+  "linear-gradient(to bottom, color-mix(in srgb, var(--color-bg) 48%, transparent) 0%, transparent 24%) ",
+  "radial-gradient(ellipse 65% 60% at 50% 48%, color-mix(in srgb, var(--color-bg) 24%, transparent) 0%, transparent 100%)",
 ].join(",");
 
 const LEAVES = [
@@ -37,13 +38,26 @@ const LEAVES = [
 ];
 
 const SILVER =
-  "bg-linear-to-b from-white via-[#dfe3ea] to-[#8f98a8] bg-clip-text text-transparent [html[data-theme='light']_&]:bg-linear-to-b [html[data-theme='light']_&]:from-[#29243A] [html[data-theme='light']_&]:via-[#51486C] [html[data-theme='light']_&]:to-[#817895]";
+  "bg-linear-to-b from-[#F4F2ED] via-[#C9C9C4] to-[#8D9599] bg-clip-text text-transparent [html[data-theme='light']_&]:bg-linear-to-b [html[data-theme='light']_&]:from-[#292724] [html[data-theme='light']_&]:via-[#45413B] [html[data-theme='light']_&]:to-[#625C55]";
 
-const LIME =
-  "text-[var(--color-primary)] [text-shadow:0_0_30px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] [html[data-theme='light']_&]:[text-shadow:none]";
+const ACCENT_TEXT =
+  "text-[var(--color-primary)] [text-shadow:0_0_30px_var(--color-glow)] [html[data-theme='light']_&]:[text-shadow:none]";
 
 export default function Hero() {
   const root = useRef(null);
+  const [isLightMode, setIsLightMode] = useState(false);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const updateTheme = () => setIsLightMode(html.getAttribute("data-theme") === "light");
+
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let ctx;
@@ -332,24 +346,41 @@ export default function Hero() {
     <section
       ref={root}
       dir="rtl"
-      className=" relative flex h-screen min-h-[640px] w-full select-none items-center justify-center overflow-x-clip bg-[var(--color-bg)] pb-20 pt-24 text-[var(--color-text)]"
+      className="relative flex h-screen min-h-[640px] w-full select-none items-center justify-center overflow-x-clip bg-[var(--color-bg)] pb-20 pt-24 text-[var(--color-text)]"
     >
-
-  
-      <img
-        src="/images/MainTree.png"
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        className="pointer-events-none absolute z-1 max-w-none opacity-55 mask-b-from-2
-                   left-0 top-[10%] w-[200vw]
-                   md:left-1/2 md:top-2/12 md:w-1/4 md:-translate-x-1/2 md:scale-380
-                   [html[data-theme='light']_&]:opacity-15 [html[data-theme='light']_&]:saturate-50"
-      />
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <ParticleRays
+          color={isLightMode ? "#C96A1B" : "#ff9e38"}
+          particleColor={isLightMode ? "#9A4B12" : "#ffe6ad"}
+          angle={54}
+          spread={0.85}
+          particleCount={5000}
+          sparkle={1}
+          rippleStrength={1}
+          intro
+          intensity={isLightMode ? 1.25 : 1}
+          length={2}
+          originX={0.08}
+          rayCount={9}
+          particleSize={1.35}
+          speed={0.55}
+          hoverRadius={0.16}
+          rippleSpeed={1}
+          introDuration={1.6}
+          lightMode={isLightMode}
+          className="h-full w-full"
+          style={{ width: "100%", height: "100%" }}
+        />
+      </div>
 
       <div
         className="pointer-events-none absolute inset-0 z-[1] [html[data-theme='light']_&]:opacity-0"
         style={{ backgroundImage: OVERLAY }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[240px]"
+        style={{ background: "linear-gradient(to bottom, transparent 0%, var(--color-bg) 100%)" }}
       />
 
       <span className="
@@ -368,7 +399,7 @@ export default function Hero() {
           draggable={false}
           data-r={l.r}
           className={
-            "hero-leaf pointer-events-none absolute z-[2] opacity-0 drop-shadow-[0_0_12px_rgba(124,92,255,0.35)] " +
+            "hero-leaf pointer-events-none absolute z-[2] opacity-0 drop-shadow-[0_0_12px_var(--color-glow)] " +
             (i > 0 ? "hidden md:block" : "")
           }
           style={{
@@ -414,11 +445,11 @@ export default function Hero() {
 
             <span className="
               hero-brand-text relative block
-              bg-[linear-gradient(110deg,var(--color-primary)_0%,var(--color-primary)_40%,#f4ffd6_50%,var(--color-primary)_60%,var(--color-primary)_100%)]
+              bg-[linear-gradient(110deg,var(--color-primary)_0%,var(--color-primary)_40%,#FFD4C2_50%,var(--color-primary)_60%,var(--color-primary)_100%)]
               bg-[length:250%_100%] bg-clip-text
               pl-[0.4em] font-michroma
               text-lg tracking-[0.35em]
-              text-transparent drop-shadow-[0_0_14px_rgba(173,255,47,0.55)]
+              text-transparent drop-shadow-[0_0_14px_rgba(255,117,71,0.28)]
               [html[data-theme='light']_&]:drop-shadow-none
               sm:text-xl md:text-4xl
             ">
@@ -501,7 +532,7 @@ export default function Hero() {
                     <span
                       className={
                         "hero-word inline-block opacity-0 " +
-                        (word === ACCENT ? LIME : SILVER)
+                        (word === ACCENT ? ACCENT_TEXT : SILVER)
                       }
                     >
                       {word}

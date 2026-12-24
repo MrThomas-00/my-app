@@ -4,44 +4,45 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-primary: #7C5CFF;
-  --color-bg: #0B0D14;
-  --color-secondary: #121624;
-  --color-surface: #1A2030;
-  --color-border: #2A3145;
+  --color-primary: #ff9e38;
+  --color-bg: #111111;
+  --color-secondary: #202020;
+  --color-surface: #292929;
+  --color-border: #393939;
 
-  --color-text: #F5F6FC;
-  --color-muted: #969CB0;
+  --color-text: #F5F5F5;
+  --color-muted: #929292;
 
-  --color-glow: rgba(124, 92, 255, 0.18);
-  --color-dots: rgba(173, 255, 47, 0.14);
-  --color-dots-muted: #2A3145;
+  --color-glow: rgba(255, 107, 53, 0.18);
+  --color-dots: rgba(255, 107, 53, 0.10);
+  --color-dots-muted: #393939;
   --color-on-primary: #FFFFFF;
-  --hero-button-tint: #100D1C;
-  --hero-button-text: #F5F3FF;
-  --hero-button-icon: #C9B9FF;
+  --hero-button-tint: #21140F;
+  --hero-button-text: #FFF5F0;
+  --hero-button-icon: #FF8B62;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --color-primary: #6547D8;
-  --color-bg: #F5F4FA;
-  --color-secondary: #EBE9F4;
+  --color-primary: #ff9e38;
+  --color-bg: #F7F7F7;
+  --color-secondary: #EEEEEE;
   --color-surface: #FFFFFF;
-  --color-border: #DCD8EA;
+  --color-border: #DDDDDD;
 
-  --color-text: #171525;
-  --color-muted: #716D82;
+  --color-text: #171717;
+  --color-muted: #737373;
 
-  --color-glow: rgba(101, 71, 216, 0.12);
-  --color-dots: rgba(101, 71, 216, 0.30);
-  --color-dots-muted: rgba(101, 71, 216, 0.30);
+  --color-glow: rgba(232, 91, 42, 0.12);
+  --color-dots: rgba(232, 91, 42, 0.20);
+  --color-dots-muted: rgba(232, 91, 42, 0.20);
   --color-on-primary: #FFFFFF;
   --hero-button-tint: #FFFFFF;
-  --hero-button-text: #171525;
-  --hero-button-icon: #6547D8;
+  --hero-button-text: #171717;
+  --hero-button-icon: #E85B2A;
 }
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -207,4 +208,24 @@ body::after {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   transition: opacity .25s ease;
+}
+
+@keyframes footer-heartbeat {
+  0%, 100% { transform: scale(1); }
+  8% { transform: scale(1.15); }
+  16% { transform: scale(1); }
+  25% { transform: scale(1.09); }
+  34% { transform: scale(1); }
+}
+
+.footer-heart {
+  transform-origin: center;
+  animation: footer-heartbeat 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px var(--color-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-heart {
+    animation: none;
+  }
 }

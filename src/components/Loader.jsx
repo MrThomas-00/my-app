@@ -52,10 +52,10 @@ const CUT_1 = 17;
 const CUT_2 = 28;                            
 const RING_R = 150;
 const ORBIT = { rx: 214, ry: 62, tilt: -13 };                                      
-const PURPLE = "#7C5CFF";
-const BG = "#080810";
-const TEXT = "#F5F6FC";
-const MUTED = "#969CB0";
+const ACCENT = "#FF7547";
+const BG = "#111315";
+const TEXT = "#F4F4F2";
+const MUTED = "#92989E";
 const FONT = "var(--font-michroma, 'Michroma', var(--font-vazirmatn, ui-sans-serif), system-ui, sans-serif)";
 
                                                                      
@@ -409,11 +409,11 @@ export default function SiryxLoader({
             className="absolute inset-0"
             style={{
               background: [
-                `radial-gradient(26% 34% at 10% 52%, ${PURPLE}38, transparent 70%)`,
-                `radial-gradient(18% 22% at 24% 40%, ${PURPLE}22, transparent 70%)`,
-                `radial-gradient(26% 34% at 90% 52%, ${PURPLE}38, transparent 70%)`,
-                `radial-gradient(18% 22% at 77% 36%, ${PURPLE}22, transparent 70%)`,
-                `radial-gradient(34% 36% at 50% 38%, ${PURPLE}26, transparent 72%)`,
+                `radial-gradient(26% 34% at 10% 52%, ${ACCENT}38, transparent 70%)`,
+                `radial-gradient(18% 22% at 24% 40%, ${ACCENT}22, transparent 70%)`,
+                `radial-gradient(26% 34% at 90% 52%, ${ACCENT}38, transparent 70%)`,
+                `radial-gradient(18% 22% at 77% 36%, ${ACCENT}22, transparent 70%)`,
+                `radial-gradient(34% 36% at 50% 38%, ${ACCENT}26, transparent 72%)`,
               ].join(","),
             }}
           />
@@ -428,8 +428,8 @@ export default function SiryxLoader({
                   width: st.size,
                   height: st.size,
                   opacity: st.o,
-                  background: "#d8d0ff",
-                  boxShadow: st.size >= 3 ? `0 0 6px 1px ${PURPLE}` : undefined,
+                  background: "#FFE0D2",
+                  boxShadow: st.size >= 3 ? `0 0 6px 1px ${ACCENT}` : undefined,
                 }}
               />
             ))}
@@ -445,8 +445,8 @@ export default function SiryxLoader({
                   width: st.size,
                   height: st.size,
                   opacity: st.o,
-                  background: "#d8d0ff",
-                  boxShadow: st.size >= 3 ? `0 0 6px 1px ${PURPLE}` : undefined,
+                  background: "#FFE0D2",
+                  boxShadow: st.size >= 3 ? `0 0 6px 1px ${ACCENT}` : undefined,
                 }}
               />
             ))}
@@ -460,25 +460,25 @@ export default function SiryxLoader({
             <svg key={i} viewBox="0 0 560 300" preserveAspectRatio="none" className={`absolute bottom-[11%] h-[22%] w-[34%] sm:h-[34%] sm:w-[40%] ${pos}`}>
               <defs>
                 <linearGradient id={`${uid}-m${i}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#1a1245" />
+                  <stop offset="0" stopColor="#4A2117" />
                   <stop offset="1" stopColor={BG} />
                 </linearGradient>
               </defs>
               <path d={d} fill={`url(#${uid}-m${i})`} />
                                                                    
-              <path d={d.replace("M0 300V", "M0 ").replace(/Z$/, "")} fill="none" stroke={PURPLE} strokeOpacity="0.45" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+              <path d={d.replace("M0 300V", "M0 ").replace(/Z$/, "")} fill="none" stroke={ACCENT} strokeOpacity="0.45" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
             </svg>
           ))}
 
                                              
-          <div className="absolute inset-x-0 bottom-0 h-[11%]" style={{ background: `linear-gradient(to bottom, #0d0a24, ${BG})` }} />
+          <div className="absolute inset-x-0 bottom-0 h-[11%]" style={{ background: `linear-gradient(to bottom, #24120E, ${BG})` }} />
           <div
             className="absolute inset-x-0 bottom-0 h-[11%]"
-            style={{ background: `radial-gradient(5% 70% at 50% 0%, #cfc4ffcc, transparent 85%), radial-gradient(14% 100% at 50% 0%, ${PURPLE}aa, transparent 80%), radial-gradient(46% 70% at 50% 0%, ${PURPLE}40, transparent 80%)` }}
+            style={{ background: `radial-gradient(5% 70% at 50% 0%, #FFD0BDCC, transparent 85%), radial-gradient(14% 100% at 50% 0%, ${ACCENT}aa, transparent 80%), radial-gradient(46% 70% at 50% 0%, ${ACCENT}40, transparent 80%)` }}
           />
           <div
             className="absolute inset-x-[6%] bottom-[11%] h-px"
-            style={{ background: `linear-gradient(90deg, transparent, ${PURPLE}aa 25%, #cfc4ff 50%, ${PURPLE}aa 75%, transparent)`, boxShadow: `0 0 14px 2px ${PURPLE}66` }}
+            style={{ background: `linear-gradient(90deg, transparent, ${ACCENT}aa 25%, #FFD0BD 50%, ${ACCENT}aa 75%, transparent)`, boxShadow: `0 0 14px 2px ${ACCENT}66` }}
           />
         </div>
 
@@ -488,36 +488,36 @@ export default function SiryxLoader({
             ref={glowRef}
             aria-hidden="true"
             className="absolute inset-[18%] rounded-full"
-            style={{ background: `radial-gradient(closest-side, ${PURPLE}66, ${PURPLE}1a 60%, transparent)`, opacity: 0, visibility: "hidden" }}
+            style={{ background: `radial-gradient(closest-side, ${ACCENT}66, ${ACCENT}1a 60%, transparent)`, opacity: 0, visibility: "hidden" }}
           />
 
           <svg ref={ringRef} viewBox="0 0 400 400" aria-hidden="true" className="absolute inset-0 size-full overflow-visible" style={{ opacity: 0, visibility: "hidden" }}>
             <defs>
               <linearGradient id={`${uid}-ring`} x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0" stopColor={PURPLE} stopOpacity="0.55" />
-                <stop offset="0.55" stopColor="#a995ff" />
-                <stop offset="1" stopColor="#d9d0ff" />
+                <stop offset="0" stopColor={ACCENT} stopOpacity="0.55" />
+                <stop offset="0.55" stopColor="#FFB08E" />
+                <stop offset="1" stopColor="#FFE4D8" />
               </linearGradient>
               <radialGradient id={`${uid}-inner`} cx="0.5" cy="0.5" r="0.5">
-                <stop offset="0.7" stopColor={PURPLE} stopOpacity="0" />
-                <stop offset="1" stopColor={PURPLE} stopOpacity="0.22" />
+                <stop offset="0.7" stopColor={ACCENT} stopOpacity="0" />
+                <stop offset="1" stopColor={ACCENT} stopOpacity="0.22" />
               </radialGradient>
             </defs>
                                           
-            <circle cx="200" cy="200" r="198" fill="none" stroke={PURPLE} strokeWidth="1" opacity="0.13" />
-            <circle cx="200" cy="200" r="176" fill="none" stroke={PURPLE} strokeWidth="1" opacity="0.1" />
-            <ellipse cx="200" cy="200" rx={ORBIT.rx} ry={ORBIT.ry} fill="none" stroke="#a995ff" strokeWidth="1" opacity="0.5" transform={`rotate(${ORBIT.tilt} 200 200)`} />
+            <circle cx="200" cy="200" r="198" fill="none" stroke={ACCENT} strokeWidth="1" opacity="0.13" />
+            <circle cx="200" cy="200" r="176" fill="none" stroke={ACCENT} strokeWidth="1" opacity="0.1" />
+            <ellipse cx="200" cy="200" rx={ORBIT.rx} ry={ORBIT.ry} fill="none" stroke="#FFB08E" strokeWidth="1" opacity="0.5" transform={`rotate(${ORBIT.tilt} 200 200)`} />
                                                 
             <circle cx="200" cy="200" r={RING_R} fill={`url(#${uid}-inner)`} />
-            <circle cx="200" cy="200" r={RING_R} fill="none" stroke={PURPLE} strokeWidth="18" opacity="0.07" />
-            <circle cx="200" cy="200" r={RING_R} fill="none" stroke={PURPLE} strokeWidth="9" opacity="0.16" />
+            <circle cx="200" cy="200" r={RING_R} fill="none" stroke={ACCENT} strokeWidth="18" opacity="0.07" />
+            <circle cx="200" cy="200" r={RING_R} fill="none" stroke={ACCENT} strokeWidth="9" opacity="0.16" />
             <circle cx="200" cy="200" r={RING_R} fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="2.2" />
                                         
             <g transform={`rotate(${ORBIT.tilt} 200 200)`}>
               <g ref={orbitRef}>
-                <circle r="15" fill={PURPLE} opacity="0.2" />
-                <circle r="8" fill={PURPLE} opacity="0.38" />
-                <circle r="4" fill="#f1eeff" />
+                <circle r="15" fill={ACCENT} opacity="0.2" />
+                <circle r="8" fill={ACCENT} opacity="0.38" />
+                <circle r="4" fill="#FFF3EC" />
               </g>
             </g>
           </svg>
@@ -526,12 +526,12 @@ export default function SiryxLoader({
             <defs>
                                                                                                
               <linearGradient id={`${uid}-s`} gradientUnits="userSpaceOnUse" x1="8" y1="6" x2="32" y2="33">
-                <stop offset="0" stopColor="#d6ccff" />
-                <stop offset="0.34" stopColor="#a48bff" />
-                <stop offset="0.34" stopColor="#8f72ff" />
-                <stop offset="0.68" stopColor="#7556f4" />
-                <stop offset="0.68" stopColor="#6444e6" />
-                <stop offset="1" stopColor="#4c33bd" />
+                <stop offset="0" stopColor="#FFD9C9" />
+                <stop offset="0.34" stopColor="#FFA17A" />
+                <stop offset="0.34" stopColor="#FF875D" />
+                <stop offset="0.68" stopColor="#E56B43" />
+                <stop offset="0.68" stopColor="#C9512C" />
+                <stop offset="1" stopColor="#87371F" />
               </linearGradient>
               <clipPath id={`${uid}-t`}>
                 <rect x="-10" y="-10" width="60" height={CUT_1 + 10 + OVERLAP} />
@@ -546,10 +546,10 @@ export default function SiryxLoader({
                                                                            
             <g ref={guideRef} aria-hidden="true" style={{ opacity: 0, visibility: "hidden" }}>
               {[5, CUT_1, CUT_2, 34].map((y) => (
-                <path key={`h${y}`} data-guide d={`M-8 ${y}H48`} strokeWidth="0.2" stroke={PURPLE} style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }} />
+                <path key={`h${y}`} data-guide d={`M-8 ${y}H48`} strokeWidth="0.2" stroke={ACCENT} style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }} />
               ))}
               {[6, 20.5, 35].map((x) => (
-                <path key={`v${x}`} data-guide d={`M${x} -8V48`} strokeWidth="0.2" stroke={PURPLE} style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }} />
+                <path key={`v${x}`} data-guide d={`M${x} -8V48`} strokeWidth="0.2" stroke={ACCENT} style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }} />
               ))}
             </g>
             {[
@@ -567,22 +567,22 @@ export default function SiryxLoader({
         <p
           ref={wordRef}
           className="relative mt-9 ps-[0.62em] text-[clamp(22px,2.6vw,32px)] leading-none font-normal tracking-[0.62em] select-none"
-          style={{ opacity: 0, visibility: "hidden", fontFamily: FONT, color: "#e4defc", textShadow: `0 0 18px ${PURPLE}66` }}
+          style={{ opacity: 0, visibility: "hidden", fontFamily: FONT, color: "#FFF0E8", textShadow: `0 0 18px ${ACCENT}66` }}
         >
           SIRYX
         </p>
 
         <div ref={barWrapRef} aria-hidden="true" className="relative mt-9 flex w-[min(380px,74vw)] flex-col items-center" style={{ opacity: 0, visibility: "hidden" }}>
-          <div ref={barRef} className="relative h-[4px] w-full rounded-full" style={{ background: "#171433", boxShadow: "inset 0 0 0 1px #2A314566" }}>
+          <div ref={barRef} className="relative h-[4px] w-full rounded-full" style={{ background: "#251711", boxShadow: "inset 0 0 0 1px #353B40AA" }}>
             <div
               ref={fillRef}
               className="h-full w-full origin-left rounded-full"
-              style={{ transform: "scaleX(0)", background: `linear-gradient(90deg, ${PURPLE}, #c7b9ff)`, boxShadow: `0 0 10px ${PURPLE}aa` }}
+              style={{ transform: "scaleX(0)", background: `linear-gradient(90deg, ${ACCENT}, #FFD2BE)`, boxShadow: `0 0 10px ${ACCENT}aa` }}
             />
             <span
               ref={barDotRef}
               className="absolute top-1/2 left-0 -mt-[6px] -ml-[6px] size-[12px] rounded-full"
-              style={{ background: "#f1eeff", boxShadow: `0 0 0 4px ${PURPLE}40, 0 0 16px 4px ${PURPLE}` }}
+              style={{ background: "#FFF3EC", boxShadow: `0 0 0 4px ${ACCENT}40, 0 0 16px 4px ${ACCENT}` }}
             />
           </div>
           <p className="mt-5 text-[11px] leading-none tracking-[0.42em] select-none" style={{ color: MUTED }}>
@@ -595,7 +595,7 @@ export default function SiryxLoader({
           ref={flashRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ opacity: 0, background: `radial-gradient(circle at 50% 42%, #efeaff 0%, #b5a2ff 22%, ${PURPLE} 55%, #3b2796 100%)` }}
+          style={{ opacity: 0, background: `radial-gradient(circle at 50% 42%, #FFF0E8 0%, #FFB493 22%, ${ACCENT} 55%, #7F321D 100%)` }}
         />
       </div>
 
