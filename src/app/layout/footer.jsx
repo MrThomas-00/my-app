@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -34,6 +35,7 @@ export default function Footer({
   const [year, setYear] = useState("");
   const [copied, setCopied] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
+  const [logoPointer, setLogoPointer] = useState({ x: -200, y: -200 });
 
   useEffect(() => {
     setYear(new Intl.DateTimeFormat("fa-IR", { year: "numeric" }).format(new Date()));
@@ -82,38 +84,40 @@ export default function Footer({
           <span className="whitespace-nowrap">بازگشت به بالا</span>
         </button>
       )}
+
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-30 [[data-theme='light']_&]:opacity-60 [mask-image:linear-gradient(to_top,rgba(0,0,0,1)_0%,rgba(0,0,0,0.5)_20%,rgba(0,0,0,0.2)_40%,rgba(0,0,0,0)_100%)]">
-  <svg
-    className="h-full w-full"
-    viewBox="0 0 1200 700"
-    preserveAspectRatio="xMidYMid slice"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <pattern
-        id="cube-pattern"
-        width="180"
-        height="156"
-        patternUnits="userSpaceOnUse"
-      >
-        <g
-          fill="none"
-          stroke="var(--color-primary)"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
+        <svg
+          className="h-full w-full"
+          viewBox="0 0 1200 700"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <path d="M90 0 L180 52 L90 104 L0 52 Z" />
-          <path d="M0 52 L90 104 L90 156 L0 104 Z" />
-          <path d="M90 104 L180 52 L180 104 L90 156 Z" />
-        </g>
-      </pattern>
-    </defs>
+          <defs>
+            <pattern
+              id="cube-pattern"
+              width="180"
+              height="156"
+              patternUnits="userSpaceOnUse"
+            >
+              <g
+                fill="none"
+                stroke="var(--color-primary)"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              >
+                <path d="M90 0 L180 52 L90 104 L0 52 Z" />
+                <path d="M0 52 L90 104 L90 156 L0 104 Z" />
+                <path d="M90 104 L180 52 L180 104 L90 156 Z" />
+              </g>
+            </pattern>
+          </defs>
 
-    <rect width="100%" height="100%" fill="url(#cube-pattern)" />
-  </svg>
+          <rect width="100%" height="100%" fill="url(#cube-pattern)" />
+        </svg>
 
-  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--color-bg)]" />
-</div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--color-bg)]" />
+      </div>
+
       <div aria-hidden="true" className="pointer-events-none absolute -top-56 right-[-8rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_13%,transparent),transparent_68%)] blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute bottom-[-18rem] left-[-10rem] -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_10%,transparent),transparent_68%)] blur-3xl" />
 
@@ -138,7 +142,8 @@ export default function Footer({
               <div className="flex w-full flex-row items-stretch gap-2 sm:w-auto sm:items-center sm:gap-3">
                 <Link
                   href={telegramBot}
-                  className="group inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--color-primary)] px-3 py-3 text-xs font-vazirmatn font-bold text-[var(--color-on-primary)] shadow-[0_8px_24px_-12px_var(--color-primary)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_var(--color-primary)] sm:min-h-13 sm:flex-none sm:rounded-full sm:px-6 sm:text-sm md:min-h-14 md:px-7">
+                  className="group inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--color-primary)] px-3 py-3 text-xs font-vazirmatn font-bold text-[var(--color-on-primary)] shadow-[0_8px_24px_-12px_var(--color-primary)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_var(--color-primary)] sm:min-h-13 sm:flex-none sm:rounded-full sm:px-6 sm:text-sm md:min-h-14 md:px-7"
+                >
                   <svg
                     viewBox="0 0 24 24"
                     className="size-4 shrink-0 text-[var(--color-on-primary)] transition-transform duration-300 group-hover:translate-x-1 sm:size-[18px]"
@@ -198,47 +203,73 @@ export default function Footer({
 
         <div className="relative mt-12 overflow-hidden border-b border-[var(--color-border)] pb-1">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-primary)_10%,transparent),transparent)]" />
-          <p dir="ltr" className="select-none text-center font-michroma text-[clamp(4.2rem,17.8vw,17rem)] leading-[0.82] tracking-[-0.09em] text-[var(--color-text)] opacity-[0.12]">SIRYX</p>
+
+          <div
+            className="relative"
+            onMouseMove={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              setLogoPointer({
+                x: ((event.clientX - rect.left) / rect.width) * 100,
+                y: ((event.clientY - rect.top) / rect.height) * 100,
+              });
+            }}
+            onMouseLeave={() => setLogoPointer({ x: -200, y: -200 })}
+          >
+            <p dir="ltr" className="select-none text-center font-michroma text-[clamp(4.2rem,17.8vw,17rem)] leading-[0.82] tracking-[-0.09em] text-[var(--color-text)] opacity-[0.12]">SIRYX</p>
+
+            <p
+              aria-hidden="true"
+              dir="ltr"
+              className="pointer-events-none absolute inset-0 select-none text-center font-michroma text-[clamp(4.2rem,17.8vw,17rem)] leading-[0.82] tracking-[-0.09em] text-[var(--color-primary)]"
+              style={{
+                WebkitMaskImage: `radial-gradient(circle 125px at ${logoPointer.x}% ${logoPointer.y}%, black 0%, transparent 100%)`,
+                maskImage: `radial-gradient(circle 125px at ${logoPointer.x}% ${logoPointer.y}%, black 0%, transparent 100%)`,
+              }}
+            >
+              SIRYX
+            </p>
+          </div>
+
           <p dir="ltr" className="absolute inset-x-0 bottom-5 text-center font-mono text-[9px] tracking-[0.35em] text-[var(--color-primary)] opacity-80">DIGITAL STUDIO</p>
         </div>
 
-<div className="relative border-t border-[var(--color-border)] px-4 py-6 sm:px-8">
-  <div className="flex flex-col items-center justify-center gap-2.5 text-center sm:flex-row sm:gap-8">
-    <p className="flex items-center justify-center gap-2 font-vazirmatn text-[11px] font-medium leading-6 tracking-[0.01em] text-[var(--color-muted)] sm:text-xs">
-      <span>ساخته‌شده با</span>
-      <svg
-        viewBox="0 0 32 32"
-        className="footer-heart h-[19px] w-[19px] shrink-0 text-[var(--color-primary)]"
-        role="img"
-        aria-label="عشق"
-      >
-        <defs>
-          <linearGradient id="footer-heart-gradient" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
-            <stop stopColor="var(--color-primary)" />
-            <stop offset="1" stopColor="color-mix(in srgb, var(--color-primary) 68%, #B94B2C)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M16 27.2 5.2 17.1C-1.1 10.8 7.8 1.8 14.1 8.1L16 10l1.9-1.9c6.3-6.3 15.2 2.7 8.9 9L16 27.2Z"
-          fill="url(#footer-heart-gradient)"
-        />
-        <path
-          d="M8.1 10.8c.5-2.1 2.8-3.2 4.7-2.5"
-          fill="none"
-          stroke="white"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity=".72"
-        />
-      </svg>
-      <span>و دقت، توسط تیم</span>
-      <span dir="ltr" className="font-michroma text-[10px] font-semibold tracking-[0.2em] text-[var(--color-primary)]">{makers}</span>
-    </p>
-    <p className="whitespace-nowrap font-vazirmatn text-[10px] font-medium leading-6 text-[var(--color-muted)] sm:text-[11px]">
-      © {year || "۱۴۰۵"} SIRYX تمامی حقوق محفوظ است.
-    </p>
-  </div>
-</div>
+        <div className="relative border-t border-[var(--color-border)] px-4 py-6 sm:px-8">
+          <div className="flex flex-col items-center justify-center gap-2.5 text-center sm:flex-row sm:gap-8">
+            <p className="flex items-center justify-center gap-2 font-vazirmatn text-[11px] font-medium leading-6 tracking-[0.01em] text-[var(--color-muted)] sm:text-xs">
+              <span>ساخته‌شده با</span>
+              <svg
+                viewBox="0 0 32 32"
+                className="footer-heart h-[19px] w-[19px] shrink-0 text-[var(--color-primary)]"
+                role="img"
+                aria-label="عشق"
+              >
+                <defs>
+                  <linearGradient id="footer-heart-gradient" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="var(--color-primary)" />
+                    <stop offset="1" stopColor="color-mix(in srgb, var(--color-primary) 68%, #B94B2C)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M16 27.2 5.2 17.1C-1.1 10.8 7.8 1.8 14.1 8.1L16 10l1.9-1.9c6.3-6.3 15.2 2.7 8.9 9L16 27.2Z"
+                  fill="url(#footer-heart-gradient)"
+                />
+                <path
+                  d="M8.1 10.8c.5-2.1 2.8-3.2 4.7-2.5"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  opacity=".72"
+                />
+              </svg>
+              <span>و دقت، توسط تیم</span>
+              <span dir="ltr" className="font-michroma text-[10px] font-semibold tracking-[0.2em] text-[var(--color-primary)]">{makers}</span>
+            </p>
+            <p className="whitespace-nowrap font-vazirmatn text-[10px] font-medium leading-6 text-[var(--color-muted)] sm:text-[11px]">
+              © {year || "۱۴۰۵"} SIRYX تمامی حقوق محفوظ است.
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );

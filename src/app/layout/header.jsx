@@ -408,6 +408,7 @@ export default function Header() {
       <span
         aria-hidden="true"
         className="h-2 w-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)]"
+      
       />
     </span>
   )

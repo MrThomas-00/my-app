@@ -227,7 +227,7 @@ export default function RevealSection() {
           <span>SIRYX / DIGITAL EXPERIENCE</span>
 
           <span className="inline-block animate-[spin_12s_linear_infinite] text-2xl">
-            ✳
+            ⁜
           </span>
         </div>
       </div>

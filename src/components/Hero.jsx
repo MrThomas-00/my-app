@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link'
@@ -27,15 +26,21 @@ const OVERLAY = [
   "radial-gradient(ellipse 65% 60% at 50% 48%, color-mix(in srgb, var(--color-bg) 24%, transparent) 0%, transparent 100%)",
 ].join(",");
 
+// o = شفافیت ، blur = محوی. برگ‌های کوچیک‌تر دورتر دیده می‌شن
 const LEAVES = [
-  { x: "6%", y: "28%", w: 56, r: -22 },
-  { x: "17%", y: "39%", w: 30, r: 28 },
-  { x: "22%", y: "60%", w: 26, r: -38 },
-  { x: "13%", y: "72%", w: 24, r: 14 },
-  { x: "80%", y: "48%", w: 42, r: 22 },
-  { x: "73%", y: "66%", w: 28, r: -16 },
-  { x: "86%", y: "70%", w: 52, r: 32 },
+  { x: "6%", y: "28%", w: 56, r: -22, o: 0.95, blur: 0 },
+  { x: "17%", y: "39%", w: 30, r: 28, o: 0.55, blur: 1.2 },
+  { x: "22%", y: "60%", w: 26, r: -38, o: 0.45, blur: 1.5 },
+  { x: "13%", y: "72%", w: 24, r: 14, o: 0.4, blur: 1.8 },
+  { x: "80%", y: "48%", w: 42, r: 22, o: 0.75, blur: 0.5 },
+  { x: "73%", y: "66%", w: 28, r: -16, o: 0.5, blur: 1.4 },
+  { x: "86%", y: "70%", w: 52, r: 32, o: 0.9, blur: 0 },
 ];
+
+const LEAF_SCALE = 1.35; // اندازه برگ‌ها
+const WIND_RADIUS = 200; // فاصله‌ای که موس روی برگ اثر می‌ذاره (px)
+const WIND_POWER = 0.035; // شدت باد موس
+const PARALLAX = 10; // جابه‌جایی خیلی ملایم با موس در کل صفحه (px)
 
 const SILVER =
   "bg-linear-to-b from-[#F4F2ED] via-[#C9C9C4] to-[#8D9599] bg-clip-text text-transparent [html[data-theme='light']_&]:bg-linear-to-b [html[data-theme='light']_&]:from-[#292724] [html[data-theme='light']_&]:via-[#45413B] [html[data-theme='light']_&]:to-[#625C55]";
@@ -43,9 +48,247 @@ const SILVER =
 const ACCENT_TEXT =
   "text-[var(--color-primary)] [text-shadow:0_0_30px_var(--color-glow)] [html[data-theme='light']_&]:[text-shadow:none]";
 
+// هاله نور گرم، فقط برای موبایل
+const MOBILE_GLOW = [
+  "radial-gradient(ellipse 85% 30% at 50% 45%, color-mix(in srgb, var(--color-primary) 24%, transparent) 0%, transparent 70%)",
+  "radial-gradient(ellipse 75% 34% at 100% 74%, color-mix(in srgb, var(--color-primary) 18%, transparent) 0%, transparent 70%)",
+  "radial-gradient(ellipse 60% 26% at 0% 22%, color-mix(in srgb, var(--color-primary) 14%, transparent) 0%, transparent 70%)",
+].join(",");
+
+// حلقه و برگ‌ها. توی موبایل فقط یک برگ ثابت و هاله نور رندر می‌شه و بقیه اصلاً توی DOM نیستن.
+function HeroDecor({ start }) {
+  const [isDesktop, setIsDesktop] = useState(null);
+  const ringRef = useRef(null);
+  const leafRefs = useRef([]);
+  const glowRef = useRef(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(query.matches);
+
+    update();
+    query.addEventListener("change", update);
+
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // موبایل: بدون حرکت، فقط فید
+  useEffect(() => {
+    if (isDesktop !== false || !start) return;
+
+    const leaf = leafRefs.current[0];
+    const glow = glowRef.current;
+
+    const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(glow, { autoAlpha: 1 });
+        gsap.set(leaf, { autoAlpha: LEAVES[0].o });
+        return;
+      }
+
+      // هاله همزمان با افتادن قطره روشن می‌شه و بعد آروم نفس می‌کشه
+      gsap
+        .timeline({ delay: 1.25 })
+        .fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.8, ease: "power2.out" })
+        .to(glow, { autoAlpha: 0.45, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+      gsap.fromTo(
+        leaf,
+        { autoAlpha: 0 },
+        { autoAlpha: LEAVES[0].o, duration: 2.2, ease: "power2.out", delay: 2.1 }
+      );
+    });
+
+    return () => ctx.revert();
+  }, [isDesktop, start]);
+
+  useEffect(() => {
+    if (!isDesktop || !start) return;
+
+    const leaves = leafRefs.current.filter(Boolean);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let removeListeners = () => {};
+
+    const ctx = gsap.context(() => {
+      leaves.forEach((el, i) => gsap.set(el, { rotation: LEAVES[i].r }));
+
+      if (reduceMotion) {
+        gsap.set(ringRef.current, { autoAlpha: 1 });
+        leaves.forEach((el, i) => gsap.set(el, { autoAlpha: LEAVES[i].o }));
+        return;
+      }
+
+      gsap.fromTo(
+        ringRef.current,
+        { autoAlpha: 0, scale: 0.92 },
+        { autoAlpha: 1, scale: 1, duration: 1.6, ease: "power2.out", delay: 1.55 }
+      );
+
+      // فید نرم ورود، بدون پرش
+      gsap.fromTo(
+        leaves,
+        { autoAlpha: 0, scale: 0.85 },
+        {
+          autoAlpha: (i) => LEAVES[i].o,
+          scale: 1,
+          duration: 2.2,
+          ease: "power2.out",
+          stagger: { each: 0.18, from: "random" },
+          delay: 2.1,
+        }
+      );
+
+      if (!hasMouse) return;
+
+      const bodies = leaves.map((el, i) => ({
+        el,
+        r: LEAVES[i].r,
+        depth: LEAVES[i].w / 56,
+        x: 0,
+        y: 0,
+        a: 0,
+        vx: 0,
+        vy: 0,
+        va: 0,
+        setX: gsap.quickSetter(el, "x", "px"),
+        setY: gsap.quickSetter(el, "y", "px"),
+        setA: gsap.quickSetter(el, "rotation", "deg"),
+      }));
+
+      const pointer = { nx: 0, ny: 0, last: null };
+      const clamp = gsap.utils.clamp;
+
+      // حرکت سریع موس نزدیک یه برگ مثل باد هلش می‌ده
+      const onMove = (e) => {
+        pointer.nx = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+        const last = pointer.last;
+        pointer.last = { x: e.clientX, y: e.clientY };
+        if (!last) return;
+
+        const dx = clamp(-40, 40, e.clientX - last.x);
+        const dy = clamp(-40, 40, e.clientY - last.y);
+
+        bodies.forEach((b) => {
+          const box = b.el.offsetParent.getBoundingClientRect();
+          const cx = box.left + b.el.offsetLeft + b.el.offsetWidth / 2 + b.x;
+          const cy = box.top + b.el.offsetTop + b.el.offsetHeight / 2 + b.y;
+          const near = 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / WIND_RADIUS;
+          if (near <= 0) return;
+
+          const force = near * near * WIND_POWER;
+          b.vx += dx * force;
+          b.vy += dy * force;
+          b.va += (dx - dy) * force * 0.35;
+        });
+      };
+
+      const onLeave = () => {
+        pointer.nx = 0;
+        pointer.ny = 0;
+        pointer.last = null;
+      };
+
+      // فنر: هر برگ آروم تاب می‌خوره و برمی‌گرده سر جاش
+      const tick = () => {
+        const dt = Math.min(gsap.ticker.deltaRatio(60), 2);
+        const damping = Math.pow(0.91, dt);
+
+        bodies.forEach((b) => {
+          // برگ‌های سنگین‌تر (بزرگ‌تر) کندتر برمی‌گردن، پس همه با هم تکون نمی‌خورن
+          const stiffness = 0.016 - b.depth * 0.008;
+          const tx = -pointer.nx * PARALLAX * b.depth;
+          const ty = -pointer.ny * PARALLAX * b.depth;
+
+          b.vx = (b.vx + (tx - b.x) * stiffness * dt) * damping;
+          b.vy = (b.vy + (ty - b.y) * stiffness * dt) * damping;
+          b.va = (b.va - b.a * stiffness * dt) * damping;
+
+          b.x = clamp(-50, 50, b.x + b.vx * dt);
+          b.y = clamp(-50, 50, b.y + b.vy * dt);
+          b.a = clamp(-28, 28, b.a + b.va * dt);
+
+          b.setX(b.x);
+          b.setY(b.y);
+          b.setA(b.r + b.a);
+        });
+      };
+
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("mouseleave", onLeave);
+      gsap.ticker.add(tick);
+
+      removeListeners = () => {
+        window.removeEventListener("pointermove", onMove);
+        document.documentElement.removeEventListener("mouseleave", onLeave);
+        gsap.ticker.remove(tick);
+      };
+    });
+
+    return () => {
+      removeListeners();
+      ctx.revert();
+    };
+  }, [isDesktop, start]);
+
+  if (isDesktop === null) return null;
+
+  const leaves = isDesktop ? LEAVES : LEAVES.slice(0, 1);
+
+  return (
+    <>
+      {isDesktop && (
+        <span
+          ref={ringRef}
+          className="
+            pointer-events-none absolute inset-0 z-[1]
+            m-auto h-[80%] w-[min(78vw,1250px)]
+            rounded-[50%] border border-[var(--color-primary)]/10
+            opacity-0 [html[data-theme='light']_&]:border-[var(--color-primary)]/15
+          "
+        />
+      )}
+
+      {!isDesktop && (
+        <span
+          ref={glowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] opacity-0"
+          style={{ backgroundImage: MOBILE_GLOW }}
+        />
+      )}
+
+      {leaves.map((l, i) => (
+        <img
+          key={`${isDesktop}-${i}`}
+          ref={(el) => {
+            leafRefs.current[i] = el;
+          }}
+          src={`/details/Golden-${(i % 4) + 1}.png`}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute z-[2] opacity-0 will-change-transform"
+          style={{
+            left: l.x,
+            top: l.y,
+            width: l.w * LEAF_SCALE,
+            height: "auto",
+            filter: `blur(${l.blur}px) drop-shadow(0 0 12px var(--color-glow))`,
+            transform: isDesktop ? undefined : `rotate(${l.r}deg)`,
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
 export default function Hero() {
   const root = useRef(null);
   const [isLightMode, setIsLightMode] = useState(false);
+  const [introStarted, setIntroStarted] = useState(false);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -66,16 +309,11 @@ export default function Hero() {
     const play = () => {
       if (cancelled || ctx || !root.current) return;
 
-      ctx = gsap.context(() => {
-        gsap.utils.toArray(".hero-leaf").forEach((el) => {
-          gsap.set(el, { rotation: Number(el.dataset.r) });
-        });
+      setIntroStarted(true);
 
+      ctx = gsap.context(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          gsap.set(
-            ".hero-word, .hero-fade, .hero-line, .hero-ring, .hero-leaf",
-            { autoAlpha: 1 }
-          );
+          gsap.set(".hero-word, .hero-fade, .hero-line", { autoAlpha: 1 });
           return;
         }
 
@@ -100,20 +338,6 @@ export default function Hero() {
           scaleX: 0.8,
           scaleY: 1.2,
           transformOrigin: "50% 100%",
-        });
-
-        gsap.utils.toArray(".hero-leaf").forEach((el) => {
-          const r = Number(el.dataset.r);
-
-          gsap.to(el, {
-            x: gsap.utils.random(-14, 14),
-            y: gsap.utils.random(-26, 26),
-            rotation: r + gsap.utils.random(-28, 28),
-            duration: gsap.utils.random(3.2, 6),
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true,
-          });
         });
 
         gsap.fromTo(
@@ -281,17 +505,6 @@ export default function Hero() {
             "impact+=0.85"
           )
           .fromTo(
-            ".hero-ring",
-            { autoAlpha: 0, scale: 0.92 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              duration: 1.6,
-              ease: "power2.out",
-            },
-            "impact+=0.3"
-          )
-          .fromTo(
             ".hero-fade",
             { y: 16, autoAlpha: 0 },
             {
@@ -302,18 +515,6 @@ export default function Hero() {
               stagger: 0.15,
             },
             "impact+=1"
-          )
-          .fromTo(
-            ".hero-leaf",
-            { autoAlpha: 0, scale: 0.5 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              duration: 1.1,
-              ease: "back.out(1.6)",
-              stagger: 0.12,
-            },
-            "impact+=1.1"
           );
       }, root);
     };
@@ -383,33 +584,7 @@ export default function Hero() {
         style={{ background: "linear-gradient(to bottom, transparent 0%, var(--color-bg) 100%)" }}
       />
 
-      <span className="
-        hero-ring pointer-events-none absolute inset-0 z-[1]
-        m-auto hidden h-[80%] w-[min(78vw,1250px)]
-        rounded-[50%] border border-[var(--color-primary)]/10
-        opacity-0 [html[data-theme='light']_&]:border-[var(--color-primary)]/15 md:block
-      " />
-
-      {LEAVES.map((l, i) => (
-        <img
-          key={i}
-          src={`/leaves/leaf-${(i % 4) + 1}.png`}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          data-r={l.r}
-          className={
-            "hero-leaf pointer-events-none absolute z-[2] opacity-0 drop-shadow-[0_0_12px_var(--color-glow)] " +
-            (i > 0 ? "hidden md:block" : "")
-          }
-          style={{
-            left: l.x,
-            top: l.y,
-            width: l.w,
-            height: "auto",
-          }}
-        />
-      ))}
+      <HeroDecor start={introStarted} />
 
       <div
         className="
